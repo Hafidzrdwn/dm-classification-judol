@@ -5,9 +5,9 @@ from dataclasses import dataclass
 from typing import Any, Protocol
 from urllib.parse import quote
 
-from src.config import SCHEMA, TIKTOK
-from src.scraping.judol_probe import ProbeSummary, passes_threshold, summarize_comments
-from src.scraping.scrape_state import (
+from scraping.tiktok.pengaturan import SCHEMA, TIKTOK
+from scraping.tiktok.probe_video import ProbeSummary, passes_threshold, summarize_comments
+from scraping.tiktok.scrape_state import (
     ScrapePaths,
     load_checkpoint,
     load_table,
@@ -15,15 +15,15 @@ from src.scraping.scrape_state import (
     processed_video_ids,
     save_checkpoint,
 )
-from src.scraping.tiktok_browser import PageLoadError
-from src.scraping.tiktok_parsing import (
+from scraping.tiktok.tiktok_browser import PageLoadError
+from scraping.tiktok.tiktok_parsing import (
     has_more_comments,
     parse_comment_page,
     parse_video_items,
     utc_now_iso,
 )
-from src.utils.io import append_new_rows
-from src.utils.logging import get_logger
+from scraping.file_io import append_new_rows
+from scraping.file_io import get_logger
 
 logger = get_logger(__name__)
 

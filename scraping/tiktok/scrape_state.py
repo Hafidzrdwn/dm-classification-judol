@@ -6,9 +6,9 @@ from pathlib import Path
 
 import pandas as pd
 
-from src.config import PATHS
-from src.scraping.tiktok_parsing import utc_now_iso
-from src.utils.io import read_csv, read_json, write_json
+from scraping.tiktok.pengaturan import PATHS
+from scraping.tiktok.tiktok_parsing import utc_now_iso
+from scraping.file_io import read_csv, read_json, write_json
 
 _TEXT_DTYPES = {
     "video_id": str,

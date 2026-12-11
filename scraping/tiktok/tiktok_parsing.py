@@ -4,8 +4,8 @@ from collections.abc import Iterable
 from datetime import datetime, timezone
 from typing import Any
 
-from src.config import TIKTOK
-from src.scraping.privacy import hash_identifier
+from scraping.tiktok.pengaturan import TIKTOK
+from scraping.tiktok.privacy import hash_identifier
 
 _ITEM_LIST_KEYS = ("item_list", "itemList")
 _STAT_KEYS = ("stats", "statsV2")

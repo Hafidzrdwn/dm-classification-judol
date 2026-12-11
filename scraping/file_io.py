@@ -1,6 +1,8 @@
-"""Reusable file I/O helpers enforcing pathlib usage and safe directory creation."""
+"""Baca/tulis CSV-JSON dan logger, dipakai bersama arsip scraping YouTube dan TikTok."""
 
 import json
+import logging
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -62,3 +64,19 @@ def write_json(data: dict[str, Any], path: Path, indent: int = 2) -> Path:
     with path.open("w", encoding="utf-8") as handle:
         json.dump(data, handle, indent=indent, ensure_ascii=False)
     return path
+
+
+def get_logger(name: str, level: int = logging.INFO) -> logging.Logger:
+    """Return a configured stream logger without adding duplicate handlers."""
+    logger = logging.getLogger(name)
+    logger.setLevel(level)
+    if not logger.handlers:
+        handler = logging.StreamHandler(sys.stdout)
+        formatter = logging.Formatter(
+            fmt="%(asctime)s | %(levelname)s | %(name)s | %(message)s",
+            datefmt="%Y-%m-%d %H:%M:%S",
+        )
+        handler.setFormatter(formatter)
+        logger.addHandler(handler)
+    logger.propagate = False
+    return logger

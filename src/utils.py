@@ -1,0 +1,84 @@
+"""Indikator heuristik komentar judol yang dipakai notebook 01, 02, dan 04: indikator, bukan label."""
+
+import re
+import unicodedata
+
+KEYWORDS = tuple(
+    "maxwin,gacor,gacir,scatter,jackpot,jepe,jp,wd,withdraw,depo,deposit,slot,"
+    "togel,zeus,olympus,mahjong,rtp,bonus new member,link di bio,cek bio".split(",")
+)
+LEET_FROM = "43105@"
+LEET_TO = "aeiosa"
+CONFUSABLES_FROM = "АВЕКМНОРСТХЯЬІаеорсухіьмктвнΑΒΕΖΗΙΚΜΝΟΡΤΥΧαιοκτρυν"
+CONFUSABLES_TO = "abekmhopctxrbiaeopcyxibmktbhabezhikmnoptyxaioktpuv"
+# Repeated digits avoid ordinary tags such as mplids16 or covid19.
+BRAND_PATTERN = r"\b[a-z]{3,}(?:(\d)\1{1,3}|4d|toto|togel|hoki|win|slot|bet\d*)\b"
+COMPACT_KEYWORD_MIN_LENGTH = 5
+MATH_ALPHANUMERIC_RANGE = (0x1D400, 0x1D7FF)
+MATH_DIGIT_RANGE = (0x1D7CE, 0x1D7FF)
+
+_REPEATED_CHARS = re.compile(r"(.)\1+")
+_NON_ALNUM = re.compile(r"[^0-9a-z]+")
+_BRAND_REGEX = re.compile(BRAND_PATTERN)
+_LEET_TABLE = str.maketrans(LEET_FROM, LEET_TO)
+_CONFUSABLES_TABLE = str.maketrans(CONFUSABLES_FROM, CONFUSABLES_TO)
+
+
+def _collapse_repeats(text: str) -> str:
+    """Rapatkan huruf yang diulang, misalnya gaaacooor menjadi gacor."""
+    return _REPEATED_CHARS.sub(r"\1", text)
+
+
+_KEYWORD_LIST = tuple(_collapse_repeats(word) for word in KEYWORDS)
+_KEYWORD_REGEX = re.compile(
+    r"\b(?:" + "|".join(re.escape(word) for word in _KEYWORD_LIST) + r")\b"
+)
+_COMPACT_KEYWORDS = tuple(
+    compact
+    for compact in (word.replace(" ", "") for word in _KEYWORD_LIST)
+    if len(compact) >= COMPACT_KEYWORD_MIN_LENGTH
+)
+
+
+def _fold(text: str) -> str:
+    """Ubah huruf bergaya dan huruf mirip Sirilik/Yunani menjadi huruf Latin kecil."""
+    folded = unicodedata.normalize("NFKC", text).translate(_CONFUSABLES_TABLE)
+    return folded.casefold()
+
+
+def _deleet_token(token: str) -> str:
+    """Ganti karakter leetspeak hanya pada token yang juga berisi huruf."""
+    has_letter = any(char.isalpha() for char in token)
+    if not has_letter or not any(char in LEET_FROM for char in token):
+        return token
+    return token.translate(_LEET_TABLE)
+
+
+def normalize_for_probe(text: str) -> str:
+    """Seragamkan gaya unicode, huruf besar-kecil, leetspeak, dan huruf berulang."""
+    tokens = (_deleet_token(token) for token in _fold(text).split())
+    return _collapse_repeats(" ".join(tokens))
+
+
+def _has_char_in_range(text: str, code_range: tuple[int, int]) -> bool:
+    """Cek apakah ada karakter teks asli yang berada di rentang kode unicode."""
+    low, high = code_range
+    return any(low <= ord(char) <= high for char in text)
+
+
+def detect_signals(text: str) -> dict[str, bool]:
+    """Deteksi indikator kata kunci, nama situs, huruf bergaya, dan angka bergaya."""
+    normalized = normalize_for_probe(text)
+    compact = _NON_ALNUM.sub("", normalized)
+    keyword_hit = bool(_KEYWORD_REGEX.search(normalized)) or any(
+        word in compact for word in _COMPACT_KEYWORDS
+    )
+    brand_hit = bool(_BRAND_REGEX.search(_fold(text)))
+    styled_digit = _has_char_in_range(text, MATH_DIGIT_RANGE)
+    return {
+        "keyword_hit": keyword_hit,
+        "brand_hit": brand_hit,
+        "math_alnum": _has_char_in_range(text, MATH_ALPHANUMERIC_RANGE),
+        "styled_digit": styled_digit,
+        "flagged": keyword_hit or brand_hit or styled_digit,
+    }

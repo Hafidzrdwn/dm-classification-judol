@@ -6,7 +6,7 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
-from src.config import TIKTOK
+from scraping.tiktok.pengaturan import TIKTOK
 
 _PLACEHOLDER_PREFIXES = ("your_", "replace_with_")
 _ANONYMOUS_ID = "anonymous_account"

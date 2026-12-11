@@ -5,13 +5,12 @@ import unicodedata
 from collections.abc import Iterable
 from dataclasses import dataclass
 
-from src.config import PROBE
+from scraping.youtube.pengaturan import PROBE
 
 _REPEATED_CHARS = re.compile(r"(.)\1+")
 _NON_ALNUM = re.compile(r"[^0-9a-z]+")
 _BRAND_PATTERN = re.compile(PROBE.brand_pattern)
 _LEET_TABLE = str.maketrans(PROBE.leet_from, PROBE.leet_to)
-_CONFUSABLES_TABLE = str.maketrans(PROBE.confusables_from, PROBE.confusables_to)
 
 
 def _collapse_repeats(text: str) -> str:
@@ -37,12 +36,11 @@ class CommentSignals:
     keyword_hit: bool
     brand_hit: bool
     math_alnum: bool
-    styled_digit: bool
 
     @property
     def flagged(self) -> bool:
         """Return True when the comment carries a promotion-style indicator."""
-        return self.keyword_hit or self.brand_hit or self.styled_digit
+        return self.keyword_hit or self.brand_hit
 
 
 @dataclass(frozen=True)
@@ -63,9 +61,8 @@ class ProbeSummary:
 
 
 def _fold(text: str) -> str:
-    """Map styled letters and Cyrillic/Greek look-alikes to plain lowercase Latin."""
-    folded = unicodedata.normalize("NFKC", text).translate(_CONFUSABLES_TABLE)
-    return folded.casefold()
+    """Map styled unicode letters (bold, italic, fullwidth) to plain lowercase."""
+    return unicodedata.normalize("NFKC", text).casefold()
 
 
 def _deleet_token(token: str) -> str:
@@ -82,9 +79,9 @@ def normalize_for_probe(text: str) -> str:
     return _collapse_repeats(" ".join(tokens))
 
 
-def _has_char_in_range(text: str, code_range: tuple[int, int]) -> bool:
-    """Return True if any character of the raw text falls in the code range."""
-    low, high = code_range
+def _has_math_alphanumeric(text: str) -> bool:
+    """Return True if the raw text uses Mathematical Alphanumeric Symbols."""
+    low, high = PROBE.math_alphanumeric_range
     return any(low <= ord(char) <= high for char in text)
 
 
@@ -98,9 +95,7 @@ def detect_signals(text: str) -> CommentSignals:
     return CommentSignals(
         keyword_hit=keyword_hit,
         brand_hit=bool(_BRAND_PATTERN.search(_fold(text))),
-        math_alnum=_has_char_in_range(text, PROBE.math_alphanumeric_range),
-        # Styled digits (𝟳𝟳, 𝟭𝟯𝟴) are almost exclusive to site-name promotions.
-        styled_digit=_has_char_in_range(text, PROBE.math_digit_range),
+        math_alnum=_has_math_alphanumeric(text),
     )
 
 

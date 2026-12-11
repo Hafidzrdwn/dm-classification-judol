@@ -10,8 +10,8 @@ from urllib.parse import urlparse
 from playwright.sync_api import Error as PlaywrightError
 from playwright.sync_api import Page, Response, sync_playwright
 
-from src.config import TIKTOK
-from src.utils.logging import get_logger
+from scraping.tiktok.pengaturan import TIKTOK
+from scraping.file_io import get_logger
 
 logger = get_logger(__name__)
 

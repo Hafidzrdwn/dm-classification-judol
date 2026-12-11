@@ -4,21 +4,21 @@ import argparse
 import sys
 from pathlib import Path
 
-# Ensure repo root is importable when invoked directly as python scripts/01_scrape.py.
-REPO_ROOT = Path(__file__).resolve().parent.parent
+# Ensure repo root is importable when invoked directly as python scraping/tiktok/jalankan_scraping.py.
+REPO_ROOT = Path(__file__).resolve().parents[2]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from src.config import TIKTOK  # noqa: E402
-from src.scraping.privacy import load_author_salt  # noqa: E402
-from src.scraping.tiktok_browser import CaptchaBlockedError, open_browser  # noqa: E402
-from src.scraping.tiktok_collector import (  # noqa: E402
+from scraping.tiktok.pengaturan import TIKTOK  # noqa: E402
+from scraping.tiktok.privacy import load_author_salt  # noqa: E402
+from scraping.tiktok.tiktok_browser import CaptchaBlockedError, open_browser  # noqa: E402
+from scraping.tiktok.tiktok_collector import (  # noqa: E402
     CollectionOptions,
     build_sources,
     run_scrape,
 )
-from src.utils.io import read_json  # noqa: E402
-from src.utils.logging import get_logger  # noqa: E402
+from scraping.file_io import read_json  # noqa: E402
+from scraping.file_io import get_logger  # noqa: E402
 
 logger = get_logger(__name__)
 
