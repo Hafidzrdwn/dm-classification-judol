@@ -1,5 +1,22 @@
 # Log Kemajuan Proyek
 
+### 2026-12-11 | Refactor arsitektur sederhana (prompt refactor, D-021, D-022)
+- **Selesai:**
+  - Kode aplikasi lama dihapus (config dataclass, CLI orkestrasi, Makefile, pyproject, tests, paket kosong, `app/`, `models/`, `reports/`). Semuanya masih ada di riwayat `main`.
+  - Indikator judol dipindah ke `src/utils.py` (`detect_signals`). Hasilnya identik dengan versi lama pada 14.597 komentar dan 122 ringkasan video.
+  - Kode scraping diarsipkan di `scraping/`:
+    - TikTok dipindah apa adanya; hanya import dan path yang diubah.
+    - YouTube direkonstruksi dari log sesi 2 Des (D-021). Skema 4 file dan 82 kueri video cocok dengan data.
+  - Data mentah diberi nama ulang ke `data/raw/yt_*`/`tt_*`, dan file state dipindah ke `data/arsip_scraping/`. Hash SHA-256 identik untuk 11/11 file, dan `data/archive/` yang kosong dihapus.
+  - Lingkungan: dipasang `imbalanced-learn==0.14.2`, `notebook==7.6.6`, `ipykernel==7.4.0`, `nbconvert==7.18.0`. `requirements.txt` dibersihkan.
+  - Notebook 00 (arsip scraping) dan kerangka 01–04 dibuat, termasuk kartu S1–S5 di 03.
+  - Dokumen diselaraskan: README, AGENTS §4, spesifikasi §3.1/§6/§7/§10, PROMPTS, TODO_NOTEBOOK, PANDUAN_TIM, DECISIONS.
+- **File:** `src/utils.py`, `scraping/**`, `notebooks/0*.ipynb`, `requirements.txt`, `.gitignore`, `.env.example`, `results/{tables,figures}/.gitkeep`, `data/arsip_scraping/.gitkeep`, dokumen di atas; penghapusan file lama.
+- **Status verifikasi:** lolos.
+  - `jupyter nbconvert --execute` pada 5 notebook berhasil, tanpa error.
+  - Uji kesamaan indikator, hash data, import 21 modul arsip, dan `--help` kedua CLI semuanya lolos.
+- **Berikutnya:** P3 (02 bagian A: gabung, cleaning, dedup, antrean pelabelan).
+
 ### 2026-12-11 | Keputusan bentuk dataset luaran
 - **Selesai:** orchestrator memilih dataset luaran per platform, apa adanya (D-020): `FP-DM-C-01-DATASET-1..4` + file label. Spesifikasi §10.1/§10.3, README, dan TODO disesuaikan.
 - **Ditunda atas arahan orchestrator:** setup lingkungan, refactor, dan P3. Orchestrator membenahi pondasi proyek sesuai revisi dosen terlebih dahulu.

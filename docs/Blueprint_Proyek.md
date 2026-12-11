@@ -2,7 +2,7 @@
 
 *Studi ketidakseimbangan kelas pada deteksi komentar judi online · CRISP-DM · Jupyter Notebook lokal · Tim: Hafidz, Fajar Ramadhandi Hidayat, M. Fawwaz · Tenggat Kamis, 17 Desember 2026*
 
-> **Status dokumen.** Versi 11 Desember 2026, disusun ulang setelah konsultasi dosen tanggal yang sama. Versi ini menggantikan seluruh isi versi 3 Desember (judol TikTok, 3 kelas). Dokumen ini adalah sumber kebenaran untuk studi kasus, aturan teknis, skenario, dan metrik. Keputusan dan alasannya ada di `docs/DECISIONS.md` (D-012–D-020). Syarat luaran dan penilaian mengikuti `docs/Panduan Final Project Data Mining [UPDATED].pdf` (§10). Dokumen pendamping:
+> **Status dokumen.** Versi 11 Desember 2026, disusun ulang setelah konsultasi dosen tanggal yang sama. Versi ini menggantikan seluruh isi versi 3 Desember (judol TikTok, 3 kelas). Dokumen ini adalah sumber kebenaran untuk studi kasus, aturan teknis, skenario, dan metrik. Keputusan dan alasannya ada di `docs/DECISIONS.md` (D-012–D-022). Syarat luaran dan penilaian mengikuti `docs/Panduan Final Project Data Mining [UPDATED].pdf` (§10). Dokumen pendamping:
 > - `docs/PROMPTS.md`: prompt bertahap.
 > - `docs/PANDUAN_TIM.md`: pembagian tugas, jadwal, dan panduan pelabelan.
 > - `docs/TEMPLATE_TEMUAN.md`: templat penulisan temuan.
@@ -63,15 +63,16 @@ Setiap RQ terjawab dengan bukti pembanding yang adil, **termasuk jawaban "teknik
 
 ### 3.1 Sumber
 
-| Kode | Platform | File (lokasi sekarang) | Baris mentah | Cara pengumpulan |
+| Kode | Platform | File | Baris mentah | Cara pengumpulan |
 |---|---|---|---|---|
-| `yt` | YouTube | `data/archive/youtube/comments_raw.csv` | 11.094 | YouTube Data API v3 resmi, 2 Des 2026 18:33–19:06 UTC. 78 video dari query **topik umum** (berita, olahraga, hiburan, gaming, musik, edukasi) + perluasan channel |
-| `tt` | TikTok | `data/raw/comments_raw.csv` (+ `videos.csv`) | 3.503 | Playwright mode tamu, 2 Des 2026, gabungan dua scraper (D-019). **3.227** dari scraper proyek (19:48–20:22 UTC; 27 video dari 8 query **jargon judol**: jackpot, deposit, scatter, gacor, mahjong ways, rtp, togel, maxwin, + 2 sumber umum). **276** dari scraper rekan tim (16:54–17:05 UTC; 17 video dari query `maxwin` + 6 topik umum; `source` berawalan `rekan:`) |
+| `yt` | YouTube | `data/raw/yt_comments_raw.csv` (+ `yt_videos.csv`) | 11.094 | YouTube Data API v3 resmi, 2 Des 2026 18:33–19:06 UTC. 78 video dari query **topik umum** (berita, olahraga, hiburan, gaming, musik, edukasi) + perluasan channel |
+| `tt` | TikTok | `data/raw/tt_comments_raw.csv` (+ `tt_videos.csv`) | 3.503 | Playwright mode tamu, 2 Des 2026, gabungan dua scraper (D-019). **3.227** dari scraper proyek (19:48–20:22 UTC; 27 video dari 8 query **jargon judol**: jackpot, deposit, scatter, gacor, mahjong ways, rtp, togel, maxwin, + 2 sumber umum). **276** dari scraper rekan tim (16:54–17:05 UTC; 17 video dari query `maxwin` + 6 topik umum; `source` berawalan `rekan:`) |
 
 - **Pembekuan data:** tidak ada scraping tambahan. Data dipakai apa adanya (D-016).
 - **Komentar penipuan di `..\FP_DM`** tidak dipakai karena berasal dari populasi video yang berbeda (D-016).
 - **Data rekan tim sudah digabung** ke file TikTok proyek pada 11 Des (D-019). Hanya baris yang belum ada yang ditambahkan; 35 komentar kembar tidak ikut. Folder `judol-classification-dm/` sudah dihapus.
-- **Lokasi target:** data YouTube dipindah ke `data/raw/` lewat prompt refactor arsitektur. Isi file tidak diubah (D-017).
+- **Lokasi file:** kedua platform ada di `data/raw/` dengan awalan `yt_`/`tt_`. Isi file byte-identik dengan hasil scraping (hash SHA-256 diverifikasi, D-022). File state scraping dipisah ke `data/arsip_scraping/`.
+- **Kode pengumpulan** ada di `scraping/`. Kode YouTube direkonstruksi dari log sesi pengembangan (D-021).
 
 **Etika dan privasi**
 - YouTube diambil lewat API resmi.
@@ -81,7 +82,7 @@ Setiap RQ terjawab dengan bukti pembanding yang adil, **termasuk jawaban "teknik
 
 ### 3.2 Profil awal (angka acuan audit 11 Des, dihitung ulang setelah penggabungan data rekan)
 
-> ⚠️ "Judol (indikator)" adalah hasil heuristik `src/scraping/judol_probe.py` (kata kunci, pola nama situs, huruf bergaya). **Itu bukan label.** Sampel acak menunjukkan banyak positif palsu di TikTok, misalnya deposito bank, "campaign RTP", dan "jackpot" berbahasa asing. Angka resmi untuk laporan dihitung ulang dari label manual.
+> ⚠️ "Judol (indikator)" adalah hasil heuristik `detect_signals` di `src/utils.py` (kata kunci, pola nama situs, huruf bergaya). **Itu bukan label.** Sampel acak menunjukkan banyak positif palsu di TikTok, misalnya deposito bank, "campaign RTP", dan "jackpot" berbahasa asing. Angka resmi untuk laporan dihitung ulang dari label manual.
 
 | Langkah | Baris | Judol (indikator) TikTok | Judol (indikator) YouTube |
 |---|---|---|---|
@@ -286,16 +287,17 @@ Model **tidak pernah** dipilih berdasarkan accuracy.
 
 ---
 
-## 6. Struktur folder dan output (target)
+## 6. Struktur folder dan output
 
-Struktur ini dibuat lewat `prompt/prompt_refactor_arsitektur_sederhana.md`. Sebelum refactor, kode lama di `src/scraping/` dan `scripts/01_scrape.py` hanya arsip proses pengumpulan data dan tidak dijalankan ulang (pembekuan data).
+Struktur ini dibuat lewat `prompt/prompt_refactor_arsitektur_sederhana.md` (D-022).
 
 ```
 EAS/
 ├── README.md, AGENTS.md, requirements.txt
 ├── streamlit_app.py    # visualisasi EDA + hasil akhir; hanya membaca results/
 ├── data/
-│   ├── raw/            # hasil scraping asli YouTube & TikTok (tidak pernah diubah)
+│   ├── raw/            # hasil scraping asli yt_* dan tt_* (tidak pernah diubah)
+│   ├── arsip_scraping/ # state scraping (checkpoint, kandidat video), bukan dataset
 │   ├── labeled/        # antrean pelabelan + file label isian manusia
 │   └── processed/      # dataset_bersih, dataset_berlabel, train, test
 ├── notebooks/
@@ -304,14 +306,18 @@ EAS/
 │   ├── 02_data_preparation.ipynb    # gabung, cleaning, dedup, antrean, cek label, split
 │   ├── 03_modeling.ipynb            # skenario S1–S5 (CV), test sekali, simpan prediksi
 │   └── 04_evaluation.ipynb          # tabel perbandingan, confusion matrix, error analysis, temuan
-├── src/utils.py        # opsional: hanya fungsi yang dipakai ≥ 2 notebook
+├── src/utils.py        # hanya fungsi yang dipakai ≥ 2 notebook (indikator heuristik judol)
+├── scraping/           # arsip kode scraping youtube/ + tiktok/ (tidak dijalankan ulang)
 ├── results/
 │   ├── tables/         # log cleaning, kappa, hasil skenario, CM, prediksi (CSV)
 │   └── figures/        # grafik laporan
 └── docs/
 ```
 
-`data/labeled/` dipertahankan meski tidak ada di struktur target prompt refactor. Alasannya, file label adalah **isian manusia**, bukan turunan kode, sehingga harus terpisah dari `processed/` yang bisa dibuat ulang.
+Ada tiga penyimpangan dari struktur target prompt refactor, masing-masing dengan alasan:
+- `data/labeled/`: file label adalah **isian manusia**, bukan turunan kode, sehingga harus terpisah dari `processed/` yang bisa dibuat ulang (D-017).
+- `scraping/`: Panduan FP meminta proses pengumpulan data bisa ditelusuri ke kode. Kodenya sekitar 2.800 baris di 20 file dan butuh Playwright/API key, sehingga tidak cocok dimasukkan ke notebook 00 (D-021).
+- `data/arsip_scraping/`: memisahkan file state resume dari dataset, supaya `data/raw/` hanya berisi data (D-022).
 
 ### 6.1 Alur data antar-notebook
 
@@ -344,6 +350,7 @@ Notebook 01 bagian berlabel baru bisa diisi setelah 02 bagian B. Urutan "Restart
 - Video dipilih terarah: YouTube lewat topik umum, TikTok lewat jargon judol. Akibatnya prevalensi kelas bukan prevalensi dunia nyata, dan perbedaan antar-platform sebagian adalah artefak sampling.
 - Endpoint komentar TikTok hanya memberi sebagian komentar (misalnya 127 dari 6.800 yang tercatat pada satu video). Urutan komentar TikTok mengikuti relevansi bawaan.
 - Pengumpulan TikTok bukan lewat API resmi (ada risiko ketentuan layanan, lihat §3.1).
+- Kode scraping YouTube direkonstruksi dari log sesi pengembangan setelah terhapus dari repo (D-021). Versinya adalah versi terakhir sebelum dihapus, dan kecocokannya dengan data sudah diuji: skema kolom dan seluruh kueri cocok. Namun perubahan kecil di tengah sesi scraping tidak bisa dipastikan.
 - 276 baris TikTok dari scraper rekan memiliki keterbatasan berikut:
   - `parent_comment_id`, `comment_count`, `play_count`, dan waktu terbit video kosong;
   - `author_hash`-nya memakai salt rekan, sehingga tidak bisa dicocokkan dengan pengomentar dari scraper proyek;
@@ -368,7 +375,7 @@ Notebook 01 bagian berlabel baru bisa diisi setelah 02 bagian B. Urutan "Restart
 | Angka laporan tidak sinkron | Nilai konsistensi turun | Semua angka (notebook, laporan, Streamlit) dibaca dari `results/`; audit konsistensi Rabu 16 Des |
 | Link Streamlit tidak bisa dibuka penilai | Nilai Streamlit + kelengkapan | Deploy ke Streamlit Community Cloud paling lambat Rabu 16 Des; uji dari browser/perangkat lain; aplikasi hanya membutuhkan `results/` |
 | File luaran tidak bisa dijalankan setelah diganti nama | Nilai kelengkapan | Path input ditulis di sel awal notebook; READ-ME memetakan nama file luaran ke path di kode |
-| Lingkungan belum siap | Notebook tidak jalan | Pasang `jupyter`, `ipykernel`, `imbalanced-learn` (lihat `TODO_NOTEBOOK.md`) |
+| Lingkungan tidak sama antar-anggota | Notebook tidak jalan | Semua dependensi terpin di `requirements.txt`; notebook diverifikasi dengan `jupyter nbconvert --execute` |
 
 ---
 
@@ -394,7 +401,7 @@ Sumber: `docs/Panduan Final Project Data Mining [UPDATED].pdf`. Format nama: `FP
 |---|---|---|---|
 | Laporan | `…-REPORT.pdf` | BAB I–V, format PDF | Kerangka §9 |
 | Dataset mentah | `…-DATASET-<n>.csv` | Dataset **sebelum** Data Preparation; csv/xml/json; sesuai kode load | File per platform apa adanya (§10.3, D-020) |
-| Kode program | `…-KODEPROGRAM-<n>.ipynb` | Proses lengkap, bisa dijalankan, sesuai laporan. Jika lebih dari satu file, beri nomor + **READ-ME** berisi isi setiap file | Notebook 00–04 + `streamlit_app.py` (+ `src/utils.py` jika ada). READ-ME memetakan nama luaran ke path di kode |
+| Kode program | `…-KODEPROGRAM-<n>.ipynb` | Proses lengkap, bisa dijalankan, sesuai laporan. Jika lebih dari satu file, beri nomor + **READ-ME** berisi isi setiap file | Notebook 00–04 + `streamlit_app.py` + `src/utils.py` + arsip `scraping/`. READ-ME memetakan nama luaran ke path di kode |
 | Link Streamlit | `…-LINKSTREAMLIT.pdf` | Visualisasi EDA **dan** hasil akhir modeling, sesuai laporan | `streamlit_app.py` (D-018), di-deploy, link dites dari browser lain |
 
 ### 10.2 Kepatuhan terhadap ketentuan panduan
@@ -408,7 +415,7 @@ Sumber: `docs/Panduan Final Project Data Mining [UPDATED].pdf`. Format nama: `FP
 | Preprocessing, algoritma, dan metrik disertai alasan | Kartu skenario §5.3, pengaturan bersama §5.2, tabel metrik §5.5 |
 | Nilai tinggi bukan satu-satunya dasar; hasil dikaitkan dengan kasus | Fokus RQ pada dampak imbalance dan trade-off; `TEMPLATE_TEMUAN.md` |
 | BAB IV menjelaskan makna dan implikasi, bukan mengulang BAB III | §9; templat temuan bagian "Tafsir" |
-| Semua proses di laporan bisa ditelusuri ke kode | Satu notebook per tahap CRISP-DM. **Termasuk pengumpulan data:** kode scraping dikumpulkan lewat `00_scraping` (arsip, tidak dijalankan ulang) |
+| Semua proses di laporan bisa ditelusuri ke kode | Satu notebook per tahap CRISP-DM. **Termasuk pengumpulan data:** kode scraping ada di `scraping/` dan diringkas di `00_scraping` (arsip, tidak dijalankan ulang). Kode YouTube direkonstruksi dari log sesi (D-021) |
 | Laporan, dataset, kode, dan visualisasi konsisten | Semua angka dibaca dari `results/` oleh notebook, laporan, dan Streamlit; audit P18 |
 | Kompleksitas lebih tinggi jika relevan dan benar | Kappa antar-pelabel, analisis per platform, pengukuran kebocoran templat, error analysis out-of-fold. Ditambah hanya jika menjawab masalah konkret (§2.4) |
 | Telat = nilai −10 | Target terkumpul Kamis 17 Des, dengan QA di pagi hari |

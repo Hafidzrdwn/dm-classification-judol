@@ -43,7 +43,7 @@ Prioritas saat aturan bertabrakan: **Aturan Emas > Bertanya > Aturan Teknis Eksp
 2. **Tanpa data sintetis di dataset.** Dilarang membuat, menggandakan, atau mengisi data/label buatan. SMOTE hanya boleh berjalan di dalam fold train lewat Pipeline, sebagai perlakuan yang diuji (S3).
 3. **Label hanya dari manusia.**
    - Label tidak boleh berasal dari kata kunci, aturan, model, atau LLM. Kamu **tidak boleh** melabeli komentar.
-   - Indikator heuristik `judol_probe.py` hanya boleh dipakai untuk memilih sampel overlap kappa dan untuk analisis pembanding.
+   - Indikator heuristik `detect_signals` (`src/utils.py`) hanya boleh dipakai untuk memilih sampel overlap kappa dan untuk analisis pembanding.
 4. **Reproducible.** `SEED = 42`, path relatif via `pathlib`, versi library dipin di `requirements.txt`.
 5. **Rahasia dan privasi.**
    - Salt hash (`AUTHOR_HASH_SALT`) hanya di `.env`, tidak pernah di-commit atau di-print.
@@ -99,21 +99,28 @@ Prioritas saat aturan bertabrakan: **Aturan Emas > Bertanya > Aturan Teknis Eksp
 
 ## 4. Struktur Proyek
 
-Struktur **target** di bawah ini dibangun lewat `prompt/prompt_refactor_arsitektur_sederhana.md`. Sebelum refactor selesai, `src/scraping/`, `scripts/`, `tests/`, dan `Makefile` hanya arsip pengumpulan data. Jangan menambah modul baru di sana.
+Struktur ini dibangun lewat `prompt/prompt_refactor_arsitektur_sederhana.md` (D-022).
 
 ```
 EAS/
 ├── README.md, AGENTS.md, requirements.txt
-├── streamlit_app.py   # visualisasi EDA + hasil akhir; hanya membaca results/
-├── data/raw/          # hasil scraping asli (immutable)
-├── data/labeled/      # antrean pelabelan + label isian manusia
-├── data/processed/    # dataset_bersih, dataset_berlabel, train, test
-├── notebooks/         # 00_scraping, 01_data_understanding, 02_data_preparation, 03_modeling, 04_evaluation
-├── src/utils.py       # opsional: hanya fungsi yang dipakai ≥ 2 notebook
-├── results/tables/    # semua angka hasil (CSV)
-├── results/figures/   # grafik laporan
-└── docs/              # spesifikasi, keputusan, progres, panduan tim, prompt, templat temuan
+├── streamlit_app.py      # visualisasi EDA + hasil akhir; hanya membaca results/ (dibuat di P17)
+├── data/raw/             # hasil scraping asli yt_* dan tt_* (immutable)
+├── data/arsip_scraping/  # state scraping (checkpoint, kandidat), bukan dataset
+├── data/labeled/         # antrean pelabelan + label isian manusia
+├── data/processed/       # dataset_bersih, dataset_berlabel, train, test
+├── notebooks/            # 00_scraping, 01_data_understanding, 02_data_preparation, 03_modeling, 04_evaluation
+├── src/utils.py          # hanya fungsi yang dipakai ≥ 2 notebook (sekarang: indikator heuristik judol)
+├── scraping/             # arsip kode scraping YouTube + TikTok; tidak dijalankan ulang
+├── results/tables/       # semua angka hasil (CSV)
+├── results/figures/      # grafik laporan
+└── docs/                 # spesifikasi, keputusan, progres, panduan tim, prompt, templat temuan
 ```
+
+`scraping/` adalah **arsip** kode yang menghasilkan `data/raw/`. Folder ini wajib ada karena Panduan FP meminta proses pengumpulan data bisa ditelusuri ke kode. Aturan untuk folder ini:
+- Prinsip struktur di bawah tidak berlaku untuknya, karena kodenya dipindah apa adanya.
+- Jangan menambah modul atau mengubah logikanya.
+- Jangan menjalankannya tanpa persetujuan orchestrator.
 
 Prinsip struktur:
 

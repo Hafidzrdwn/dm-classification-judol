@@ -73,7 +73,7 @@ Per platform, tampilkan:
 - porsi balasan; distribusi panjang teks;
 - konsentrasi komentar per video (top-10 video);
 - porsi huruf/angka bergaya Unicode dan homoglyph; perkiraan kasar komentar non-Indonesia;
-- porsi indikator judol dari judol_probe.
+- porsi indikator judol dari `detect_signals` (`src/utils.py`).
 Tandai setiap angka indikator dengan "indikator, bukan label".
 Tulis satu paragraf tentang artefak sampling: TikTok dicari lewat jargon judol,
 YouTube lewat topik umum.
@@ -100,7 +100,7 @@ Tampilkan:
 (3) panjang teks, porsi teks tersamar, dan porsi mention per kelompok;
 (4) konsentrasi judol per video;
 (5) porsi buang/ragu per platform, dari log_cleaning.csv;
-(6) opsional: presisi/recall indikator judol_probe terhadap label manual per platform
+(6) opsional: presisi/recall indikator detect_signals terhadap label manual per platform
     ("indikator, bukan label").
 Angka yang dipakai untuk gerbang S5 (porsi judol tersamar) dihitung dari train.csv saja.
 Simpan 01_distribusi_2x2.png dan results/tables/eda_2x2.csv.
@@ -122,7 +122,8 @@ Kriteria selesai:
 Buat notebooks/02_data_preparation.ipynb bagian A.
 
 Langkah:
-1. Baca file YouTube dan TikTok dari data/raw/ dan petakan ke skema gabungan (spesifikasi §3.3):
+1. Baca data/raw/yt_comments_raw.csv + yt_videos.csv dan tt_comments_raw.csv + tt_videos.csv,
+   lalu petakan ke skema gabungan (spesifikasi §3.3):
    - comment_id dan video_id dibaca sebagai string;
    - platform (youtube/tiktok);
    - kueri_sumber diambil dari file videos: YouTube → kolom query, TikTok → kolom source;
@@ -135,7 +136,7 @@ Langkah:
 5. Catat setiap langkah ke results/tables/log_cleaning.csv dengan kolom:
    langkah, platform, baris_sebelum, baris_sesudah, dibuang.
 6. Simpan data/processed/dataset_bersih.csv.
-7. Sampel overlap 150 komentar (random_state=42): 75 berindikator judol_probe dan
+7. Sampel overlap 150 komentar (random_state=42): 75 berindikator detect_signals dan
    75 tidak. Di setiap setengahnya, komposisi platform proporsional.
    Simpan sebagai data/labeled/antrean_overlap.csv.
 8. Sisanya diacak (seed 42) dan dibagi tiga rata per platform, lalu diberi nomor urut

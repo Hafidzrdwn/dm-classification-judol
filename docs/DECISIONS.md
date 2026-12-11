@@ -1,7 +1,7 @@
 # Keputusan Teknis Proyek
 
-> **Status per 11 Desember 2026 (setelah konsultasi dosen).** Keputusan yang berlaku untuk eksperimen adalah **D-012–D-020**.
-> - **D-001–D-004** (arsitektur paket `src/`, `Makefile`/`run_all.py`, lokasi `reports/`) akan digantikan struktur notebook di D-017. Entri lama tetap disimpan untuk menjelaskan kode arsip.
+> **Status per 11 Desember 2026 (setelah konsultasi dosen dan refactor).** Keputusan yang berlaku adalah **D-012–D-022**.
+> - **D-001–D-004** (arsitektur paket `src/`, `Makefile`/`run_all.py`, lokasi `reports/`) sudah digantikan struktur notebook (D-017, D-022). Entri lama tetap disimpan sebagai riwayat.
 > - **D-005–D-011** (scraping) menjelaskan cara data dikumpulkan dan menjadi bahan BAB II. Pengumpulan data sudah selesai dan dibekukan (D-016).
 > - **D-008 sebagian tidak berlaku lagi:** data YouTube kini dipakai lagi (D-012).
 >
@@ -277,3 +277,48 @@
   - Tidak ada handle di file luaran:
     - TikTok: identitas sudah di-hash (D-019).
     - YouTube: hanya menyimpan `channel_id` milik video (D-005), bukan identitas pengomentar.
+
+### D-021: Kode scraping YouTube direkonstruksi dari log sesi dan diarsipkan bersama kode TikTok di `scraping/`
+- Konteks:
+  - Panduan FP meminta semua proses di laporan, termasuk pengumpulan data, bisa ditelusuri ke kode yang dikumpulkan.
+  - Kode scraping YouTube (`api_retry`, `youtube_client`, `video_discovery`, `video_catalog`, `collector`, `targeted*`) dihapus dari repo saat pivot ke TikTok (D-008) tanpa snapshot. Commit lama ada di `.git` yang sudah dibuang.
+  - Data YouTube kembali dipakai (D-012), sehingga kodenya dibutuhkan lagi.
+- Opsi yang dipertimbangkan:
+  1. Memulihkan `.git` lama dari Recycle Bin.
+  2. Merekonstruksi dari log sesi pengembangan Claude 2 Des.
+  3. Cukup mendokumentasikan di notebook 00 dan mengakuinya sebagai keterbatasan.
+- Keputusan: Opsi 2 (keputusan orchestrator, 11 Des).
+  - Seluruh operasi tulis/edit file di log diputar ulang sampai saat file dihapus, lalu dirapikan ulang dengan `ruff format`, sama seperti alur aslinya.
+  - Konfigurasi era YouTube diambil dari pembacaan file terakhir sebelum bagian YouTube dihapus.
+  - Kodenya disimpan di `scraping/youtube/`, berdampingan dengan kode TikTok yang dipindah apa adanya ke `scraping/tiktok/`.
+  - `scraping/file_io.py` dipakai bersama: versi era YouTube adalah subset dari versi sekarang.
+  - `scraping/youtube/judol_probe.py` sengaja dipertahankan dalam versi lama, karena itulah indikator yang dipakai saat video YouTube dipilih.
+- Alasan:
+  - Kebutuhan keterlacakan dari panduan (d). Opsi 2 tidak bergantung pada file yang mungkin sudah hilang.
+  - Kecocokan rekonstruksi dengan data sudah diuji:
+    - skema kolom keempat file YouTube (`comments`, `videos`, `video_probes`, kandidat) sama persis dengan header data mentah;
+    - seluruh 82 nilai `query` di `yt_videos.csv` cocok dengan daftar kueri di konfigurasi hasil rekonstruksi (60 video mode `all`, 22 video mode `targeted`);
+    - semua import antar-modul ter-resolve, pyflakes bersih, dan CLI `--help` berjalan.
+  - Keterbatasan (dicatat di spesifikasi §7): ini versi terakhir sebelum dihapus, sehingga perubahan kecil di tengah sesi scraping tidak bisa dipastikan.
+
+### D-022: Hasil refactor arsitektur: struktur akhir, nama data mentah, dan isi `src/utils.py`
+- Konteks: Prompt refactor arsitektur sederhana. Kode lama berbentuk aplikasi (17 class/dataclass, config 261 baris, CLI, test suite) yang hanya melayani scraping yang sudah dibekukan, sedangkan alur analisis (notebook) belum ada.
+- Opsi yang dipertimbangkan:
+  1. Mempertahankan paket `src/` + `scripts/` dan menambah notebook di atasnya.
+  2. Notebook sebagai alur utama, `src/utils.py` hanya untuk fungsi bersama, dan kode scraping sebagai arsip terpisah.
+- Keputusan: Opsi 2 (disetujui orchestrator, 11 Des). Rinciannya:
+  - **Dihapus** (tetap ada di riwayat `main`): `src/config.py`, `src/utils/`, paket kosong `src/{labeling,preprocessing,modeling,evaluation}`, `scripts/`, `tests/`, `Makefile`, `pyproject.toml`, `requirements-dev.txt`, `requirements-scrape.txt`, `app/`, `models/`, `reports/`.
+  - **Data mentah** di `data/raw/` diberi awalan platform:
+    - YouTube: `yt_comments_raw.csv`, `yt_videos.csv`, `yt_video_probes.csv`;
+    - TikTok: `tt_comments_raw.csv`, `tt_videos.csv`, `tt_video_probes.csv`.
+    File state resume dipindah ke `data/arsip_scraping/`. File dipindah biasa (bukan `git mv`, karena `data/` tidak dilacak git), dan isinya byte-identik (SHA-256 sebelum = sesudah, 11/11 file).
+  - **`src/utils.py`** berisi `detect_signals` dan fungsi bantunya, dengan konstanta indikator sebagai variabel modul dan hasil berupa dict. Fungsi ini dipakai notebook 01 (EDA indikator), 02 (sampel overlap), dan 04 (penanda teks tersamar).
+  - **`requirements.txt`**:
+    - ditambah `imbalanced-learn`, `notebook`, `ipykernel`, `nbconvert`;
+    - dibuang `emoji`, `plotly`, `joblib`, `rapidfuzz`, `datasketch`, `shap`;
+    - `python-dotenv`, `playwright`, dan `google-api-python-client` pindah ke `scraping/requirements.txt`.
+  - **Notebook**: 00 (arsip scraping, `JALANKAN_SCRAPING = False`) dan kerangka 01–04 sesuai prompt P1–P16. Kartu skenario S1–S5 disalin dari spesifikasi §5.3.
+- Alasan:
+  - Arahan dosen (d): notebook lokal per tahap CRISP-DM dan alur yang bisa ditelusuri.
+  - Kebutuhan keterlacakan kode pengumpulan data (d, D-021).
+  - Logika indikator tidak berubah: hasil `src/utils.detect_signals` identik dengan `judol_probe` lama pada seluruh 14.597 komentar mentah, begitu juga ringkasan probe untuk 122 video. Dengan begitu, angka audit indikator di spesifikasi §3.2 tetap berlaku.

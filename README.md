@@ -19,37 +19,53 @@ Pendekatannya CRISP-DM di Jupyter Notebook lokal: TF-IDF kata (1–2 gram), Logi
 | `docs/PANDUAN_TIM.md` | Peran, jadwal 11–17 Des, titik sinkronisasi, panduan pelabelan |
 | `docs/PROMPTS.md` | Prompt bertahap P0–P18 dengan kriteria selesai |
 | `docs/TEMPLATE_TEMUAN.md` | Templat temuan per skenario dan rangkuman RQ |
-| `docs/TODO_NOTEBOOK.md` | Notebook yang harus dibuat, ketidaksesuaian kode lama, lingkungan |
-| `docs/DECISIONS.md` | Keputusan dan alasannya (yang berlaku: D-012–D-020) |
+| `docs/TODO_NOTEBOOK.md` | Status notebook, lingkungan, dan luaran yang masih terbuka |
+| `docs/DECISIONS.md` | Keputusan dan alasannya (yang berlaku: D-012–D-022) |
 | `docs/PROGRESS.md` | Log kemajuan |
 
 ## Data
 
 Data dibekukan pada scraping 2 Desember 2026 dan tidak ada scraping tambahan.
 
-| Sumber | Lokasi sekarang | Baris mentah |
-|---|---|---|
-| YouTube (API resmi) | `data/archive/youtube/comments_raw.csv` | 11.094 |
-| TikTok (Playwright, query jargon; termasuk 276 komentar dari scraper rekan tim, D-019) | `data/raw/comments_raw.csv` | 3.503 |
+| Sumber | File komentar | File video | Baris mentah |
+|---|---|---|---|
+| YouTube (API resmi, kueri topik umum) | `data/raw/yt_comments_raw.csv` | `data/raw/yt_videos.csv` | 11.094 |
+| TikTok (Playwright, kueri jargon; termasuk 276 komentar dari scraper rekan tim, D-019) | `data/raw/tt_comments_raw.csv` | `data/raw/tt_videos.csv` | 3.503 |
 
-- Data YouTube akan dipindah ke `data/raw/` saat refactor; isinya tidak diubah.
+- `data/raw/*_video_probes.csv` adalah jejak audit pemilihan video. `data/arsip_scraping/` berisi file state untuk melanjutkan scraping. Keduanya bukan input model.
 - Identitas akun hanya disimpan sebagai hash bersalt, dan dataset gabungan tidak membawa kolom identitas.
-- Folder `data/` tidak masuk git, sehingga file label dibagikan lewat folder bersama.
+- Folder `data/` tidak masuk git, sehingga file data dan label dibagikan lewat folder bersama.
 
 ## Struktur
 
-**Target** (dibuat lewat `prompt/prompt_refactor_arsitektur_sederhana.md`):
-
 ```
-data/raw/ · data/labeled/ · data/processed/
-notebooks/00_scraping · 01_data_understanding · 02_data_preparation · 03_modeling · 04_evaluation
-streamlit_app.py · src/utils.py (opsional) · results/tables/ · results/figures/ · docs/
+EAS/
+├── README.md, AGENTS.md, requirements.txt, .env.example
+├── streamlit_app.py      # (dibuat di P17) visualisasi EDA + hasil akhir; hanya membaca results/
+├── data/
+│   ├── raw/              # yt_* dan tt_*: hasil scraping asli (tidak pernah diubah)
+│   ├── arsip_scraping/   # state scraping (checkpoint, kandidat video), bukan dataset
+│   ├── labeled/          # antrean pelabelan + label isian manusia
+│   └── processed/        # dataset_bersih, dataset_berlabel, train, test
+├── notebooks/            # 00_scraping, 01_data_understanding, 02_data_preparation, 03_modeling, 04_evaluation
+├── src/utils.py          # indikator heuristik judol (indikator, bukan label), dipakai notebook 01, 02, 04
+├── scraping/             # arsip kode scraping YouTube dan TikTok (tidak dijalankan ulang, lihat scraping/README.md)
+├── results/tables/       # semua angka hasil (CSV)
+├── results/figures/      # grafik laporan
+└── docs/
 ```
 
-**Saat ini (sebelum refactor):**
-- `src/scraping/`, `scripts/01_scrape.py`, `tests/`, dan `Makefile` adalah arsip kode pengumpulan data dan **tidak dijalankan ulang**.
-- `notebooks/` masih kosong.
-- `scripts/run_all.py` dan `Makefile` masih merujuk skrip lama yang tidak ada (lihat `docs/TODO_NOTEBOOK.md`).
+| File | Isi |
+|---|---|
+| `notebooks/00_scraping.ipynb` | Arsip proses scraping: metode, pengaturan, ringkasan file mentah (sakelar `JALANKAN_SCRAPING = False`) |
+| `notebooks/01_data_understanding.ipynb` | Business Understanding + EDA data mentah per platform dan data berlabel 2×2 |
+| `notebooks/02_data_preparation.ipynb` | Gabung, cleaning, dedup, antrean pelabelan, kappa, split |
+| `notebooks/03_modeling.ipynb` | Kerangka evaluasi, Dummy, skenario S1–S5 (CV), gerbang, pembukaan test sekali |
+| `notebooks/04_evaluation.ipynb` | Error analysis out-of-fold, perbandingan akhir, metrik per platform, kebocoran templat |
+| `src/utils.py` | Fungsi `detect_signals`: indikator kata kunci, nama situs, huruf/angka bergaya |
+| `scraping/` | Kode yang menghasilkan `data/raw/` (YouTube direkonstruksi dari log sesi, D-021) |
+
+Notebook 01–04 masih berupa kerangka (heading + TODO per prompt). Isinya dikerjakan lewat `docs/PROMPTS.md`.
 
 ## Setup
 
@@ -59,9 +75,15 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-Library yang belum terpasang dan masih perlu ditambahkan ke requirements (lihat `docs/TODO_NOTEBOOK.md` §3): `imbalanced-learn`, `jupyter`, `ipykernel`, `nbconvert`. File `.env` (dari `.env.example`) hanya dibutuhkan kode scraping arsip.
+`requirements.txt` sudah memuat semua kebutuhan notebook dan Streamlit, termasuk `imbalanced-learn`, `notebook`, `ipykernel`, dan `nbconvert`. Kebutuhan arsip scraping ada di `scraping/requirements.txt`, sedangkan `.env` (dari `.env.example`) hanya dibaca arsip scraping.
 
-## Urutan menjalankan (target)
+Restart & Run All dari terminal:
+
+```powershell
+jupyter nbconvert --to notebook --execute --inplace notebooks/0*.ipynb
+```
+
+## Urutan menjalankan
 
 1. `02_data_preparation.ipynb` bagian A: gabung, cleaning, dedup → `dataset_bersih.csv` + antrean pelabelan.
 2. **Pelabelan manual** (`docs/PANDUAN_TIM.md` §3) → `data/labeled/label_*.csv`.
