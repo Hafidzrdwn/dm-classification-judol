@@ -1,42 +1,38 @@
-# Arsip Kode Scraping
+# Kode Scraping (arsip)
 
-Folder ini menyimpan kode yang menghasilkan data mentah di `data/raw/`, supaya proses pengumpulan data bisa ditelusuri (Panduan FP).
+Folder ini berisi kode yang menghasilkan file di `data/raw/`. Kodenya disimpan supaya cara pengumpulan data bisa ditelusuri, tetapi tidak perlu dijalankan lagi karena data sudah final sejak 2 Desember 2026. Ringkasan cara kerjanya juga ada di `notebooks/00_scraping.ipynb`.
 
-- Data sudah dibekukan sejak 2 Des 2026 (D-016), jadi kode ini **tidak dijalankan ulang**.
-- Notebook `notebooks/00_scraping.ipynb` menjelaskan alurnya dan memuat sakelar `JALANKAN_SCRAPING = False`.
+| Isi | Keterangan |
+|---|---|
+| `youtube/` | Scraper YouTube Data API v3. **Mode all** mencari video dari kueri topik umum. **Mode targeted** memeriksa sampel komentar banyak video dulu, lalu hanya memanen video yang lolos ambang indikator judol. |
+| `tiktok/` | Scraper TikTok dengan Playwright tanpa login. Video dicari lewat jargon judol dan hashtag, lalu diperiksa dan dipanen dengan cara yang sama. |
+| `file_io.py` | Fungsi baca/tulis CSV dan JSON serta logger, dipakai kedua scraper. |
 
-| Folder | Sumber | Menghasilkan |
-|---|---|---|
-| `youtube/` | YouTube Data API v3 (kunci API dari `.env`) | `data/raw/yt_comments_raw.csv`, `yt_videos.csv`, `yt_video_probes.csv` |
-| `tiktok/` | Playwright mode tamu (tanpa login) | `data/raw/tt_comments_raw.csv`, `tt_videos.csv`, `tt_video_probes.csv` |
-| `file_io.py` | Dipakai kedua scraper | Fungsi baca/tulis CSV-JSON dan logger |
+File yang dihasilkan:
+- `data/raw/{yt,tt}_comments_raw.csv`, `_videos.csv`, dan `_video_probes.csv`;
+- file state (checkpoint dan kandidat video) di `data/arsip_scraping/`.
 
-File state untuk melanjutkan scraping (checkpoint, kandidat video) ada di `data/arsip_scraping/`, terpisah dari dataset.
+## Kalau tetap ingin menjalankan
 
-## Cara menjalankan (hanya untuk penelusuran)
+- Pasang kebutuhannya dengan `pip install -r scraping/requirements.txt`, lalu `python -m playwright install chromium`.
+- Isi `.env` mengikuti `.env.example`:
+  - `AUTHOR_HASH_SALT` dipakai untuk meng-hash ID penulis dan kreator;
+  - `YOUTUBE_API_KEY` khusus untuk YouTube.
 
-Jalankan dari root proyek:
+  Kalau salah satunya kosong, scraper langsung berhenti.
+- Jalankan dari root proyek, misalnya `python -m scraping.youtube.jalankan_scraping --help` atau `python -m scraping.tiktok.jalankan_scraping --help`.
+- **Scraper menulis ulang seluruh file mentah.** Isi file dibaca, komentar baru ditambahkan, lalu semuanya disimpan kembali. Akibatnya:
+  - format baris lama bisa ikut berubah;
+  - komentar baru di-hash dengan salt yang mungkin berbeda dari data lama.
 
-```bash
-pip install -r scraping/requirements.txt
-python -m playwright install chromium
-python -m scraping.youtube.jalankan_scraping --help
-python -m scraping.tiktok.jalankan_scraping --help
-```
+  Jadi jangan jalankan scraper ke `data/raw/` yang dipakai analisis.
 
-Isi `.env` mengikuti `.env.example`:
-- `AUTHOR_HASH_SALT` dipakai untuk meng-hash ID penulis dan kreator;
-- `YOUTUBE_API_KEY` hanya dibutuhkan scraper YouTube.
+## Asal kode
 
-Menjalankan scraper akan **menambah** baris ke file mentah. Karena itu, jangan jalankan lagi tanpa persetujuan tim.
-
-## Catatan asal-usul kode
-
-- **TikTok:** dipindah apa adanya dari `src/scraping/` dan `scripts/01_scrape.py`. Hanya baris import dan path file yang diubah.
-  - Logika indikator judolnya sekarang meng-import `src/utils.py`.
-  - Hasil `src/utils.py` identik dengan versi lama pada seluruh 14.597 komentar mentah.
-- **YouTube:** kode aslinya terhapus dari repo saat pivot ke TikTok (D-008), lalu **direkonstruksi** dari log sesi pengembangan 2 Des 2026 (D-021).
-  - Caranya: memutar ulang seluruh operasi tulis/edit file, lalu dicocokkan dengan pembacaan file terakhir.
-  - Ini versi terakhir sebelum dihapus. Kalau ada perubahan kecil di tengah sesi scraping, perubahan itu tidak bisa dipastikan.
-  - Kecocokannya diuji: skema kolom keempat file YouTube sama persis dengan header data mentah.
-  - `youtube/judol_probe.py` sengaja dipertahankan dalam versi lama, karena itulah indikator yang dipakai saat video YouTube dipilih. Versi ini belum mengenali homoglyph Sirilik/Yunani maupun angka bergaya.
+- **TikTok:** dipindah apa adanya dari struktur proyek sebelumnya. Yang berubah hanya import dan path file.
+  - Pemeriksaan indikator judolnya sekarang memakai `src/utils.py`.
+  - Hasil `src/utils.py` sudah dicek sama persis dengan versi lama pada seluruh 14.597 komentar mentah.
+- **YouTube:** kode aslinya sempat terhapus saat proyek beralih ke TikTok, lalu disusun ulang dari log sesi pengembangan.
+  - Kecocokannya sudah dicek: kolom keempat file keluarannya sama dengan header data mentah, dan semua 82 kueri di `yt_videos.csv` ada di pengaturannya.
+  - Ini versi terakhir sebelum kode dihapus, jadi perubahan kecil selama scraping berlangsung tidak bisa dipastikan.
+  - `youtube/judol_probe.py` sengaja dibiarkan versi lama, karena versi itulah yang dipakai saat memilih video YouTube.

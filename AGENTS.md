@@ -155,6 +155,10 @@ Prinsip struktur:
   - Sel pertama markdown: tujuan, input, output, dan posisi di CRISP-DM.
   - Sel kedua: import dan variabel global.
   - Setiap langkah: markdown "apa dan kenapa" → kode → markdown "hasil dan temuan" dengan angka nyata dari output.
+- **Gaya tulisan notebook dan README:**
+  - Bahasanya natural dan ringkas, tidak bertele-tele, dan tidak terdengar seperti tulisan AI.
+  - Jangan merujuk dokumen di `docs/`, termasuk nomor keputusan `D-xxx`, prompt `Pxx`, nomor bagian spesifikasi, maupun nama file `.md`. Isinya ditulis langsung.
+  - Angka hanya diambil dari `results/`.
 - **Syarat notebook:** lolos **Restart & Run All**. Bagian yang belum dikerjakan cukup diisi heading, kartu skenario, dan `TODO`, tanpa hasil palsu.
 - **Dependensi:** tambah library hanya jika perlu, sebutkan alasannya di laporan penyelesaian, dan pin versinya di `requirements.txt`.
 

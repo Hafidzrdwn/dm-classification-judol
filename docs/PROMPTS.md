@@ -204,7 +204,7 @@ Kriteria selesai:
 
 ## Modeling
 
-Semua skenario ditulis di `notebooks/03_modeling.ipynb` dengan pola berikut: kartu skenario (markdown, disalin dari spesifikasi §5.3) → kode → hasil dan temuan. Kartu ditulis **sebelum** kode dijalankan.
+Semua skenario ditulis di `notebooks/03_modeling.ipynb` dengan pola berikut: kartu skenario → kode → hasil dan temuan. Kartu S1–S5 sudah ada di notebook; isinya setara dengan spesifikasi §5.3, tetapi ditulis tanpa merujuk dokumen. Kartu ditulis **sebelum** kode dijalankan.
 
 ### P7: Kerangka evaluasi bersama + Dummy *(Hafidz)*
 

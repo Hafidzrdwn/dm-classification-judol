@@ -1,5 +1,18 @@
 # Log Kemajuan Proyek
 
+### 2026-12-12 | Penulisan ulang README dan markdown notebook
+- **Selesai:**
+  - README utama dan `scraping/README.md` ditulis ulang supaya ringkas dan tanpa rujukan ke `docs/`. Penjelasan bahwa scraper menulis ulang seluruh file mentah juga diperbaiki.
+  - Markdown kelima notebook ditulis ulang dengan bahasa yang lebih natural. Kartu S1–S5 isinya tetap, tetapi tanpa rujukan dokumen dan tanpa angka audit.
+  - Notebook 00 kini menyimpan `results/tables/ringkasan_data_mentah.csv` dan `asal_data_mentah.csv`. Angka di markdown-nya diisi dari kedua file itu: 14.597 komentar; YouTube mode all 4.858 (56 video) dan mode targeted 6.236 (22 video); TikTok proyek 3.227 (27 video) dan rekan 276 (17 video).
+  - Aturan gaya tulisan ditambahkan ke AGENTS §5.
+- **File:** `README.md`, `scraping/README.md`, `notebooks/0*.ipynb`, `results/tables/{ringkasan,asal}_data_mentah.csv`, `AGENTS.md`, `docs/Blueprint_Proyek.md` (§6.1), `docs/PROMPTS.md`
+- **Status verifikasi:** lolos.
+  - `jupyter nbconvert --execute` pada 5 notebook berjalan tanpa error.
+  - Tidak ada rujukan `docs/` di notebook maupun README.
+  - Hash data mentah tetap 11/11.
+- **Berikutnya:** P3.
+
 ### 2026-12-11 | Refactor arsitektur sederhana (prompt refactor, D-021, D-022)
 - **Selesai:**
   - Kode aplikasi lama dihapus (config dataclass, CLI orkestrasi, Makefile, pyproject, tests, paket kosong, `app/`, `models/`, `reports/`). Semuanya masih ada di riwayat `main`.

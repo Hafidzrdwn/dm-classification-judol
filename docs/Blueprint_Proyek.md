@@ -323,6 +323,7 @@ Ada tiga penyimpangan dari struktur target prompt refactor, masing-masing dengan
 
 | Langkah | Membaca | Menulis |
 |---|---|---|
+| 00 | `data/raw/` (hanya baca) | `results/tables/ringkasan_data_mentah.csv`, `asal_data_mentah.csv` |
 | 02 bagian A | `data/raw/` | `data/processed/dataset_bersih.csv`, `data/labeled/antrean_*.csv`, `results/tables/log_cleaning.csv` |
 | Pelabelan manual | `data/labeled/antrean_*.csv` | `data/labeled/label_*.csv` |
 | 02 bagian B | `dataset_bersih.csv`, `data/labeled/label_*.csv` | `data/processed/dataset_berlabel.csv`, `train.csv`, `test.csv`, `results/tables/kappa.csv` |
