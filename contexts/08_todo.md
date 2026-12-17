@@ -41,12 +41,14 @@ Kelima notebook sudah ada dan lolos `jupyter nbconvert --execute`. Notebook 01�
 ## 5. Luaran pengumpulan (Panduan FP)
 
 - [x] Kelas C, kelompok 01, sehingga semua nama berawalan `FP-DM-C-01-` (dari `..\FP_DM\src\modus\config.py`).
-- [x] Bentuk dataset: file per platform apa adanya, `DATASET-1..4` + file label (spesifikasi §10.3, D-020). Salinan bernama luaran dibuat saat P18.
-- [ ] READ-ME luaran, ditulis Fawwaz pada Rabu 16 Des. Isinya:
+- [x] Bentuk dataset: file per platform apa adanya, `DATASET-1..4` + file label (spesifikasi §10.3, D-020). Salinan bernama luaran dibuat 17 Des: `DATASET-1..11` (D-033).
+- [x] READ-ME luaran `FP-DM-C-01-READ-ME.pdf` dibuat agent atas pilihan pengguna, 17 Des (sebelumnya dijadwalkan Fawwaz). Isinya:
   - daftar setiap `KODEPROGRAM-<n>` beserta isinya;
   - urutan menjalankan;
   - pemetaan nama file luaran ke path di kode, termasuk `src/utils.py` dan arsip `scraping/`.
 - [ ] Notebook tetap bisa dijalankan setelah diganti nama. Path input ditulis di sel awal; jangan ada notebook yang meng-import notebook lain.
-- [ ] `LINKSTREAMLIT.pdf` berisi link yang sudah dites dari browser lain.
+- [x] `LINKSTREAMLIT.pdf` dibuat (17 Des) dengan https://dm-classification-judol.streamlit.app/
+- [ ] Link Streamlit dites dari jendela penyamaran (cek dari alat otomatis dialihkan ke halaman auth Streamlit).
 - [x] Laporan DOCX `docs/luaran/FP-DM-C-01-REPORT.docx` dibuat dari `docs/laporan/buat_laporan.py` (17 Des, D-032).
-- [ ] Tim membaca ulang laporan, lalu ekspor `FP-DM-C-01-REPORT.pdf` (Word: Simpan Sebagai PDF, atau `docs/laporan/perbarui_field.ps1`).
+- [x] `FP-DM-C-01-REPORT.pdf` diekspor 17 Des (45 halaman).
+- [ ] Tim membaca ulang laporan; jika DOCX diubah, ekspor ulang PDF (Word: Simpan Sebagai PDF, atau `docs/laporan/perbarui_field.ps1`).

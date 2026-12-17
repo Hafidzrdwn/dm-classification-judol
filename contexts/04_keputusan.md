@@ -1,6 +1,6 @@
 # Keputusan Teknis Proyek
 
-> **Status per 17 Desember 2026.** Keputusan yang berlaku adalah **D-012–D-032**.
+> **Status per 17 Desember 2026.** Keputusan yang berlaku adalah **D-012–D-033**.
 > - **D-015 diubah oleh D-023:** pelabelan akhirnya dilakukan tiga anotator, manual lalu dibantu LLM dengan pemeriksaan ulang, bukan manual penuh. D-025 mencatat alasan overlap hanya dilabeli dua anotator. Antrean acak, overlap, dan kappa tetap berlaku; cutoff tidak terjadi karena antrean selesai.
 > - **D-024** memindahkan dokumen proyek dari `docs/` ke `contexts/`. Path di entri lama sudah diarahkan ke lokasi baru (pemetaannya di `00_INDEX.md`).
 > - **D-001–D-004** (arsitektur paket `src/`, `Makefile`/`run_all.py`, lokasi `reports/`) sudah digantikan struktur notebook (D-017, D-022). Entri lama tetap disimpan sebagai riwayat.
@@ -493,4 +493,13 @@
   - Caption SEQ bernomor per bab, rujukan silang REF, daftar isi/tabel/gambar otomatis, persamaan OMML bernomor, hyperlink aktif, sitasi APA.
   - Klaim JawaPos dan "126.180 konten" dari draf dibuang karena sumbernya tidak dapat diverifikasi. Sumber berita dan DOI dicek terbuka sebelum dikutip.
 - Alasan: (a) Panduan F menuntut angka dan proses dapat ditelusuri; skrip menjamin angka laporan sama dengan `results/`.
+
+### D-033: Isi dan kemasan luaran dataset dan kode program
+- Konteks: Panduan B.2 meminta dataset mentah sebelum Data Preparation, B.3 meminta semua file Python + READ-ME. Notebook 02 membaca file label tim, dan notebook bergantung pada `src/utils.py`.
+- Keputusan (pengguna, 2026-12-17):
+  - `DATASET-1..4` = data mentah (`yt/tt_comments_raw`, `yt/tt_videos`); `DATASET-5..11` = `label_{hafidz,fajar,fawwaz}`, `label_overlap_{fajar,fawwaz}`, `ketidaksepakatan_overlap`, `ragu_untuk_dibahas_answered`. File `*_video_probes` tidak disertakan karena tidak dibaca notebook.
+  - `KODEPROGRAM-1..5.ipynb` = notebook 00-04, `-6.py` = `src/utils.py`, `-7.py` = `streamlit_app.py`. Arsip `scraping/` cukup dirujuk lewat link repo di READ-ME.
+  - READ-ME dibuat agent (PDF), berisi pemetaan nama luaran ke path asli, susunan folder, versi pustaka, dan urutan menjalankan.
+  - Semua salinan byte-identik (dicek md5 di `docs/laporan/buat_luaran.py`).
+- Alasan: (d) Panduan B.2-B.3 dan kriteria "kode dapat dijalankan"; tanpa file label notebook 02-04 tidak bisa dijalankan ulang.
 

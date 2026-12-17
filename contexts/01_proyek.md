@@ -9,6 +9,7 @@ Isi file ini adalah fakta beserta sumbernya. Data yang belum ada ditandai "(belu
   - Task yang dibolehkan: klasifikasi, cluster analysis, atau association rules.
   - Kelompok maksimal 3 orang.
   - Luaran: laporan PDF (BAB I–V), dataset mentah, file Python + READ-ME, dan link Streamlit (PDF).
+  - Link Streamlit (deploy Community Cloud): https://dm-classification-judol.streamlit.app/ (dari pengguna, 2026-12-17). Akses tanpa login dari luar dialihkan ke halaman auth Streamlit; perlu dites di jendela penyamaran sebelum `LINKSTREAMLIT.pdf` dibuat.
   - Matriks penilaian ada di Panduan bagian D.
 - Kelas **C**, kelompok **01**, sehingga awalan semua luaran adalah `FP-DM-C-01-`.
   - Sumber: `..\FP_DM\src\modus\config.py`, cocok dengan nama modul kuliah `Modul*-DM-C-*.pdf` (spesifikasi §10).

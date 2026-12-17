@@ -18,7 +18,7 @@ Baca file ini pertama kali di setiap sesi, setelah `AGENTS.md`. Lanjutkan dengan
   - seluruh modeling dan evaluasi;
   - Streamlit;
   - laporan dan luaran.
-- Langkah berikutnya: laporan DOCX sudah dibuat (`docs/luaran/FP-DM-C-01-REPORT.docx`, 45 halaman, D-032). Tersisa: tim membaca ulang laporan, ekspor PDF, deploy Streamlit (link → `LINKSTREAMLIT.pdf`), salinan DATASET/KODEPROGRAM + READ-ME.
+- Langkah berikutnya: laporan DOCX sudah dibuat (`docs/luaran/FP-DM-C-01-REPORT.docx`, 45 halaman, D-032). Luaran lengkap dibuat (D-033). Tersisa: tim membaca ulang laporan (ekspor ulang PDF jika DOCX diubah), pastikan link Streamlit dan repo GitHub bisa dibuka tanpa login, lalu kumpulkan.
 
 ## Posisi di Urutan Prompt
 
@@ -41,8 +41,8 @@ Prompt lengkap ada di `prompts/prompts_crispdm.md`.
 | P13, P14 | S4 (LinearSVC), S5 (bersyarat) | Selesai (17 Des); daftar final dikunci D-028 |
 | P15 | Membuka test sekali | Selesai (17 Des ±14.40, dijalankan pengguna; rerun deterministik) |
 | P16 | Notebook evaluasi dan temuan | Selesai (17 Des); `09_template_temuan.md` terisi |
-| P17 | Streamlit + deploy | App selesai dan diuji lokal (17 Des); menunggu pengguna push + deploy Streamlit Community Cloud, lalu link dicatat untuk `LINKSTREAMLIT.pdf` |
-| P18 | Laporan, luaran, QA | Laporan DOCX selesai (17 Des, D-032); PDF, DATASET, KODEPROGRAM, READ-ME, LINKSTREAMLIT belum |
+| P17 | Streamlit + deploy | Sudah di-deploy pengguna (17 Des): https://dm-classification-judol.streamlit.app/ . Akses publik belum terkonfirmasi |
+| P18 | Laporan, luaran, QA | Semua luaran ada di `docs/luaran/` (17 Des, D-032, D-033): REPORT.pdf, DATASET-1..11, KODEPROGRAM-1..7, READ-ME.pdf, LINKSTREAMLIT.pdf. Tersisa: tim membaca ulang, cek akses publik Streamlit, kumpulkan |
 
 ## Pertanyaan Terbuka
 
