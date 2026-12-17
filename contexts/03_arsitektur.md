@@ -28,6 +28,7 @@ EAS/
 ├── contexts/                 # memori proyek lintas model AI
 │   └── prompts/              # prompt bertahap P0–P18 + arsip prompt khusus
 └── docs/                     # Panduan FP resmi
+    ├── laporan/              # skrip pembuat laporan DOCX, kode Mermaid + PNG diagram, tangkapan layar Streamlit, logo
     └── luaran/               # berkas yang dikumpulkan (FP-DM-C-01-*)
 ```
 
@@ -44,6 +45,8 @@ EAS/
 | `streamlit_app.py` | Dashboard satu halaman, tab EDA + Hasil pemodelan, chart Altair dari CSV (D-029 revisi) | Luaran wajib Panduan FP B.4 | Hanya membaca `results/`, tanpa model dan tanpa `data/` |
 | `contexts/` | Memori proyek: fakta, spesifikasi, keputusan, log, panduan tim, prompt | Agar model atau agent AI mana pun langsung paham proyek saat berganti | Dipisah dari `docs/` supaya `docs/` hanya berisi hal resmi untuk pengumpulan |
 | `docs/` | Panduan FP resmi + `luaran/` | Acuan penilaian dan tempat berkas yang dikumpulkan | Isinya hal resmi yang berasal dari dosen atau akan diserahkan ke dosen |
+| `docs/laporan/` | `buat_laporan.py` (isi laporan, angka dibaca dari `results/tables/`), `format_docx.py` (gaya Word, penomoran heading, caption SEQ, persamaan), `render_diagram.py` + `diagram_*.mmd/.png` (Mermaid via Playwright), `perbarui_field.ps1` (update field + ekspor PDF lewat Word), `streamlit_*.png`, `logo_upn.png` | Membuat `docs/luaran/FP-DM-C-01-REPORT.docx` secara reproducible | Laporan dibuat ulang dari skrip sehingga angka selalu sama dengan `results/`. Butuh python-docx (Python global, tidak di `requirements.txt`) |
+| `docs/draft_fp_datmin.docx` | Draf laporan awal dari anggota tim | Hanya bahan pembanding (sampul, nama dosen) | Tidak dipakai lagi setelah laporan final dibuat |
 | `AGENTS.md`, `CLAUDE.md`, `GEMINI.md` | Aturan kerja agent | Dibaca otomatis oleh tool AI di awal sesi | Aturan (selalu berlaku) dipisah dari fakta (berubah-ubah) di `contexts/` |
 | `README.md` | Penjelasan proyek untuk manusia | Pintu masuk bagi dosen atau anggota tim yang membuka repo | Tidak memuat istilah internal agent |
 | `requirements.txt`, `.venv/` | Daftar library yang dipin / lingkungan Python lokal | Reproducibility; `requirements.txt` juga dipakai Streamlit Cloud | Library scraping dipin terpisah di `scraping/requirements.txt` agar deploy Streamlit ringan |

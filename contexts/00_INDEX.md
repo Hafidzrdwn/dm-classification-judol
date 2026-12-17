@@ -18,7 +18,7 @@ Baca file ini pertama kali di setiap sesi, setelah `AGENTS.md`. Lanjutkan dengan
   - seluruh modeling dan evaluasi;
   - Streamlit;
   - laporan dan luaran.
-- Langkah berikutnya: pengguna deploy Streamlit (link → `LINKSTREAMLIT.pdf`), lalu **P18** (laporan DOCX → PDF, luaran `docs/luaran/`, QA). Gaya sitasi belum ditentukan.
+- Langkah berikutnya: laporan DOCX sudah dibuat (`docs/luaran/FP-DM-C-01-REPORT.docx`, 45 halaman, D-032). Tersisa: tim membaca ulang laporan, ekspor PDF, deploy Streamlit (link → `LINKSTREAMLIT.pdf`), salinan DATASET/KODEPROGRAM + READ-ME.
 
 ## Posisi di Urutan Prompt
 
@@ -42,11 +42,11 @@ Prompt lengkap ada di `prompts/prompts_crispdm.md`.
 | P15 | Membuka test sekali | Selesai (17 Des ±14.40, dijalankan pengguna; rerun deterministik) |
 | P16 | Notebook evaluasi dan temuan | Selesai (17 Des); `09_template_temuan.md` terisi |
 | P17 | Streamlit + deploy | App selesai dan diuji lokal (17 Des); menunggu pengguna push + deploy Streamlit Community Cloud, lalu link dicatat untuk `LINKSTREAMLIT.pdf` |
-| P18 | Laporan, luaran, QA | Menunggu semua |
+| P18 | Laporan, luaran, QA | Laporan DOCX selesai (17 Des, D-032); PDF, DATASET, KODEPROGRAM, READ-ME, LINKSTREAMLIT belum |
 
 ## Pertanyaan Terbuka
 
-1. Gaya sitasi daftar pustaka laporan belum ditentukan.
+1. (Terjawab 2026-12-17) Gaya sitasi: APA, sesuai permintaan pengguna saat meminta laporan akhir.
 
 Terjawab 2026-12-17: NPM ketiga anggota (`01_proyek.md`); nama file overlap Fajar sudah dirapikan; dosen tidak diberi tahu terpisah soal pelabelan karena langsung dipaparkan saat presentasi 18 Des; `agent_references/` sudah dihapus pengguna.
 

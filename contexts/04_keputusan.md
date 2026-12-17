@@ -1,6 +1,6 @@
 # Keputusan Teknis Proyek
 
-> **Status per 17 Desember 2026.** Keputusan yang berlaku adalah **D-012–D-031**.
+> **Status per 17 Desember 2026.** Keputusan yang berlaku adalah **D-012–D-032**.
 > - **D-015 diubah oleh D-023:** pelabelan akhirnya dilakukan tiga anotator, manual lalu dibantu LLM dengan pemeriksaan ulang, bukan manual penuh. D-025 mencatat alasan overlap hanya dilabeli dua anotator. Antrean acak, overlap, dan kappa tetap berlaku; cutoff tidak terjadi karena antrean selesai.
 > - **D-024** memindahkan dokumen proyek dari `docs/` ke `contexts/`. Path di entri lama sudah diarahkan ke lokasi baru (pemetaannya di `00_INDEX.md`).
 > - **D-001–D-004** (arsitektur paket `src/`, `Makefile`/`run_all.py`, lokasi `reports/`) sudah digantikan struktur notebook (D-017, D-022). Entri lama tetap disimpan sebagai riwayat.
@@ -484,4 +484,13 @@
 - Hasil (`cv_per_video.csv`): F1 S2 0,748 → 0,596 ± 0,087, S5 0,799 → 0,644 ± 0,075. Fold tetap seimbang (`fold_per_video.csv`).
 - Koreksi: agent sebelumnya beralasan split per video membuat fold timpang karena judol TikTok hanya dari 8 video. Ternyata salah; fold berisi 22-32 judol TikTok.
 - Alasan: (b) konsentrasi judol per video di EDA, (d) kejujuran temuan untuk dosen. Dicatat sebagai keterbatasan generalisasi ke video baru.
+
+### D-032: Laporan akhir dibuat dari skrip, bukan menyunting draf tim
+- Konteks: draf tim (`docs/draft_fp_datmin.docx`) memakai penomoran manual, margin 2,54 cm, NPM salah, banyak `TIDAK DITEMUKAN`, dan klaim latar belakang tanpa sumber terverifikasi.
+- Opsi: (1) menyunting draf; (2) membuat ulang laporan dengan python-docx dari skrip yang membaca `results/tables/`.
+- Keputusan (pengguna, 2026-12-17: skrip dan Mermaid di `docs/laporan/`, tangkapan layar Streamlit lokal, nama + NPM dari contexts dengan nama lengkap Fawwaz dari draf): opsi 2.
+  - Format: TNR 12, spasi 1,5, margin 4-3-3-3, heading Word bernomor otomatis (BAB I, 1.1, 1.1.1). Teks heading 2 dan indentasi baris pertama paragraf sama-sama di 1,0 cm; nomor heading 3 lurus dengan teks heading 2, teksnya di 2,25 cm (permintaan pengguna soal indentasi lurus).
+  - Caption SEQ bernomor per bab, rujukan silang REF, daftar isi/tabel/gambar otomatis, persamaan OMML bernomor, hyperlink aktif, sitasi APA.
+  - Klaim JawaPos dan "126.180 konten" dari draf dibuang karena sumbernya tidak dapat diverifikasi. Sumber berita dan DOI dicek terbuka sebelum dikutip.
+- Alasan: (a) Panduan F menuntut angka dan proses dapat ditelusuri; skrip menjamin angka laporan sama dengan `results/`.
 

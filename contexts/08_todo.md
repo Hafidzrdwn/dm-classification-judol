@@ -48,3 +48,5 @@ Kelima notebook sudah ada dan lolos `jupyter nbconvert --execute`. Notebook 01â€
   - pemetaan nama file luaran ke path di kode, termasuk `src/utils.py` dan arsip `scraping/`.
 - [ ] Notebook tetap bisa dijalankan setelah diganti nama. Path input ditulis di sel awal; jangan ada notebook yang meng-import notebook lain.
 - [ ] `LINKSTREAMLIT.pdf` berisi link yang sudah dites dari browser lain.
+- [x] Laporan DOCX `docs/luaran/FP-DM-C-01-REPORT.docx` dibuat dari `docs/laporan/buat_laporan.py` (17 Des, D-032).
+- [ ] Tim membaca ulang laporan, lalu ekspor `FP-DM-C-01-REPORT.pdf` (Word: Simpan Sebagai PDF, atau `docs/laporan/perbarui_field.ps1`).

@@ -1,0 +1,10 @@
+flowchart TB
+    A["Komentar YouTube<br/>11.094 baris, 78 video"] --> C
+    B["Komentar TikTok<br/>3.503 baris, 44 video"] --> C
+    C["Penggabungan<br/>14.597 komentar"] --> D["Buang teks kosong<br/>dibuang 71, sisa 14.526"]
+    D --> E["Buang duplikat ternormalisasi<br/>dibuang 1.364, sisa 13.162"]
+    E --> F["Pelabelan tiga anotator<br/>overlap 150 komentar untuk kappa"]
+    F --> G["Buang label buang<br/>dibuang 1.975, sisa 11.187"]
+    G --> H["Pembagian stratified 80:20<br/>label + platform"]
+    H --> I["Data latih<br/>8.949 komentar, 559 judol"]
+    H --> J["Data uji<br/>2.238 komentar, 140 judol"]

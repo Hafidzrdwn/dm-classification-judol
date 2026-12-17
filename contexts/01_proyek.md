@@ -14,7 +14,7 @@ Isi file ini adalah fakta beserta sumbernya. Data yang belum ada ditandai "(belu
   - Sumber: `..\FP_DM\src\modus\config.py`, cocok dengan nama modul kuliah `Modul*-DM-C-*.pdf` (spesifikasi §10).
 - Tenggat: **Kamis, 17 Desember 2026** (dari pengguna). Terlambat berarti nilai akhir dipotong 10 poin (Panduan bagian D).
 - Presentasi FP ke dosen: **Jumat, 18 Desember 2026** (dari pengguna, 2026-12-17: "nanti kita langsung presentasi aja besok").
-- Dosen: (belum diketahui). Arahan dosen dicatat di `06_catatan_dosen.md`.
+- Dosen: Amalia Anjani Arifiyanti, S.Kom., M.Kom. (dari sampul draf laporan tim `docs/draft_fp_datmin.docx`, 2026-12-17; sebelumnya belum diketahui). Arahan dosen dicatat di `06_catatan_dosen.md`.
 
 ## Anggota
 
@@ -22,7 +22,7 @@ Isi file ini adalah fakta beserta sumbernya. Data yang belum ada ditandai "(belu
 |---|---|---|---|
 | Hafidz Ridwan Cahya | 23082010093 | Lead teknis, orchestrator agent AI | `02_data_preparation`, `03_modeling`, lingkungan, git |
 | Fajar Ramadhandi Hidayat | 23082010099 | Data, anotasi, Streamlit | `01_data_understanding`, `streamlit_app.py` |
-| Muhammad Fawwaz D H | 23082010127 | Evaluasi dan perakitan laporan | `04_evaluation`, laporan, READ-ME luaran |
+| Muhammad Fawwaz Dhiaulhaq Hud | 23082010127 | Evaluasi dan perakitan laporan | `04_evaluation`, laporan, READ-ME luaran |
 
 - Sumber nama dan peran: `07_panduan_tim.md` §1 dan `README.md`.
 - Nama lengkap dan NPM dikonfirmasi pengguna, 2026-12-17 (sebelumnya NPM Hafidz/Fajar diambil dari proyek lain dan NPM Fawwaz belum diketahui). Dipakai di sampul laporan.

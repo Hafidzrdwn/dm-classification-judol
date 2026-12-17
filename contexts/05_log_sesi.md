@@ -10,6 +10,13 @@ Entri terbaru ditaruh di **atas**. Entri lama tidak dihapus. Format:
 - Berikutnya: <usulan>
 ```
 
+### 2026-12-17 | Laporan akhir DOCX (P18 bagian laporan) | Claude Opus 5.5 (Claude Code)
+- Selesai: laporan lengkap BAB I-V + daftar pustaka APA (27 sumber terverifikasi), 45 halaman, 15 tabel, 8 gambar, 10 persamaan. Semua angka dibaca skrip dari `results/tables/`; assert di skrip memeriksa klaim perbandingan (selisih vs std, urutan F1). Field diperbarui dan diekspor PDF lewat Word (pwsh), lalu dicek per halaman.
+- File: `docs/luaran/FP-DM-C-01-REPORT.docx`, `docs/laporan/{buat_laporan,format_docx,render_diagram}.py`, `docs/laporan/perbarui_field.ps1`, `docs/laporan/diagram_*.mmd/.png`, `docs/laporan/{streamlit_eda,streamlit_hasil,logo_upn}.png`, `contexts/{00_INDEX,01_proyek,03_arsitektur,04_keputusan,08_todo}.md`
+- Status verifikasi: lolos (build + update field + render PDF; cek teks tanpa `*`, em/en dash, `{eq:`, rujukan kosong, istilah internal).
+- Catatan: python-docx dipakai dari Python global, tidak ditambahkan ke `requirements.txt`. Gambar Streamlit adalah tangkapan layar lokal, bukan dari link deploy.
+- Berikutnya: tim membaca ulang isi, ekspor PDF, deploy Streamlit + `LINKSTREAMLIT.pdf`, salinan DATASET/KODEPROGRAM + READ-ME.
+
 Entri sebelum 17 Des 2026 belum mencantumkan nama model. Path di entri lama sudah diarahkan ke lokasi baru (D-024).
 
 ### 2026-12-17 | Cek validasi silang per video (D-031) | Claude Opus 5.5 (Claude Code)
