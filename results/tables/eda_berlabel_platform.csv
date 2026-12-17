@@ -1,0 +1,14 @@
+metrik,youtube,tiktok,gabungan
+komentar_berlabel,9583,1604,11187
+judol,535,164,699
+umum,9048,1440,10488
+persen_judol,5.5828,10.2244,6.2483
+rasio_umum_per_judol,16.9121,8.7805,15.0043
+dibuang_label_buang,730,1245,1975
+persen_dibuang_label_buang,7.0784,43.6995,15.0053
+ragu_dibahas,63,114,177
+presisi_indikator (bukan label),0.8254,0.2161,0.6113
+recall_indikator (bukan label),0.7776,0.3598,0.6795
+judol_tersamar_train,224,60,284
+porsi_judol_tersamar_train,0.5234,0.458,0.5081
+porsi_umum_tersamar_train,0.0014,0.0017,0.0014

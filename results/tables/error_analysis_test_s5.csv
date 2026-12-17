@@ -1,0 +1,13 @@
+kelompok,pola,n,porsi_di_kesalahan,porsi_di_pembanding
+FN,semua,24,1.0,1.0
+FN,tiktok,9,0.375,0.2357
+FN,tersamar,11,0.4583,0.5214
+FN,ada_mention,5,0.2083,0.1286
+FN,ada_angka,16,0.6667,0.6571
+FN,pendek,4,0.1667,0.0643
+FP,semua,36,1.0,1.0
+FP,tiktok,11,0.3056,0.1373
+FP,tersamar,0,0.0,0.001
+FP,ada_mention,3,0.0833,0.031
+FP,ada_angka,11,0.3056,0.1616
+FP,pendek,12,0.3333,0.2717

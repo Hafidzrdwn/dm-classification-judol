@@ -1,0 +1,5 @@
+platform,label,komentar,persen_dalam_platform,duplikat_dibuang,panjang_median,porsi_tersamar,porsi_mention,video_berisi,porsi_top10_video
+youtube,judol,535,5.5828,273,54.0,0.5196,0.0037,25,0.7944
+youtube,umum,9048,94.4172,446,36.0,0.0011,0.035,77,0.3886
+tiktok,judol,164,10.2244,36,48.0,0.4817,0.5305,8,1.0
+tiktok,umum,1440,89.7756,400,32.0,0.0028,0.0292,44,0.6653

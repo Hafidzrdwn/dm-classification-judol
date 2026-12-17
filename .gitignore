@@ -22,27 +22,22 @@ __pycache__/
 build/
 dist/
 
-# Test, lint, and notebook artifacts
+# Tool and notebook artifacts
 .pytest_cache/
 .ruff_cache/
-.mypy_cache/
-.coverage
-htmlcov/
 .ipynb_checkpoints/
 
-# Raw, labeled, and processed datasets (preserve directory structure)
+# Datasets are shared via drive, not git (preserve directory structure)
 data/raw/*
 !data/raw/.gitkeep
+data/arsip_scraping/*
+!data/arsip_scraping/.gitkeep
 data/labeled/*
 !data/labeled/.gitkeep
 data/processed/*
 !data/processed/.gitkeep
-data/archive/
 
-# Trained model binaries and temporary checkpoints
-models/*
-!models/.gitkeep
-*.ckpt
+# Temporary files
 *.log
 *.tmp
 
@@ -52,4 +47,3 @@ Thumbs.db
 .vscode/
 .idea/
 
-prompt/*
