@@ -10,6 +10,12 @@ Entri terbaru ditaruh di **atas**. Entri lama tidak dihapus. Format:
 - Berikutnya: <usulan>
 ```
 
+### 2026-12-17 | README repositori diperbarui | Claude Opus 5.5 (Claude Code)
+- Selesai: README ditulis ulang: anggota + NPM, link Streamlit, tabel hasil singkat (dari `hasil_skenario.csv`, `cv_per_video.csv`), struktur terbaru (`docs/laporan`, `docs/luaran`, tanpa menyebut folder catatan kerja), proses pelabelan apa adanya, urutan menjalankan, cara membuat ulang laporan dan luaran.
+- File: `README.md`
+- Status verifikasi: lolos (angka dicocokkan dengan `results/tables/`, tanpa istilah terlarang dan em/en dash).
+- Catatan: `docs/luaran/` berisi salinan dataset (DATASET-1..11). Folder `data/` di-gitignore; pengguna perlu memutuskan apakah salinan CSV itu ikut di-push.
+
 ### 2026-12-17 | Luaran lengkap FP (P18 bagian luaran) | Claude Opus 5.5 (Claude Code)
 - Selesai: `docs/luaran/` berisi REPORT.pdf (45 hlm), DATASET-1..11.csv, KODEPROGRAM-1..7, READ-ME.pdf (3 hlm), LINKSTREAMLIT.pdf (1 hlm). Link Streamlit dari pengguna dicatat di `01_proyek.md`.
 - File: `docs/laporan/buat_luaran.py`, `docs/laporan/{readme_luaran,link_streamlit}.docx`, `docs/luaran/*`, `contexts/{00_INDEX,01_proyek,03_arsitektur,04_keputusan,08_todo}.md`
