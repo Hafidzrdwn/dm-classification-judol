@@ -12,6 +12,15 @@ Entri terbaru ditaruh di **atas**. Entri lama tidak dihapus. Format:
 
 Entri sebelum 17 Des 2026 belum mencantumkan nama model. Path di entri lama sudah diarahkan ke lokasi baru (D-024).
 
+### 2026-12-17 | P8–P10 hasil S1–S3, keputusan lanjutan, dan penyiapan S4/S5 | Claude Opus 5.5 (Claude Code)
+- Selesai:
+  - Pengguna menjalankan S1–S3 sendiri (hemat token; preferensi: agent memberi langkah, pengguna menjalankan notebook) dengan kode dari agent.
+  - Agent menulis teks hasil S1/S2/S3 dan bagian "Memilih skenario lanjutan" dari `hasil_skenario.csv`. Bagian itu dipindah ke sebelum S4.
+  - Keputusan D-027. Kartu S4/S5 diperbarui (pembanding S2), dan sel kode S4, S5, serta recall subset terdampak normalisasi ditambahkan, **belum dijalankan**. Import `re` dan `unicodedata` ditambahkan di setup.
+- File: `notebooks/03_modeling.ipynb`, contexts (`04_keputusan`, `00_INDEX`).
+- Status verifikasi: sebagian (S1–S3 dijalankan pengguna tanpa error; S4/S5 belum dijalankan; fungsi normalisasi diuji pada contoh teks).
+- Berikutnya: pengguna menjalankan Restart & Run All notebook 03 → agent menulis hasil S4/S5 → P11.
+
 ### 2026-12-17 | P6 EDA berlabel 2×2 (notebook 01 B) + P7 kerangka evaluasi dan Dummy (notebook 03) | Claude Opus 5.5 (Claude Code)
 - Selesai P6:
   - `eda_2x2.csv`: judol YouTube 535 (dup dibuang 273), umum 9.048 (446); judol TikTok 164 (36), umum 1.440 (400). Total duplikat cocok dengan log (778/586).

@@ -3,3 +3,5 @@ dummy,Selalu menebak kelas mayoritas (umum),-,acuan bawah,0.0,0.0,0.0,0.0,0.0,0.
 s1,"TF-IDF 1-2 gram + Logistic Regression, tanpa penanganan",dummy,baseline,0.129,0.0474,0.0698,0.0274,0.9199,0.0781,0.7614,0.0189,0.5494,0.0242,0.9416,0.002,,,,,,
 s2,S1 + class_weight='balanced',s1,pembobotan kelas,0.748,0.04,0.7316,0.049,0.7654,0.0324,0.7912,0.016,0.8658,0.0212,0.9693,0.0045,,,,,,
 s3,S1 + SMOTE di dalam fold latih,"s1, s2",resampling,0.7405,0.0435,0.7012,0.0518,0.7849,0.0356,0.788,0.0204,0.8621,0.023,0.9694,0.0048,,,,,,
+s4,S2 dengan LinearSVC,s2,algoritma,0.7834,0.0397,0.7013,0.0507,0.8884,0.0268,0.8394,0.0131,0.8853,0.0209,0.9759,0.0041,,,,,,
+s5,S2 + normalisasi NFKC dan huruf berspasi,s2,preprocessing,0.7991,0.0291,0.8157,0.0366,0.7836,0.0275,0.8405,0.0114,0.8927,0.0155,0.9744,0.0036,,,,,,

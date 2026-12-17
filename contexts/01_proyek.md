@@ -114,6 +114,8 @@ Dicek agent pada 2026-12-17. Ini bukan angka resmi; angka resmi dihasilkan P4/P5
 
 ## Preferensi Kerja Pengguna
 
+- Untuk menghemat token, pengguna menjalankan notebook berat sendiri. Agent memberi langkah dan kode atau menyiapkan sel, lalu membaca hasil dari `results/` setelah pengguna bilang selesai (dari pengguna, 2026-12-17).
+
 Sumber: dari pengguna, 2026-12-17.
 
 - **Selalu bertanya** saat ada yang belum jelas, termasuk lewat wawancara bertahap. Jangan mengambil keputusan sendiri, karena pengguna ingin ikut menentukan.

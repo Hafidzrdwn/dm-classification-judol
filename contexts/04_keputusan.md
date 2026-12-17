@@ -1,6 +1,6 @@
 # Keputusan Teknis Proyek
 
-> **Status per 17 Desember 2026.** Keputusan yang berlaku adalah **D-012–D-026**.
+> **Status per 17 Desember 2026.** Keputusan yang berlaku adalah **D-012–D-027**.
 > - **D-015 diubah oleh D-023:** pelabelan akhirnya dilakukan tiga anotator, manual lalu dibantu LLM dengan pemeriksaan ulang, bukan manual penuh. D-025 mencatat alasan overlap hanya dilabeli dua anotator. Antrean acak, overlap, dan kappa tetap berlaku; cutoff tidak terjadi karena antrean selesai.
 > - **D-024** memindahkan dokumen proyek dari `docs/` ke `contexts/`. Path di entri lama sudah diarahkan ke lokasi baru (pemetaannya di `00_INDEX.md`).
 > - **D-001–D-004** (arsitektur paket `src/`, `Makefile`/`run_all.py`, lokasi `reports/`) sudah digantikan struktur notebook (D-017, D-022). Entri lama tetap disimpan sebagai riwayat.
@@ -405,3 +405,19 @@
   - Data (b): `ragu` paling banyak berasal dari TikTok, dan catatannya sering menyebut kode referral, mention janggal, dan tautan, yaitu kasus tepi promosi judol yang justru relevan bagi penelitian.
   - Hasil keputusan overlap: 3 `buang`, 1 `judol` (`results/tables/keputusan_overlap.csv`).
 - Pelaksanaan (2026-12-17): tim menyimpan hasil pembahasan sebagai file terpisah `data/labeled/ragu_untuk_dibahas_answered.csv` (dari pengguna). Notebook 02 C membacanya. Hasilnya judol 77, umum 53, buang 47 (`results/tables/keputusan_ragu.csv`). Dari 35 `ragu` Hafidz, 27 menjadi judol, sedangkan `ragu` Fajar/Fawwaz terbagi hampir rata.
+
+### D-027: Setelah S1–S3, S2 dipilih sebagai penanganan terbaik; S4 dan S5 dijalankan; threshold tidak disesuaikan
+- Konteks: hasil CV di `results/tables/hasil_skenario.csv`:
+  - S1: F1 judol 0,129 ± 0,047 (recall 0,070, precision 0,920, PR-AUC 0,761);
+  - S2: F1 0,748 ± 0,040 (recall 0,732, precision 0,765);
+  - S3: F1 0,741 ± 0,044 (recall 0,701, precision 0,785).
+
+  Cek cepat OOF S2 (agent, belum di notebook): recall judol tersamar 0,69 vs tidak tersamar 0,78, dan judol tersamar mengisi 58,7% FN dibanding 50,8% di judol train.
+- Opsi: terbaik S2 atau S3; S4 jalan/lewati; S5 jalan/lewati; threshold tetap atau varian baru.
+- Keputusan (dari pengguna, 2026-12-17, semua sesuai rekomendasi):
+  - **S2 terbaik**, karena selisih F1 0,0075 jauh di bawah std, jadi dipilih yang lebih sederhana.
+  - **S4 = TF-IDF + LinearSVC(class_weight='balanced')**, dibanding S2.
+  - **S5 = S2 + `preprocessor` NFKC + lower + gabung huruf tunggal berspasi**, dibanding S2. Metrik subset: recall judol pada komentar yang teksnya berubah oleh normalisasi (`recall_terdampak_normalisasi.csv`). Keterbatasan: huruf kapital kecil (ᴍᴀxᴡɪɴ) dan homoglyph Sirilik tidak tertangani NFKC, dan tidak ditambah agar sesuai kartu.
+  - **Threshold 0,5 dipertahankan**, karena recall/precision S2 seimbang.
+- Alasan: aturan pemilihan di spesifikasi §5.4 (c); RQ3 (a); temuan EDA tersamar 50,8% + pola FN (b, c).
+
