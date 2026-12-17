@@ -1,6 +1,6 @@
 # Keputusan Teknis Proyek
 
-> **Status per 17 Desember 2026.** Keputusan yang berlaku adalah **D-012–D-025**.
+> **Status per 17 Desember 2026.** Keputusan yang berlaku adalah **D-012–D-026**.
 > - **D-015 diubah oleh D-023:** pelabelan akhirnya dilakukan tiga anotator, manual lalu dibantu LLM dengan pemeriksaan ulang, bukan manual penuh. D-025 mencatat alasan overlap hanya dilabeli dua anotator. Antrean acak, overlap, dan kappa tetap berlaku; cutoff tidak terjadi karena antrean selesai.
 > - **D-024** memindahkan dokumen proyek dari `docs/` ke `contexts/`. Path di entri lama sudah diarahkan ke lokasi baru (pemetaannya di `00_INDEX.md`).
 > - **D-001–D-004** (arsitektur paket `src/`, `Makefile`/`run_all.py`, lokasi `reports/`) sudah digantikan struktur notebook (D-017, D-022). Entri lama tetap disimpan sebagai riwayat.
@@ -387,4 +387,21 @@
   - Ketidaksepakatan diselesaikan lewat *adjudication* oleh anotator ketiga bersama kedua penilai, menghasilkan `label_overlap_final.csv`.
   - Sampel overlap diperkaya indikator (sekitar 50% berindikator, D-015) supaya kappa tidak didominasi kelas umum. Teknik ini disebut *stratified/enriched sampling* untuk IAA.
 - Alasan: jawaban orchestrator (d). Cohen's Kappa dengan dua penilai adalah praktik standar IAA, dan pemisahan peran penghitung dan penilai menjaga netralitas diskusi.
+
+### D-026: Semua komentar `ragu` dibahas tim, tidak otomatis dibuang; keputusan overlap ditulis langsung di file ketidaksepakatan
+- Konteks:
+  - Spesifikasi §3.4 menyatakan `ragu` dibahas, dan yang tetap ragu diperlakukan sebagai `buang`. Agent menawarkan opsi membuang semua `ragu` langsung karena waktu mepet.
+  - Ada 177 komentar `ragu`: Fajar 109, Fawwaz 32, Hafidz 35, dan 1 dari overlap yang sama-sama `ragu` (`results/tables/ringkasan_ragu.csv`).
+  - Untuk overlap, tim mengisi `label_final` langsung di `ketidaksepakatan_overlap.csv`, lalu meminta agent membuat `label_overlap_final.csv`. Sumber: dari pengguna, 2026-12-17.
+- Opsi yang dipertimbangkan:
+  1. Membuang semua `ragu` dan mencatat jumlahnya.
+  2. Membahas semua `ragu` lalu memutuskan labelnya.
+- Keputusan: Opsi 2 (keputusan orchestrator: "semua harus dibahas dan diputuskan, jangan asal dibuang, takutnya datanya berharga").
+  - Notebook 02 C mengekspor semua `ragu` ke `data/labeled/ragu_untuk_dibahas.csv` (dengan catatan pelabel, kolom `label_final` kosong). Tim mengisi `judol`/`umum`/`buang`, dan P5 baru berjalan setelah semuanya terisi.
+  - `label_overlap_final.csv` diturunkan notebook dari `label_final` di `ketidaksepakatan_overlap.csv`, sehingga bisa dibuat ulang dan ditelusuri.
+  - File diskusi hanya ditulis jika belum ada, supaya isian tim tidak tertimpa saat notebook dijalankan ulang.
+- Alasan:
+  - Arahan orchestrator (d).
+  - Data (b): `ragu` paling banyak berasal dari TikTok, dan catatannya sering menyebut kode referral, mention janggal, dan tautan, yaitu kasus tepi promosi judol yang justru relevan bagi penelitian.
+  - Hasil keputusan overlap: 3 `buang`, 1 `judol` (`results/tables/keputusan_overlap.csv`).
 

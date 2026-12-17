@@ -71,7 +71,7 @@ Ini hanya pegangan cepat. Detailnya ada di `contexts/01_proyek.md` dan `contexts
 | `.venv/` | Lingkungan Python proyek | Jalankan Python dan Jupyter dari sini |
 | `data/raw/` | Hasil scraping asli `yt_*` dan `tt_*` | **Immutable.** Hanya dibaca |
 | `data/arsip_scraping/` | State scraping (checkpoint, kandidat video), bukan dataset | Hanya dibaca |
-| `data/labeled/` | Antrean pelabelan (`antrean_*.csv`, dibuat notebook 02) dan isian label tim (`label_*.csv`) | File `label_*.csv` **tidak boleh ditimpa atau diubah kode** |
+| `data/labeled/` | Antrean pelabelan (`antrean_*.csv`), isian label tim (`label_*.csv`), dan file diskusi (`ketidaksepakatan_overlap.csv`, `ragu_untuk_dibahas.csv`) | `label_*.csv` dan file diskusi yang sudah diisi tim **tidak boleh ditimpa atau diubah kode**; notebook hanya membuat file diskusi jika belum ada |
 | `data/processed/` | `dataset_bersih`, `dataset_berlabel`, `train`, `test` | Dibuat ulang oleh notebook 02 |
 | `notebooks/` | Alur utama CRISP-DM, `00`–`04` | Lihat bagian 6 |
 | `src/utils.py` | Fungsi yang dipakai ≥ 2 notebook (sekarang: indikator heuristik `detect_signals`) | Fungsi biasa, tanpa class |
@@ -118,7 +118,7 @@ Jika menemukan file atau folder yang belum tercantum di sini, catat di `contexts
    - Dataset gabungan tidak membawa kolom identitas (spesifikasi §3.3).
 6. **Data mentah dan label immutable.**
    - File hasil scraping tidak pernah diedit, ditimpa, atau di-scrape ulang.
-   - File `data/labeled/label_*.csv` tidak boleh ditimpa atau diubah kode.
+   - File `data/labeled/label_*.csv` dan file diskusi yang diisi tim (`ketidaksepakatan_overlap.csv`, `ragu_untuk_dibahas.csv`) tidak boleh ditimpa atau diubah kode. Kode yang mengekspor file untuk diisi manusia wajib memakai pola "tulis hanya jika belum ada".
 7. **Jangan mengarang angka.**
    - Semua angka di laporan, notebook markdown, dan Streamlit harus berasal dari file di `results/`. Jika angkanya tidak ada, tulis `TIDAK DITEMUKAN`.
    - Angka indikator heuristik selalu ditandai "indikator, bukan label".

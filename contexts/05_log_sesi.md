@@ -12,6 +12,26 @@ Entri terbaru ditaruh di **atas**. Entri lama tidak dihapus. Format:
 
 Entri sebelum 17 Des 2026 belum mencantumkan nama model. Path di entri lama sudah diarahkan ke lokasi baru (D-024).
 
+### 2026-12-17 | Keputusan overlap final dan ekspor komentar ragu untuk dibahas | Claude Opus 5.5 (Claude Code)
+- Selesai:
+  - Tim mengisi `label_final` di `ketidaksepakatan_overlap.csv`: 3 `buang`, 1 `judol`. Notebook 02 B sekarang membaca file itu tanpa menimpanya, lalu menurunkan `label_overlap_final.csv` dan `results/tables/keputusan_overlap.csv`.
+  - Notebook 02 C bagian awal mengekspor 177 komentar `ragu` (Fajar 109, Fawwaz 32, Hafidz 35, overlap 1; TikTok 114, YouTube 63) ke `data/labeled/ragu_untuk_dibahas.csv`, dibuat sekali saja. Ringkasan di `results/tables/ringkasan_ragu.csv`. Keputusan D-026.
+  - AGENTS.md: aturan bahwa file diskusi yang diisi tim tidak boleh ditimpa kode (pola "tulis hanya jika belum ada").
+  - Cadangan isian tim disimpan di scratchpad sesi (`ketidaksepakatan_overlap_isian_tim.csv`).
+- File: `notebooks/02_data_preparation.ipynb`, `data/labeled/{label_overlap_final,ragu_untuk_dibahas}.csv`, `results/tables/{keputusan_overlap,ringkasan_ragu}.csv`, `AGENTS.md`, `contexts/{00_INDEX,03_arsitektur,04_keputusan}.md`
+- Status verifikasi: lolos (nbconvert 0 error; hash file label dan isian tim tidak berubah; menjalankan ulang notebook tidak mengubah file apa pun).
+- Berikutnya: tim mengisi `label_final` 177 komentar ragu → P5.
+
+### 2026-12-17 | P4: kappa overlap (notebook 02 bagian B) | Claude Opus 5.5 (Claude Code)
+- Selesai: validasi label overlap (150 baris, id cocok dengan antrean, label valid). Hasil `results/tables/kappa.csv`:
+  - semua kategori: kappa 0,9486 (hampir sempurna), setuju 97,33%;
+  - biner (134 baris judol/umum oleh keduanya): kappa 0,9823, setuju 99,25%.
+- Tabel silang di `kappa_silang.csv`. 4 ketidaksepakatan diekspor ke `data/labeled/ketidaksepakatan_overlap.csv`: umum/judol 1, umum/buang 2, ragu/umum 1. Ada 1 komentar yang sama-sama `ragu`.
+- Tafsir Landis & Koch ditulis di notebook, beserta dua catatan: sampel diperkaya indikator, dan kappa tidak mencakup bagian yang dibantu LLM.
+- File: `notebooks/02_data_preparation.ipynb` (import `cohen_kappa_score`, bagian B), `results/tables/{kappa,kappa_silang}.csv`, `data/labeled/ketidaksepakatan_overlap.csv`
+- Status verifikasi: lolos (nbconvert 0 error; hash `label_*.csv` tidak berubah).
+- Berikutnya: tim memutuskan label final 4 komentar (+ komentar yang sama-sama ragu) → `label_overlap_final.csv`; lalu P5.
+
 ### 2026-12-17 | Klarifikasi pelabelan, penjelasan folder, dan audit bahasa notebook | Claude Opus 5.5 (Claude Code)
 - Selesai:
   - Klarifikasi pelabelan dari pengguna dicatat: anotatornya **tiga orang**. Setiap orang melabeli manual ≥ ±1.500 komentar, lalu melanjutkan dengan Gemini (web, "Neon", effort high) lewat *few-shot*, dan **semua label usulan Gemini diperiksa ulang**. D-023 diperbarui, Aturan Emas 3 ditulis ulang.

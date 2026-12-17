@@ -18,7 +18,7 @@ Baca file ini pertama kali di setiap sesi, setelah `AGENTS.md`. Lanjutkan dengan
   - seluruh modeling dan evaluasi;
   - Streamlit;
   - laporan dan luaran.
-- Langkah berikutnya: **P4 (kappa overlap)**, lalu diskusi overlap → `label_overlap_final.csv` → **P5 (gabung label + split)**. P7 (kerangka evaluasi + Dummy) bisa dikerjakan paralel.
+- Langkah berikutnya: tim membahas 177 komentar `ragu` di `data/labeled/ragu_untuk_dibahas.csv` dan mengisi `label_final` (judol/umum/buang) → **P5 (gabung label + split)**. P7 (kerangka evaluasi + Dummy) bisa dikerjakan paralel.
 
 ## Posisi di Urutan Prompt
 
@@ -31,8 +31,8 @@ Prompt lengkap ada di `prompts/prompts_crispdm.md`.
 | P2 | EDA data mentah (notebook 01 A) | Selesai (17 Des) |
 | P3 | Gabung, cleaning, dedup, antrean (notebook 02 A) | Selesai (17 Des) |
 | Pelabelan | Tiga anotator: manual, lalu dibantu Gemini dan diperiksa ulang; overlap manual oleh dua anotator | Selesai (17 Des) |
-| P4 | Kappa overlap (notebook 02 B) | **Berikutnya** |
-| P5 | Gabung label, split (notebook 02 C); antrean selesai penuh sehingga tanpa cutoff | Menunggu P4 + `label_overlap_final.csv` |
+| P4 | Kappa overlap (notebook 02 B) | Selesai (17 Des); 4 ketidaksepakatan diputuskan tim → `label_overlap_final.csv` |
+| P5 | Gabung label, split (notebook 02 C); antrean selesai penuh sehingga tanpa cutoff | Menunggu tim mengisi `label_final` 177 komentar di `ragu_untuk_dibahas.csv` |
 | P6 | EDA berlabel 2×2 (notebook 01 B) | Menunggu P5 |
 | P7 | Kerangka evaluasi + Dummy (notebook 03) | Bisa dikerjakan sekarang |
 | P8–P10 | S1, S2, S3 (CV) | Menunggu P5 + P7 |
@@ -47,7 +47,7 @@ Prompt lengkap ada di `prompts/prompts_crispdm.md`.
 ## Pertanyaan Terbuka
 
 1. Gaya sitasi daftar pustaka laporan belum ditentukan.
-2. Diskusi overlap (P4) butuh Fajar dan Fawwaz, dengan Hafidz sebagai penengah, untuk menghasilkan `label_overlap_final.csv`.
+2. Pembahasan 177 komentar `ragu` oleh tim (`ragu_untuk_dibahas.csv`).
 
 Terjawab 2026-12-17: NPM ketiga anggota (`01_proyek.md`); nama file overlap Fajar sudah dirapikan; dosen tidak diberi tahu terpisah soal pelabelan karena langsung dipaparkan saat presentasi 18 Des; `agent_references/` sudah dihapus pengguna.
 

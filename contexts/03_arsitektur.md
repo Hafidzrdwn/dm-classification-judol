@@ -56,7 +56,7 @@ Pemisahannya mengikuti **siapa yang membuat file** dan **boleh tidaknya file dib
 |---|---|---|---|
 | `data/raw/` | Scraper (2 Des 2026) | **Tidak**, immutable | Data asli apa adanya, termasuk kolom identitas yang di-hash. Satu-satunya bukti sumber data dan menjadi luaran "dataset mentah" |
 | `data/arsip_scraping/` | Scraper | Tidak (arsip) | File state agar scraper bisa melanjutkan (checkpoint, kandidat video). Bukan dataset, jadi dipisah agar `raw/` hanya berisi data |
-| `data/labeled/` | Notebook 02 (antrean) **dan manusia** (label) | Antrean boleh dibuat ulang; **file `label_*.csv` tidak** | Satu-satunya tempat kerja manusia. Dipisah dari `processed/` agar menjalankan ulang notebook tidak pernah menimpa hasil pelabelan |
+| `data/labeled/` | Notebook 02 (antrean, file diskusi) **dan manusia** (label, isian diskusi) | Antrean boleh dibuat ulang; **file `label_*.csv` dan file diskusi yang sudah diisi tim tidak** | Satu-satunya tempat kerja manusia. Dipisah dari `processed/` agar menjalankan ulang notebook tidak pernah menimpa hasil pelabelan |
 | `data/processed/` | Notebook 02 | **Ya**, kapan saja | Turunan kode: dataset bersih, berlabel, train, dan test. Bisa dihapus dan dibuat ulang dari `raw/` + `labeled/` dengan seed 42 |
 
 Perjalanan sebuah komentar:
@@ -96,7 +96,9 @@ data/raw/yt_comments_raw.csv / tt_comments_raw.csv
 | `antrean_{hafidz,fajar,fawwaz}.csv` | Notebook 02 A | Antrean acak per pelabel, porsi platform sama |
 | `label_{hafidz,fajar,fawwaz}.csv` | Tiga anotator (manual, lalu dibantu Gemini dan diperiksa ulang) | Antrean yang sudah diisi kolom `label` dan `catatan` |
 | `label_overlap_fajar.csv`, `label_overlap_fawwaz.csv` | Fajar, Fawwaz (manual penuh) | Isian overlap terpisah untuk kappa |
-| `label_overlap_final.csv` | Tim, setelah diskusi P4 | (belum ada) label overlap hasil kesepakatan |
+| `ketidaksepakatan_overlap.csv` | Notebook 02 B (dibuat sekali), lalu `label_final` diisi tim | Komentar overlap yang beda label (`comment_id, platform, text_original, label_fajar, label_fawwaz, label_final` kosong), bahan diskusi |
+| `label_overlap_final.csv` | Notebook 02 B, disalin dari `label_final` di `ketidaksepakatan_overlap.csv` | Kolom `comment_id, label_final`, hanya untuk baris yang tidak disepakati |
+| `ragu_untuk_dibahas.csv` | Notebook 02 C (dibuat sekali), lalu diisi tim | Semua komentar `ragu` dari antrean + overlap (`comment_id, platform, text_original, pelabel, catatan, label_final`) |
 
 Kolom antrean dan label: `urutan, comment_id, platform, text_original, label, catatan`. Nilai `label` yang dipakai: `judol`, `umum`, `buang`, `ragu`.
 
@@ -114,7 +116,7 @@ Kolom antrean dan label: `urutan, comment_id, platform, text_original, label, ca
 |---|---|---|---|
 | `00_scraping.ipynb` | Data collection (arsip) | Hafidz | Selesai; `JALANKAN_SCRAPING = False` |
 | `01_data_understanding.ipynb` | Business + Data Understanding | Fajar | Business Understanding dan A selesai; B menunggu split |
-| `02_data_preparation.ipynb` | Data Preparation | Hafidz | A selesai; B (kappa) dan C (gabung label, split) belum |
+| `02_data_preparation.ipynb` | Data Preparation | Hafidz | A dan B (kappa) selesai; C (gabung label, split) belum |
 | `03_modeling.ipynb` | Modeling | Hafidz | Kerangka + kartu skenario |
 | `04_evaluation.ipynb` | Evaluation | Fawwaz | Kerangka |
 
@@ -144,9 +146,13 @@ Arsip kode yang menghasilkan `data/raw/`. Tidak dijalankan ulang.
 | `tables/eda_kategori_video.csv` | 01 A | Video, komentar, dan porsi indikator per kategori video |
 | `tables/log_cleaning.csv` | 02 A | Baris sebelum/sesudah per langkah per platform |
 | `tables/ringkasan_antrean.csv` | 02 A | Ukuran antrean per pelabel per platform |
+| `tables/kappa.csv` | 02 B | Kappa semua kategori dan biner (`jenis, n, kappa, persen_setuju, tafsir`) |
+| `tables/kappa_silang.csv` | 02 B | Tabel silang label Fajar × Fawwaz |
+| `tables/keputusan_overlap.csv` | 02 B | Jumlah keputusan final per pasangan label overlap |
+| `tables/ringkasan_ragu.csv` | 02 C | Jumlah komentar `ragu` per pelabel per platform |
 | `figures/01_panjang_teks.png`, `01_konsentrasi_video.png`, `01_indikator_kategori.png` | 01 A | Grafik EDA mentah |
 
-File yang direncanakan: `kappa.csv`, `eda_2x2.csv`, `hasil_skenario.csv`, `cm_<id>.csv`, `oof_<id>.csv`, `prediksi_test_<id>.csv`, `error_analysis_<id>.csv`, `metrik_per_platform.csv`, dan `kebocoran_templat.csv` (spesifikasi §6.1).
+File yang direncanakan: `eda_2x2.csv`, `distribusi_split.csv`, `hasil_skenario.csv`, `cm_<id>.csv`, `oof_<id>.csv`, `prediksi_test_<id>.csv`, `error_analysis_<id>.csv`, `metrik_per_platform.csv`, dan `kebocoran_templat.csv` (spesifikasi §6.1).
 
 ### `contexts/` dan `docs/`
 
