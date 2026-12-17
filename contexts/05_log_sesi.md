@@ -12,6 +12,17 @@ Entri terbaru ditaruh di **atas**. Entri lama tidak dihapus. Format:
 
 Entri sebelum 17 Des 2026 belum mencantumkan nama model. Path di entri lama sudah diarahkan ke lokasi baru (D-024).
 
+### 2026-12-17 | P5: keputusan ragu, gabung label, dan split (notebook 02 bagian C) | Claude Opus 5.5 (Claude Code)
+- Selesai:
+  - Membaca `ragu_untuk_dibahas_answered.csv` (177 baris, id sama, semua terisi): judol 77, umum 53, buang 47 → `keputusan_ragu.csv`.
+  - Label digabung dari antrean, overlap (sepakat + `label_overlap_final.csv`), dan keputusan `ragu`. Komentar `buang` dibuang: YouTube 730, TikTok 1.245 (43,7% TikTok). Log cleaning ditambah langkah `gabung_label` (0 dibuang, tanpa cutoff) dan `buang_label_buang`.
+  - `dataset_berlabel.csv` 11.187 baris (judol 699 = 6,2%; YouTube 535/9.583, TikTok 164/1.604). Overlap ikut masuk dataset karena antrean lengkap.
+  - Split: train 8.949 (judol 559), test 2.238 (judol 140). Persen judol train/test: YouTube 5,58/5,58, TikTok 10,21/10,28. Perkiraan judol per fold 111,8. `distribusi_split.csv`.
+  - Teks hasil diisi dari CSV. En-dash rentang angka di markdown diganti tanda hubung.
+- File: `notebooks/02_data_preparation.ipynb`, `data/processed/{dataset_berlabel,train,test}.csv`, `results/tables/{log_cleaning,keputusan_ragu,distribusi_split}.csv`, contexts (`00_INDEX`, `03_arsitektur`, `04_keputusan` D-026, `08_todo`)
+- Status verifikasi: lolos (nbconvert 0 error; assert tanpa irisan train/test, selisih persen judol < 1 poin, judol per fold ≥ 10; menjalankan ulang tidak mengubah hash output; file isian tim tidak berubah).
+- Berikutnya: P6 (EDA 2×2) dan P7 (fungsi evaluasi + Dummy), lalu S1–S3.
+
 ### 2026-12-17 | Keputusan overlap final dan ekspor komentar ragu untuk dibahas | Claude Opus 5.5 (Claude Code)
 - Selesai:
   - Tim mengisi `label_final` di `ketidaksepakatan_overlap.csv`: 3 `buang`, 1 `judol`. Notebook 02 B sekarang membaca file itu tanpa menimpanya, lalu menurunkan `label_overlap_final.csv` dan `results/tables/keputusan_overlap.csv`.

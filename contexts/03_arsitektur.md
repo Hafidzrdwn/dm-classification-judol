@@ -66,7 +66,7 @@ data/raw/yt_comments_raw.csv / tt_comments_raw.csv
   → (02 A: gabung, buang kosong, dedup) data/processed/dataset_bersih.csv
   → (02 A: acak, bagi tiga) data/labeled/antrean_*.csv
   → (tim: manual + Gemini + periksa ulang) data/labeled/label_*.csv
-  → (02 B/C: kappa, gabung label, buang `buang`/`ragu`) data/processed/dataset_berlabel.csv
+  → (02 B/C: kappa, keputusan overlap, pembahasan `ragu`, gabung label, buang `buang`) data/processed/dataset_berlabel.csv
   → (02 C: split 80:20) data/processed/train.csv + test.csv
   → (03, 04) results/
 ```
@@ -99,6 +99,7 @@ data/raw/yt_comments_raw.csv / tt_comments_raw.csv
 | `ketidaksepakatan_overlap.csv` | Notebook 02 B (dibuat sekali), lalu `label_final` diisi tim | Komentar overlap yang beda label (`comment_id, platform, text_original, label_fajar, label_fawwaz, label_final` kosong), bahan diskusi |
 | `label_overlap_final.csv` | Notebook 02 B, disalin dari `label_final` di `ketidaksepakatan_overlap.csv` | Kolom `comment_id, label_final`, hanya untuk baris yang tidak disepakati |
 | `ragu_untuk_dibahas.csv` | Notebook 02 C (dibuat sekali), lalu diisi tim | Semua komentar `ragu` dari antrean + overlap (`comment_id, platform, text_original, pelabel, catatan, label_final`) |
+| `ragu_untuk_dibahas_answered.csv` | Tim (17 Des), salinan `ragu_untuk_dibahas.csv` dengan `label_final` terisi | Keputusan 177 komentar `ragu`; dibaca notebook 02 C, tidak pernah ditulis kode |
 
 Kolom antrean dan label: `urutan, comment_id, platform, text_original, label, catatan`. Nilai `label` yang dipakai: `judol`, `umum`, `buang`, `ragu`.
 
@@ -107,8 +108,8 @@ Kolom antrean dan label: `urutan, comment_id, platform, text_original, label, ca
 | File | Dibuat oleh | Isi |
 |---|---|---|
 | `dataset_bersih.csv` | Notebook 02 A | 13.162 komentar unik, kolom `comment_id, platform, video_id, kueri_sumber, is_reply, published_at, text_original` |
-| `dataset_berlabel.csv` | Notebook 02 B/C (P5) | (belum ada) dataset bersih + `label`, `pelabel`, tanpa `buang`/`ragu` |
-| `train.csv`, `test.csv` | Notebook 02 C (P5) | (belum ada) split 80:20 stratified label + platform |
+| `dataset_berlabel.csv` | Notebook 02 C (P5) | Dataset bersih + `label` (judol/umum) + `pelabel` (hafidz/fajar/fawwaz/overlap, keterangan asal, bukan fitur), tanpa `buang`; 11.187 baris |
+| `train.csv`, `test.csv` | Notebook 02 C (P5) | Split 80:20 stratified label + platform, seed 42; 8.949 / 2.238 baris |
 
 ### `notebooks/`
 
@@ -116,7 +117,7 @@ Kolom antrean dan label: `urutan, comment_id, platform, text_original, label, ca
 |---|---|---|---|
 | `00_scraping.ipynb` | Data collection (arsip) | Hafidz | Selesai; `JALANKAN_SCRAPING = False` |
 | `01_data_understanding.ipynb` | Business + Data Understanding | Fajar | Business Understanding dan A selesai; B menunggu split |
-| `02_data_preparation.ipynb` | Data Preparation | Hafidz | A dan B (kappa) selesai; C (gabung label, split) belum |
+| `02_data_preparation.ipynb` | Data Preparation | Hafidz | Selesai (A, B kappa, C gabung label + split) |
 | `03_modeling.ipynb` | Modeling | Hafidz | Kerangka + kartu skenario |
 | `04_evaluation.ipynb` | Evaluation | Fawwaz | Kerangka |
 
@@ -150,9 +151,11 @@ Arsip kode yang menghasilkan `data/raw/`. Tidak dijalankan ulang.
 | `tables/kappa_silang.csv` | 02 B | Tabel silang label Fajar × Fawwaz |
 | `tables/keputusan_overlap.csv` | 02 B | Jumlah keputusan final per pasangan label overlap |
 | `tables/ringkasan_ragu.csv` | 02 C | Jumlah komentar `ragu` per pelabel per platform |
+| `tables/keputusan_ragu.csv` | 02 C | Keputusan pembahasan `ragu` per pelabel (judol/umum/buang) |
+| `tables/distribusi_split.csv` | 02 C | Judol/umum per split × platform, persen judol, rasio umum per judol |
 | `figures/01_panjang_teks.png`, `01_konsentrasi_video.png`, `01_indikator_kategori.png` | 01 A | Grafik EDA mentah |
 
-File yang direncanakan: `eda_2x2.csv`, `distribusi_split.csv`, `hasil_skenario.csv`, `cm_<id>.csv`, `oof_<id>.csv`, `prediksi_test_<id>.csv`, `error_analysis_<id>.csv`, `metrik_per_platform.csv`, dan `kebocoran_templat.csv` (spesifikasi §6.1).
+File yang direncanakan: `eda_2x2.csv`, `hasil_skenario.csv`, `cm_<id>.csv`, `oof_<id>.csv`, `prediksi_test_<id>.csv`, `error_analysis_<id>.csv`, `metrik_per_platform.csv`, dan `kebocoran_templat.csv` (spesifikasi §6.1).
 
 ### `contexts/` dan `docs/`
 
@@ -166,7 +169,7 @@ Daftar file `contexts/` ada di `AGENTS.md` bagian 8. `docs/` hanya berisi Pandua
 | 02 A | `data/raw/` | `data/processed/dataset_bersih.csv`, `data/labeled/antrean_*.csv`, `results/tables/log_cleaning.csv`, `ringkasan_antrean.csv` |
 | Pelabelan (tiga anotator, dibantu Gemini, diperiksa ulang) | `data/labeled/antrean_*.csv` | `data/labeled/label_*.csv` |
 | 02 B (kappa, P4) | `label_overlap_*.csv` | `results/tables/kappa.csv` |
-| 02 C (P5) | `dataset_bersih.csv`, `label_*.csv`, `label_overlap_final.csv` | `data/processed/dataset_berlabel.csv`, `train.csv`, `test.csv`, baris tambahan di `log_cleaning.csv` |
+| 02 C (P5) | `dataset_bersih.csv`, `label_*.csv`, `label_overlap_final.csv`, `ragu_untuk_dibahas_answered.csv` | `data/processed/dataset_berlabel.csv`, `train.csv`, `test.csv`, baris tambahan di `log_cleaning.csv` |
 | 01 A | `data/raw/` | `results/tables/eda_mentah.csv`, `eda_kategori_video.csv`, `results/figures/01_*.png` |
 | 01 B (P6) | `dataset_berlabel.csv`, `train.csv` | `results/tables/eda_2x2.csv`, `results/figures/01_distribusi_2x2.png` |
 | 03 | `train.csv`, `test.csv` | `hasil_skenario.csv`, `cm_<id>.csv`, `oof_<id>.csv`, `prediksi_test_<id>.csv` |

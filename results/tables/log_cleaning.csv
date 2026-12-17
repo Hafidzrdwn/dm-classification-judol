@@ -5,3 +5,7 @@ buang_kosong,youtube,11094,11091,3
 buang_kosong,tiktok,3503,3435,68
 buang_duplikat,youtube,11091,10313,778
 buang_duplikat,tiktok,3435,2849,586
+gabung_label,youtube,10313,10313,0
+gabung_label,tiktok,2849,2849,0
+buang_label_buang,youtube,10313,9583,730
+buang_label_buang,tiktok,2849,1604,1245

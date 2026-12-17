@@ -1,0 +1,5 @@
+split,platform,judol,umum,total,persen_judol,rasio_umum_per_judol
+train,youtube,428,7238,7666,5.58,16.91
+train,tiktok,131,1152,1283,10.21,8.79
+test,youtube,107,1810,1917,5.58,16.92
+test,tiktok,33,288,321,10.28,8.73

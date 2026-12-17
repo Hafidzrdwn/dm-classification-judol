@@ -18,7 +18,7 @@ Baca file ini pertama kali di setiap sesi, setelah `AGENTS.md`. Lanjutkan dengan
   - seluruh modeling dan evaluasi;
   - Streamlit;
   - laporan dan luaran.
-- Langkah berikutnya: tim membahas 177 komentar `ragu` di `data/labeled/ragu_untuk_dibahas.csv` dan mengisi `label_final` (judol/umum/buang) → **P5 (gabung label + split)**. P7 (kerangka evaluasi + Dummy) bisa dikerjakan paralel.
+- Langkah berikutnya: **P6 (EDA berlabel 2×2, notebook 01 B)** dan **P7 (kerangka evaluasi + Dummy, notebook 03)**, lalu S1–S3. Dataset model: 11.187 komentar (judol 699), train 8.949, test 2.238.
 
 ## Posisi di Urutan Prompt
 
@@ -32,10 +32,10 @@ Prompt lengkap ada di `prompts/prompts_crispdm.md`.
 | P3 | Gabung, cleaning, dedup, antrean (notebook 02 A) | Selesai (17 Des) |
 | Pelabelan | Tiga anotator: manual, lalu dibantu Gemini dan diperiksa ulang; overlap manual oleh dua anotator | Selesai (17 Des) |
 | P4 | Kappa overlap (notebook 02 B) | Selesai (17 Des); 4 ketidaksepakatan diputuskan tim → `label_overlap_final.csv` |
-| P5 | Gabung label, split (notebook 02 C); antrean selesai penuh sehingga tanpa cutoff | Menunggu tim mengisi `label_final` 177 komentar di `ragu_untuk_dibahas.csv` |
-| P6 | EDA berlabel 2×2 (notebook 01 B) | Menunggu P5 |
-| P7 | Kerangka evaluasi + Dummy (notebook 03) | Bisa dikerjakan sekarang |
-| P8–P10 | S1, S2, S3 (CV) | Menunggu P5 + P7 |
+| P5 | Gabung label, split (notebook 02 C); antrean selesai penuh sehingga tanpa cutoff | Selesai (17 Des); 177 `ragu` diputuskan tim (judol 77, umum 53, buang 47) |
+| P6 | EDA berlabel 2×2 (notebook 01 B) | **Berikutnya** (bisa jalan sekarang) |
+| P7 | Kerangka evaluasi + Dummy (notebook 03) | **Berikutnya** (bisa jalan sekarang) |
+| P8–P10 | S1, S2, S3 (CV) | Menunggu P7 |
 | P11 | Error analysis out-of-fold (notebook 04 A) | Menunggu P8–P10 |
 | P12 | Gerbang setelah S1–S3 | Menunggu P11 |
 | P13, P14 | S4 (LinearSVC), S5 (bersyarat) | Menunggu P12 |
@@ -47,7 +47,6 @@ Prompt lengkap ada di `prompts/prompts_crispdm.md`.
 ## Pertanyaan Terbuka
 
 1. Gaya sitasi daftar pustaka laporan belum ditentukan.
-2. Pembahasan 177 komentar `ragu` oleh tim (`ragu_untuk_dibahas.csv`).
 
 Terjawab 2026-12-17: NPM ketiga anggota (`01_proyek.md`); nama file overlap Fajar sudah dirapikan; dosen tidak diberi tahu terpisah soal pelabelan karena langsung dipaparkan saat presentasi 18 Des; `agent_references/` sudah dihapus pengguna.
 

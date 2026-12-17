@@ -404,4 +404,4 @@
   - Arahan orchestrator (d).
   - Data (b): `ragu` paling banyak berasal dari TikTok, dan catatannya sering menyebut kode referral, mention janggal, dan tautan, yaitu kasus tepi promosi judol yang justru relevan bagi penelitian.
   - Hasil keputusan overlap: 3 `buang`, 1 `judol` (`results/tables/keputusan_overlap.csv`).
-
+- Pelaksanaan (2026-12-17): tim menyimpan hasil pembahasan sebagai file terpisah `data/labeled/ragu_untuk_dibahas_answered.csv` (dari pengguna). Notebook 02 C membacanya. Hasilnya judol 77, umum 53, buang 47 (`results/tables/keputusan_ragu.csv`). Dari 35 `ragu` Hafidz, 27 menjadi judol, sedangkan `ragu` Fajar/Fawwaz terbagi hampir rata.
