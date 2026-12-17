@@ -88,8 +88,6 @@ Data dikumpulkan pada **2 Desember 2026** dan dibekukan tanpa penambahan data ba
 │   ├── tables/                      # Seluruh tabel metrik, log cleaning, kappa, & error analysis (CSV)
 │   └── figures/                     # Grafik EDA dan evaluasi (PNG)
 ├── data/                            # Tidak di-commit (dibagikan terpisah: raw/, labeled/, processed/)
-├── docs/
-│   └── luaran/                      # Berkas luaran Final Project (FP-DM-C-01-*)
 ├── streamlit_app.py                 # Dashboard visualisasi EDA dan hasil pemodelan
 └── requirements.txt                 # Daftar pustaka Python terpin
 ```

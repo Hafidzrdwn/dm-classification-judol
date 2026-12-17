@@ -41,9 +41,9 @@ data/processed/*
 *.log
 *.tmp
 
-# Local references and report build helpers (keep public repo clean)
+# Local references, guidelines, reports, and submission outputs (keep public repo clean)
 reference_audit/
-docs/laporan/
+docs/
 
 # OS and editor metadata
 .DS_Store
@@ -51,3 +51,7 @@ Thumbs.db
 .vscode/
 .idea/
 
+contexts/
+AGENTS.md
+CLAUDE.md
+GEMINI.md
