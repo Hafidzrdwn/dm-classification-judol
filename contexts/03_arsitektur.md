@@ -20,7 +20,7 @@ EAS/
 │   ├── labeled/              # antrean pelabelan + isian label tim
 │   └── processed/            # turunan notebook 02 (bisa dibuat ulang)
 ├── notebooks/                # alur utama CRISP-DM 00–04
-├── src/utils.py              # fungsi bersama: indikator heuristik detect_signals
+├── src/utils.py              # fungsi bersama: indikator heuristik, penanda teks tersamar, simpan_csv/simpan_gambar
 ├── scraping/                 # arsip kode scraping YouTube + TikTok
 ├── results/
 │   ├── tables/               # semua angka hasil (CSV)
@@ -37,7 +37,7 @@ EAS/
 |---|---|---|---|
 | `notebooks/` | Lima notebook `00`–`04`, satu per tahap CRISP-DM | Alur utama penelitian. Ini yang dikumpulkan sebagai kode program dan menjadi padanan setiap bab laporan | Satu notebook per tahap, sehingga satu pemilik per notebook dan urutannya sama dengan laporan |
 | `data/` | Semua dataset, dari mentah sampai siap model (empat subfolder, lihat bagian 3) | Bahan baku dan hasil antara | Tidak di-commit karena berisi teks pengguna dan ukurannya besar; dibagikan lewat folder bersama |
-| `src/utils.py` | Fungsi `detect_signals` (indikator heuristik judol) | Dipakai bersama oleh notebook 01, 02, dan arsip scraper | Aturan proyek: file `.py` hanya untuk fungsi yang dipakai ≥ 2 notebook |
+| `src/utils.py` | `detect_signals`, `has_styled_chars`, `has_mixed_script`, `simpan_csv`, `simpan_gambar` | Dipakai bersama oleh notebook 00-04 dan arsip scraper | Aturan proyek: file `.py` hanya untuk fungsi yang dipakai ≥ 2 notebook |
 | `scraping/` | Kode scraper YouTube (API) dan TikTok (Playwright) | Bukti bahwa data bisa ditelusuri ke kode (Panduan FP: semua proses harus bisa ditelusuri) | Kodenya besar (sekitar 2.800 baris) dan butuh API key/browser, jadi tidak cocok dimasukkan ke notebook. Arsip saja, tidak dijalankan ulang |
 | `results/tables/` | CSV berisi semua angka hasil | Satu-satunya sumber angka untuk laporan, notebook markdown, dan Streamlit | Membuat laporan, notebook, dan Streamlit konsisten. Streamlit cukup membaca folder ini |
 | `results/figures/` | Grafik PNG | Disisipkan ke laporan dan ditampilkan di Streamlit | Sama seperti di atas |
@@ -124,6 +124,12 @@ Kolom antrean dan label: `urutan, comment_id, platform, text_original, label, ca
 ### `src/utils.py`
 
 Konstanta dan fungsi indikator heuristik judol: `KEYWORDS`, tabel leetspeak, tabel huruf mirip Sirilik/Yunani, `BRAND_PATTERN`, dan rentang Unicode matematika. Fungsi utamanya `detect_signals(text) -> dict` dengan kunci `keyword_hit`, `brand_hit`, `math_alnum`, `styled_digit`, dan `flagged` (keyword OR brand OR styled_digit). Hasilnya identik dengan `judol_probe` lama pada 14.597 komentar. **Ini indikator, bukan label.**
+
+Penanda teks tersamar:
+- `has_styled_chars`: huruf/angka matematika atau lebar penuh;
+- `has_mixed_script`: kata yang mencampur Latin dengan Sirilik/Yunani.
+
+Fungsi simpan (ditambahkan 2026-12-17 atas permintaan pengguna): `simpan_csv(data, path, **opsi)` dan `simpan_gambar(fig, path)`. Keduanya menyimpan file lalu mencetak `Tersimpan: <path relatif> (n baris)`. Semua penulisan CSV dan grafik di notebook 00-04 memakai keduanya. File isian tim yang sudah ada mencetak "Sudah ada (isian tim), tidak ditimpa".
 
 ### `scraping/`
 

@@ -1,6 +1,6 @@
 # Keputusan Teknis Proyek
 
-> **Status per 17 Desember 2026.** Keputusan yang berlaku adalah **D-012–D-029**.
+> **Status per 17 Desember 2026.** Keputusan yang berlaku adalah **D-012–D-030**.
 > - **D-015 diubah oleh D-023:** pelabelan akhirnya dilakukan tiga anotator, manual lalu dibantu LLM dengan pemeriksaan ulang, bukan manual penuh. D-025 mencatat alasan overlap hanya dilabeli dua anotator. Antrean acak, overlap, dan kappa tetap berlaku; cutoff tidak terjadi karena antrean selesai.
 > - **D-024** memindahkan dokumen proyek dari `docs/` ke `contexts/`. Path di entri lama sudah diarahkan ke lokasi baru (pemetaannya di `00_INDEX.md`).
 > - **D-001–D-004** (arsitektur paket `src/`, `Makefile`/`run_all.py`, lokasi `reports/`) sudah digantikan struktur notebook (D-017, D-022). Entri lama tetap disimpan sebagai riwayat.
@@ -455,4 +455,18 @@
   - Chart interaktif Altair (tooltip) dibangun dari CSV `results/tables/`, bukan PNG; label angka langsung di batang dengan format Indonesia; sumbu-x disembunyikan; warna platform tetap.
   - Setiap chart hanya diberi satu baris keterangan. Jawaban RQ, kebocoran templat, pola kesalahan, rekomendasi, dan keterbatasan dipindah ke laporan.
   - Sumber: arahan dosen (d) dan preferensi pengguna.
+
+### D-030: Gaya notebook: markdown minimal, penjelasan di komentar kode
+- Konteks: pengguna menyiapkan presentasi ke dosen yang kritis (2026-12-17). Pengguna meminta notebook tidak banyak teks, alur kerja langkah demi langkah, dan komentar kode yang singkat ("keep it simple dan informatif, tidak berkalimat-kalimat atau berparagraf").
+- Opsi:
+  1. Judul + temuan singkat.
+  2. Hampir tanpa markdown.
+- Keputusan (pengguna, 2026-12-17): opsi 1.
+  - Sel pertama ringkas; heading pendek per langkah.
+  - Temuan 1-2 baris berangka di titik penting.
+  - Kartu skenario diringkas menjadi satu baris (RQ · perlakuan · pembanding · faktor).
+  - Komentar kode satu baris pendek berbahasa Indonesia.
+  - Penjelasan panjang pindah ke laporan.
+  - AGENTS.md §7.1 dan §7.2 diubah atas permintaan.
+- Alasan: preferensi orchestrator. Notebook harus mudah ditunjukkan dan dipahami tim saat presentasi.
 

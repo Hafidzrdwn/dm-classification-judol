@@ -12,6 +12,36 @@ Entri terbaru ditaruh di **atas**. Entri lama tidak dihapus. Format:
 
 Entri sebelum 17 Des 2026 belum mencantumkan nama model. Path di entri lama sudah diarahkan ke lokasi baru (D-024).
 
+### 2026-12-17 | Pesan "Tersimpan" di notebook + penjelasan urutan CRISP-DM | Claude Opus 5.5 (Claude Code)
+- Selesai:
+  - Permintaan pengguna: setiap penyimpanan CSV terlihat saat notebook dijalankan.
+  - `src/utils.py` mendapat `simpan_csv` dan `simpan_gambar`. Semua 40 baris `to_csv`/`savefig` di notebook 00-04 diganti (notebook 03 kini mengimpor `src.utils`).
+  - File isian tim yang sudah ada mencetak "tidak ditimpa".
+  - Heading notebook 01 B diganti "Data berlabel (putaran kedua)", dengan alasan dijalankan setelah 02: label dari pelabelan (Data Preparation), angka S5 hanya dari data latih, dan CRISP-DM iteratif.
+  - Halaman persiapan diperbarui: tanya jawab urutan CRISP-DM dan baris `src/utils.py`.
+- File: `src/utils.py`, `notebooks/0*.ipynb`, contexts (03, 05).
+- Status verifikasi:
+  - kelima notebook lolos dijalankan, 71 pesan "Tersimpan";
+  - md5 semua CSV `results/tables`, `data/labeled`, dan `data/processed` identik.
+  - Catatan: run pertama notebook 00 gagal (`simpan_csv` belum diimpor karena notebook 00 belum mengimpor `src.utils`); diperbaiki lalu lolos.
+- Terbuka: cek split per video masih menunggu keputusan pengguna.
+
+### 2026-12-17 | Notebook dirampingkan + bahan persiapan presentasi | Claude Opus 5.5 (Claude Code)
+- Selesai:
+  - Notebook 00–04 dirampingkan (D-030): markdown sekitar 60 ribu → 14 ribu karakter, ditambah 102 komentar kode satu baris (≤ 74 karakter).
+  - Notebook 03: sel "Hasil S4" yang salah tempat (tepat setelah import) dipindah ke setelah kode S4; dua sel markdown S5 dilebur ke komentar kode.
+  - AGENTS.md §7.1/§7.2 diubah sesuai D-030.
+  - Halaman artifact privat "Persiapan presentasi FP judol" dibuat untuk belajar tim (https://claude.ai/artifact/TE1MY4d41mTEoDdEr9XBLs). Isi: alur cerita, peta notebook → results, cara baca Streamlit, alasan keputusan, batasan, 24 tanya jawab, istilah. Bukan luaran.
+  - Jawaban di chat: batasan dan alasannya, serta alasan Dummy (accuracy Dummy 0,9375 vs S1 0,942 dengan recall 0,070).
+- File: `notebooks/0*.ipynb`, `AGENTS.md`, contexts (04, 05).
+- Status verifikasi:
+  - kelima notebook dijalankan ulang (00 → 02 → 01 → 03 → 04), 0 error;
+  - md5 semua `results/tables/*.csv` dan file label/diskusi tim identik sebelum dan sesudah;
+  - scan istilah terlarang dan tanda pisah bersih;
+  - halaman artifact dicek lewat screenshot desktop/mobile, tanpa overflow.
+- Terbuka: **cek split per video (StratifiedGroupKFold, S2 + S5, hanya data latih)**. Pro dan kontranya sudah dijelaskan, keputusan menunggu pengguna. Kalau jadi dijalankan, perbarui baris batasan di halaman artifact.
+- Berikutnya: keputusan cek per video, deploy Streamlit, P18 laporan.
+
 ### 2026-12-17 | P17 revisi Streamlit menjadi dashboard | Claude Opus 5.5 (Claude Code)
 - Selesai:
   - Koreksi pengguna dicatat: "minimal 2" berarti EDA + hasil pemodelan (bukan 2 halaman), dan Streamlit harus dashboard dengan sedikit teks.

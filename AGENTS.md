@@ -190,9 +190,9 @@ Jika menemukan file atau folder yang belum tercantum di sini, catat di `contexts
 - **Bersih dan self-explanatory.**
   - Nama variabel dan fungsi deskriptif, berbahasa Indonesia jika konteksnya data proyek.
   - Satu sel kode punya satu tujuan. Fungsi pendek, hindari nesting dalam.
-- **Komentar seminimal mungkin.**
-  - Penjelasan "apa dan kenapa" ditulis di sel markdown.
-  - Komentar kode hanya untuk alasan yang tidak jelas dari kodenya, cukup 1 baris.
+- **Komentar kode singkat dan informatif** (diubah atas permintaan orchestrator, 2026-12-17).
+  - Penjelasan "apa dan kenapa" setiap langkah ditulis sebagai komentar kode berbahasa Indonesia, satu baris pendek di atas baris yang dijelaskan.
+  - Bukan kalimat panjang atau paragraf, dan tidak setiap baris diberi komentar.
   - Dilarang: komentar dekoratif, kode yang dikomentari, `print` debug yang tertinggal, dan emoji di kode.
 - **Seed dan path.**
   - `SEED = 42` di sel awal, dipakai di semua `random_state`, sampling, dan split.
@@ -213,7 +213,9 @@ Jika menemukan file atau folder yang belum tercantum di sini, catat di `contexts
 
 - **Sel pertama markdown:** tujuan, input, output, tahap CRISP-DM, dan penanggung jawab.
 - **Sel kedua:** import dan variabel global.
-- **Setiap langkah:** markdown "apa dan kenapa" → kode → markdown "hasil dan temuan" dengan angka nyata dari output.
+- **Markdown seminimal mungkin** (diubah atas permintaan orchestrator, 2026-12-17). Sel pertama dibuat ringkas.
+- **Setiap langkah:** heading pendek → kode berkomentar → temuan 1-2 baris berangka nyata di titik penting.
+- **Penjelasan panjang** (alasan metode, tafsir, batasan) masuk laporan, bukan notebook.
 - **Mengisi teks temuan:** angka diambil dari CSV di `results/` lewat skrip, bukan diketik ulang dari ingatan.
 - **Syarat lolos:** notebook harus lolos **Restart & Run All**. Bagian yang belum dikerjakan cukup diisi heading, kartu skenario, dan `TODO`, tanpa hasil palsu.
 

@@ -1,7 +1,8 @@
-"""Indikator heuristik komentar judol (indikator, bukan label) dan penanda teks tersamar, dipakai notebook 01, 02, dan 04."""
+"""Indikator heuristik komentar judol (indikator, bukan label), penanda teks tersamar, dan fungsi simpan hasil yang dipakai notebook 00-04."""
 
 import re
 import unicodedata
+from pathlib import Path
 
 KEYWORDS = tuple(
     "maxwin,gacor,gacir,scatter,jackpot,jepe,jp,wd,withdraw,depo,deposit,slot,"
@@ -19,6 +20,8 @@ MATH_DIGIT_RANGE = (0x1D7CE, 0x1D7FF)
 FULLWIDTH_PATTERN = re.compile(r"[\uff01-\uff5e]")
 LATIN_PATTERN = re.compile(r"[a-zA-Z]")
 CYRILLIC_GREEK_PATTERN = re.compile(r"[\u0370-\u03ff\u0400-\u04ff]")
+
+ROOT_PROYEK = Path(__file__).resolve().parent.parent
 
 _REPEATED_CHARS = re.compile(r"(.)\1+")
 _NON_ALNUM = re.compile(r"[^0-9a-z]+")
@@ -96,3 +99,19 @@ def has_styled_chars(text: str) -> bool:
 def has_mixed_script(text: str) -> bool:
     """Cek kata yang mencampur huruf Latin dengan huruf Sirilik atau Yunani yang mirip."""
     return any(LATIN_PATTERN.search(word) and CYRILLIC_GREEK_PATTERN.search(word) for word in text.split())
+
+
+def _path_relatif(path: Path) -> str:
+    return Path(path).resolve().relative_to(ROOT_PROYEK).as_posix()
+
+
+def simpan_csv(data, path: Path, **opsi) -> None:
+    data.to_csv(path, **opsi)
+    jumlah = f"{len(data):,}".replace(",", ".")
+    print(f"Tersimpan: {_path_relatif(path)} ({jumlah} baris)")
+
+
+def simpan_gambar(fig, path: Path) -> None:
+    fig.savefig(path)
+    print(f"Tersimpan: {_path_relatif(path)}")
+
