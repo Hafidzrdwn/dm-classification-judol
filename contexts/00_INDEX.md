@@ -18,7 +18,7 @@ Baca file ini pertama kali di setiap sesi, setelah `AGENTS.md`. Lanjutkan dengan
   - seluruh modeling dan evaluasi;
   - Streamlit;
   - laporan dan luaran.
-- Langkah berikutnya: **P15** pengguna menjalankan Restart & Run All notebook 03 (sel evaluasi test sudah disiapkan, test BELUM dibuka), lalu agent mencatat jam pembukaan test dan menulis hasil, lalu P16 (notebook 04 B: perbandingan akhir, per platform, kebocoran templat). Dataset model: 11.187 komentar (judol 699), train 8.949, test 2.238.
+- Langkah berikutnya: **P17 (Streamlit minimal, hanya membaca `results/`)** dan **P18 (laporan DOCX → PDF, luaran `docs/luaran/`, QA)**. Semua notebook 00–04 selesai; test sudah dibuka sekali (17 Des ±14.40). Temuan siap pakai di `09_template_temuan.md`.
 
 ## Posisi di Urutan Prompt
 
@@ -39,9 +39,9 @@ Prompt lengkap ada di `prompts/prompts_crispdm.md`.
 | P11 | Error analysis out-of-fold (notebook 04 A) | Selesai (17 Des) untuk s1–s5 |
 | P12 | Gerbang setelah S1–S3 | Selesai (D-027) berdasarkan CV + cek cepat OOF; error analysis formal tetap di P11 |
 | P13, P14 | S4 (LinearSVC), S5 (bersyarat) | Selesai (17 Des); daftar final dikunci D-028 |
-| P15 | Membuka test sekali | Menunggu daftar skenario dikunci |
-| P16 | Notebook evaluasi dan temuan | Menunggu P15 |
-| P17 | Streamlit + deploy | Bisa dimulai dari EDA; hasil akhir menunggu P16 |
+| P15 | Membuka test sekali | Selesai (17 Des ±14.40, dijalankan pengguna; rerun deterministik) |
+| P16 | Notebook evaluasi dan temuan | Selesai (17 Des); `09_template_temuan.md` terisi |
+| P17 | Streamlit + deploy | **Berikutnya** |
 | P18 | Laporan, luaran, QA | Menunggu semua |
 
 ## Pertanyaan Terbuka

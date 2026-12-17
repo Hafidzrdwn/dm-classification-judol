@@ -118,8 +118,8 @@ Kolom antrean dan label: `urutan, comment_id, platform, text_original, label, ca
 | `00_scraping.ipynb` | Data collection (arsip) | Hafidz | Selesai; `JALANKAN_SCRAPING = False` |
 | `01_data_understanding.ipynb` | Business + Data Understanding | Fajar | Selesai (Business Understanding, A mentah, B berlabel 2×2) |
 | `02_data_preparation.ipynb` | Data Preparation | Hafidz | Selesai (A, B kappa, C gabung label + split) |
-| `03_modeling.ipynb` | Modeling | Hafidz | Kerangka evaluasi + Dummy selesai; S1–S5 belum |
-| `04_evaluation.ipynb` | Evaluation | Fawwaz | Kerangka |
+| `03_modeling.ipynb` | Modeling | Hafidz | Selesai (Dummy, S1–S5 CV, keputusan lanjutan, test sekali) |
+| `04_evaluation.ipynb` | Evaluation | Fawwaz | Selesai (A error analysis OOF, B perbandingan akhir) |
 
 ### `src/utils.py`
 
@@ -163,7 +163,17 @@ Arsip kode yang menghasilkan `data/raw/`. Tidak dijalankan ulang.
 | `tables/error_analysis_<id>.csv` | 04 A | Per FN/FP × pola (tiktok, tersamar, ada_mention, ada_angka, pendek): n, porsi di kesalahan, porsi di pembanding; s1–s5 |
 | `figures/01_panjang_teks.png`, `01_konsentrasi_video.png`, `01_indikator_kategori.png` | 01 A | Grafik EDA mentah |
 
-File yang direncanakan: `cm_<id>.csv`, `prediksi_test_<id>.csv`, `metrik_per_platform.csv`, dan `kebocoran_templat.csv` (spesifikasi §6.1).
+File hasil evaluasi akhir (dibuat 17 Des):
+
+| File | Notebook | Isi |
+|---|---|---|
+| `tables/cm_<id>.csv` | 03 | Confusion matrix test (aktual_judol/umum × prediksi_judol/umum) |
+| `tables/prediksi_test_<id>.csv` | 03 | Prediksi test (`comment_id, platform, label, pred, skor`) |
+| `tables/error_analysis_test_<id>.csv` | 04 B | Error analysis test, format sama dengan OOF |
+| `tables/metrik_per_platform.csv` | 04 B | Per skenario × platform: komentar, judol, F1/recall/precision judol test |
+| `tables/kebocoran_templat.csv` | 04 B | Judol test bertemplat lama vs baru, F1 per subset |
+| `figures/04_f1_skenario.png` | 04 B | F1 CV ± std + test, dan scatter recall-precision |
+| `figures/04_confusion_matrix.png` | 04 B | Heatmap confusion matrix test, 6 skenario |
 
 ### `contexts/` dan `docs/`
 

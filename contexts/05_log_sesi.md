@@ -12,6 +12,22 @@ Entri terbaru ditaruh di **atas**. Entri lama tidak dihapus. Format:
 
 Entri sebelum 17 Des 2026 belum mencantumkan nama model. Path di entri lama sudah diarahkan ke lokasi baru (D-024).
 
+### 2026-12-17 | P15 test dibuka sekali + P16 evaluasi akhir dan templat temuan | Claude Opus 5.5 (Claude Code)
+- **Test dibuka sekali oleh pengguna: 2026-12-17 sekitar 14.40 WIB** (waktu file `cm_*.csv`), untuk Dummy + S1–S5 sesuai D-028. Agent menjalankan ulang notebook 03 sekali untuk cek determinisme, dan angkanya identik.
+- Hasil test (`hasil_skenario.csv`), F1 judol: dummy 0, s1 0,236, s2 0,772, s3 0,759, s4 0,788, s5 0,794. Semua penanganan masih dalam mean ± std CV-nya, dengan urutan sama seperti CV.
+- Notebook 03: teks "Hasil pada data uji".
+- Notebook 04:
+  - fungsi bagian A dibuat umum (`buat_penanda`, `baca_prediksi`, `analisis_kesalahan`, `tabel_pola`, `contoh_kesalahan`); hash `error_analysis_s*.csv` identik;
+  - bagian B: tabel perbandingan, `04_f1_skenario.png`, `04_confusion_matrix.png`, `error_analysis_test_s1..s5.csv`, contoh FN/FP test S5 (mention disamarkan), `metrik_per_platform.csv`, `kebocoran_templat.csv`, temuan + rekomendasi.
+- Temuan kunci:
+  - S5: TP 116/140, FP 36. S4: FP 17, FN 38.
+  - F1 S5 YouTube 0,821 vs TikTok 0,706 (judol TikTok test hanya 33).
+  - Kebocoran templat 14/140 (10%); F1 S5 templat baru 0,782.
+- `09_template_temuan.md` diisi otomatis dari CSV (A per skenario s1–s5, B.1–B.5). Templat kosong disimpan di scratchpad sesi.
+- File: `notebooks/03_modeling.ipynb`, `notebooks/04_evaluation.ipynb`, `results/tables/{cm,prediksi_test,error_analysis_test}_*.csv`, `metrik_per_platform.csv`, `kebocoran_templat.csv`, `results/figures/04_*.png`, contexts.
+- Status verifikasi: lolos (notebook 03 dan 04 dijalankan tanpa error; grafik diperiksa visual dan diperbaiki: legend, label tumpuk, desimal koma).
+- Berikutnya: P17 Streamlit, P18 laporan.
+
 ### 2026-12-17 | Hasil S4/S5, kunci daftar skenario, error analysis OOF (P11), dan penyiapan test (P15) | Claude Opus 5.5 (Claude Code)
 - Selesai:
   - Pengguna menjalankan S4/S5. Agent menulis "Hasil S4" dan "Hasil S5" dari CSV.

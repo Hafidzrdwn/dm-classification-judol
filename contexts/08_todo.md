@@ -11,8 +11,8 @@ Kelima notebook sudah ada dan lolos `jupyter nbconvert --execute`. Notebook 01�
 | `00_scraping.ipynb` | Hafidz | Arsip proses scraping: metode, pengaturan, ringkasan file mentah. `JALANKAN_SCRAPING = False` | Selesai | refactor |
 | `01_data_understanding.ipynb` | Fajar | Business understanding (P1); A: EDA data mentah per platform (P2); B: EDA berlabel 2×2 (P6) | Selesai: P1, A, B (dikerjakan Hafidz/AI karena Fajar melabeli) | P1, P2, P6 |
 | `02_data_preparation.ipynb` | Hafidz | A: gabung, cleaning, dedup, antrean (P3); B: kappa (P4); C: gabung label, cutoff, split (P5) | Selesai (A, B, C); lolos Run All 17 Des | P3, P4, P5 |
-| `03_modeling.ipynb` | Hafidz | Kerangka evaluasi + Dummy (P7); S1–S5 (P8–P10, P13, P14); gerbang (P12); test sekali (P15) | Kerangka evaluasi + Dummy selesai (17 Des); S1–S5 belum | P7–P15 |
-| `04_evaluation.ipynb` | Fawwaz | A: error analysis out-of-fold per skenario (P11); B: perbandingan, CM, error analysis test, per platform, kebocoran templat (P16) | Kerangka | P11, P16 |
+| `03_modeling.ipynb` | Hafidz | Kerangka evaluasi + Dummy (P7); S1–S5 (P8–P10, P13, P14); gerbang (P12); test sekali (P15) | Selesai 17 Des (test dibuka sekali ±14.40) | P7–P15 |
+| `04_evaluation.ipynb` | Fawwaz | A: error analysis out-of-fold per skenario (P11); B: perbandingan, CM, error analysis test, per platform, kebocoran templat (P16) | Selesai 17 Des | P11, P16 |
 | `streamlit_app.py` | Fajar | Visualisasi EDA + hasil akhir, hanya membaca `results/` (D-018); deploy ke Streamlit Community Cloud | Belum dibuat | P17 |
 
 ## 2. Kode
