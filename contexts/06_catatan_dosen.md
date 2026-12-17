@@ -33,6 +33,19 @@ Sumber: catatan konsultasi yang dirangkum di `prompts/prompt_konsultasi_dosen.md
 - **Deployment.** Arahan konsultasi "dashboard/deployment di luar cakupan" ditafsirkan sebagai larangan membangun sistem deployment model (model tersimpan, demo prediksi live, API). Streamlit minimal tetap dibuat karena diwajibkan Panduan FP B.4 (D-018).
 - **Label kata kunci.** Arahan "label dari kata kunci harus divalidasi, label manual lebih kuat" menjadi dasar keputusan indikator tidak dipakai sebagai label (D-015).
 
+## Catatan dosen tentang Streamlit (sekitar awal Desember 2026)
+
+Sumber: catatan pengguna dari dosen, sekitar dua minggu sebelum 17 Des 2026 (disampaikan pengguna 2026-12-17). Kutipan apa adanya:
+
+> "STRIMLIT (MINIMAL 2) EDA, DESKRIPSI, CHART² INFORMASI DAPAT EKSPLISIT, HASIL PEMODELAN, itu minimalnya kalo mau kreatif dan jelas namun tidak over ya boleh"
+
+Tafsiran tim:
+- Minimal 2 halaman/bagian: EDA dan hasil pemodelan.
+- Setiap bagian punya deskripsi dan chart yang informasinya eksplisit (label, angka, keterangan langsung di grafik).
+- Boleh kreatif asal jelas dan tidak berlebihan.
+
+Aplikasi dibuat 4 halaman: Ringkasan, EDA, Hasil pemodelan, Temuan dan rekomendasi (D-029).
+
 ## Komunikasi dengan dosen
 
 - Teknik pelabelan (tiga anotator, manual lalu dibantu LLM dengan pemeriksaan ulang, D-023) **tidak disampaikan terpisah ke dosen**. Tim langsung memaparkannya saat presentasi FP pada Jumat, 18 Desember 2026 (keputusan pengguna, 2026-12-17). Laporan dan presentasi tetap menulisnya dengan jujur sesuai Aturan Emas 3.

@@ -12,6 +12,25 @@ Entri terbaru ditaruh di **atas**. Entri lama tidak dihapus. Format:
 
 Entri sebelum 17 Des 2026 belum mencantumkan nama model. Path di entri lama sudah diarahkan ke lokasi baru (D-024).
 
+### 2026-12-17 | P17 aplikasi Streamlit | Claude Opus 5.5 (Claude Code)
+- Selesai:
+  - Catatan dosen tentang Streamlit dicatat di `06_catatan_dosen.md`.
+  - `streamlit_app.py` dibuat (D-029), 4 halaman:
+    - Ringkasan: metrik, RQ, alur data dari `log_cleaning`, dan teknik pelabelan jujur;
+    - EDA: tab mentah, berlabel, dan validitas label (kappa + indikator, bukan label);
+    - Hasil pemodelan: tabel skenario, CV ± std + uji, grafik, dan confusion matrix per skenario;
+    - Temuan: jawaban RQ dari CSV, per platform, kebocoran templat, pola kesalahan OOF/uji per skenario, rekomendasi, keterbatasan.
+  - `use_container_width` (usang di 1.67) diganti `width="stretch"`.
+  - README: bagian Streamlit, status notebook, urutan run 00 → 02 → 01 → 03 → 04 (sebelumnya glob `0*` salah urut), dan deskripsi `contexts/` tanpa istilah "agent AI".
+- File: `streamlit_app.py`, `README.md`, contexts.
+- Status verifikasi:
+  - lolos `AppTest` untuk 4 halaman, semua pilihan skenario, dan kedua sumber pola: 0 exception, 0 warning, metrik cocok dengan `cm_*.csv`;
+  - uji tanpa `results/` menampilkan "TIDAK DITEMUKAN" tanpa crash;
+  - server lokal health `ok`/HTTP 200 lalu dihentikan;
+  - tidak ada akses `data/` atau model.
+  - **Belum:** tampilan visual di browser dan deploy (oleh pengguna).
+- Berikutnya: pengguna push + deploy, cek link dari perangkat lain → P18.
+
 ### 2026-12-17 | P15 test dibuka sekali + P16 evaluasi akhir dan templat temuan | Claude Opus 5.5 (Claude Code)
 - **Test dibuka sekali oleh pengguna: 2026-12-17 sekitar 14.40 WIB** (waktu file `cm_*.csv`), untuk Dummy + S1–S5 sesuai D-028. Agent menjalankan ulang notebook 03 sekali untuk cek determinisme, dan angkanya identik.
 - Hasil test (`hasil_skenario.csv`), F1 judol: dummy 0, s1 0,236, s2 0,772, s3 0,759, s4 0,788, s5 0,794. Semua penanganan masih dalam mean ± std CV-nya, dengan urutan sama seperti CV.

@@ -18,7 +18,7 @@ Baca file ini pertama kali di setiap sesi, setelah `AGENTS.md`. Lanjutkan dengan
   - seluruh modeling dan evaluasi;
   - Streamlit;
   - laporan dan luaran.
-- Langkah berikutnya: **P17 (Streamlit minimal, hanya membaca `results/`)** dan **P18 (laporan DOCX → PDF, luaran `docs/luaran/`, QA)**. Semua notebook 00–04 selesai; test sudah dibuka sekali (17 Des ±14.40). Temuan siap pakai di `09_template_temuan.md`.
+- Langkah berikutnya: pengguna deploy Streamlit (link → `LINKSTREAMLIT.pdf`), lalu **P18** (laporan DOCX → PDF, luaran `docs/luaran/`, QA). Gaya sitasi belum ditentukan.
 
 ## Posisi di Urutan Prompt
 
@@ -41,7 +41,7 @@ Prompt lengkap ada di `prompts/prompts_crispdm.md`.
 | P13, P14 | S4 (LinearSVC), S5 (bersyarat) | Selesai (17 Des); daftar final dikunci D-028 |
 | P15 | Membuka test sekali | Selesai (17 Des ±14.40, dijalankan pengguna; rerun deterministik) |
 | P16 | Notebook evaluasi dan temuan | Selesai (17 Des); `09_template_temuan.md` terisi |
-| P17 | Streamlit + deploy | **Berikutnya** |
+| P17 | Streamlit + deploy | App selesai dan diuji lokal (17 Des); menunggu pengguna push + deploy Streamlit Community Cloud, lalu link dicatat untuk `LINKSTREAMLIT.pdf` |
 | P18 | Laporan, luaran, QA | Menunggu semua |
 
 ## Pertanyaan Terbuka

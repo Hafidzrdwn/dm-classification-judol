@@ -13,7 +13,7 @@ EAS/
 ├── requirements.txt          # library yang dipin (juga dipakai Streamlit Cloud)
 ├── .env / .env.example       # rahasia scraping / templatnya (.env tidak di-commit)
 ├── .gitignore                # mengabaikan isi data/, .venv, cache, rahasia
-├── streamlit_app.py          # (belum dibuat, P17) visualisasi EDA + hasil, hanya membaca results/
+├── streamlit_app.py          # aplikasi Streamlit 4 halaman (Ringkasan, EDA, Hasil pemodelan, Temuan), hanya membaca results/
 ├── data/                     # tidak di-commit; dibagikan lewat folder bersama tim
 │   ├── raw/                  # hasil scraping asli, immutable
 │   ├── arsip_scraping/       # state scraping (checkpoint, kandidat), bukan dataset
@@ -41,7 +41,7 @@ EAS/
 | `scraping/` | Kode scraper YouTube (API) dan TikTok (Playwright) | Bukti bahwa data bisa ditelusuri ke kode (Panduan FP: semua proses harus bisa ditelusuri) | Kodenya besar (sekitar 2.800 baris) dan butuh API key/browser, jadi tidak cocok dimasukkan ke notebook. Arsip saja, tidak dijalankan ulang |
 | `results/tables/` | CSV berisi semua angka hasil | Satu-satunya sumber angka untuk laporan, notebook markdown, dan Streamlit | Membuat laporan, notebook, dan Streamlit konsisten. Streamlit cukup membaca folder ini |
 | `results/figures/` | Grafik PNG | Disisipkan ke laporan dan ditampilkan di Streamlit | Sama seperti di atas |
-| `streamlit_app.py` | (belum dibuat) Aplikasi visualisasi | Luaran wajib Panduan FP B.4 | Hanya membaca `results/`, tanpa model dan tanpa `data/` |
+| `streamlit_app.py` | Aplikasi visualisasi 4 halaman (D-029) | Luaran wajib Panduan FP B.4 | Hanya membaca `results/`, tanpa model dan tanpa `data/` |
 | `contexts/` | Memori proyek: fakta, spesifikasi, keputusan, log, panduan tim, prompt | Agar model atau agent AI mana pun langsung paham proyek saat berganti | Dipisah dari `docs/` supaya `docs/` hanya berisi hal resmi untuk pengumpulan |
 | `docs/` | Panduan FP resmi + `luaran/` | Acuan penilaian dan tempat berkas yang dikumpulkan | Isinya hal resmi yang berasal dari dosen atau akan diserahkan ke dosen |
 | `AGENTS.md`, `CLAUDE.md`, `GEMINI.md` | Aturan kerja agent | Dibaca otomatis oleh tool AI di awal sesi | Aturan (selalu berlaku) dipisah dari fakta (berubah-ubah) di `contexts/` |

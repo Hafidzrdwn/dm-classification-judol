@@ -13,7 +13,7 @@ Kelima notebook sudah ada dan lolos `jupyter nbconvert --execute`. Notebook 01�
 | `02_data_preparation.ipynb` | Hafidz | A: gabung, cleaning, dedup, antrean (P3); B: kappa (P4); C: gabung label, cutoff, split (P5) | Selesai (A, B, C); lolos Run All 17 Des | P3, P4, P5 |
 | `03_modeling.ipynb` | Hafidz | Kerangka evaluasi + Dummy (P7); S1–S5 (P8–P10, P13, P14); gerbang (P12); test sekali (P15) | Selesai 17 Des (test dibuka sekali ±14.40) | P7–P15 |
 | `04_evaluation.ipynb` | Fawwaz | A: error analysis out-of-fold per skenario (P11); B: perbandingan, CM, error analysis test, per platform, kebocoran templat (P16) | Selesai 17 Des | P11, P16 |
-| `streamlit_app.py` | Fajar | Visualisasi EDA + hasil akhir, hanya membaca `results/` (D-018); deploy ke Streamlit Community Cloud | Belum dibuat | P17 |
+| `streamlit_app.py` | Fajar | Visualisasi EDA + hasil akhir, hanya membaca `results/` (D-018); deploy ke Streamlit Community Cloud | Dibuat dan lolos uji lokal 17 Des (AppTest semua halaman + server health); **deploy menunggu pengguna** | P17 |
 
 ## 2. Kode
 

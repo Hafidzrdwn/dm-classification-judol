@@ -1,6 +1,6 @@
 # Keputusan Teknis Proyek
 
-> **Status per 17 Desember 2026.** Keputusan yang berlaku adalah **D-012–D-028**.
+> **Status per 17 Desember 2026.** Keputusan yang berlaku adalah **D-012–D-029**.
 > - **D-015 diubah oleh D-023:** pelabelan akhirnya dilakukan tiga anotator, manual lalu dibantu LLM dengan pemeriksaan ulang, bukan manual penuh. D-025 mencatat alasan overlap hanya dilabeli dua anotator. Antrean acak, overlap, dan kappa tetap berlaku; cutoff tidak terjadi karena antrean selesai.
 > - **D-024** memindahkan dokumen proyek dari `docs/` ke `contexts/`. Path di entri lama sudah diarahkan ke lokasi baru (pemetaannya di `00_INDEX.md`).
 > - **D-001–D-004** (arsitektur paket `src/`, `Makefile`/`run_all.py`, lokasi `reports/`) sudah digantikan struktur notebook (D-017, D-022). Entri lama tetap disimpan sebagai riwayat.
@@ -435,4 +435,17 @@
   - (a) semua RQ terjawab tanpa skenario baru;
   - (c) S6 akan menjadi skenario yang dipilih setelah melihat hasil, di luar rancangan;
   - urutan rancangan §5.4 dan aturan 6 (error analysis yang menentukan arah tidak memakai test).
+
+### D-029: Bentuk aplikasi Streamlit
+- Konteks: catatan dosen "Streamlit minimal 2: EDA, deskripsi, chart dengan informasi eksplisit, hasil pemodelan; kreatif dan jelas tapi tidak berlebihan" (`06_catatan_dosen.md`), Panduan FP B.4, D-018, dan prompt P17.
+- Opsi:
+  1. Grafik baru interaktif.
+  2. Memakai PNG `results/figures/` yang sama dengan laporan, ditambah tabel, metrik, dan pilihan skenario.
+- Keputusan (agent, mengikuti P17; pengguna meminta Streamlit dikerjakan):
+  - Satu file `streamlit_app.py`, 4 halaman lewat `st.sidebar.radio`.
+  - Grafik dari PNG `results/figures/`, supaya identik dengan laporan. Angka tabel, metrik, dan teks dihitung dari CSV `results/tables/`, tanpa angka hasil hardcode.
+  - Jawaban RQ disusun di aplikasi dari CSV, bukan dibaca dari `09_template_temuan.md`, karena aplikasi tidak boleh merujuk `contexts/` (AGENTS §7.3).
+  - File yang hilang ditampilkan "TIDAK DITEMUKAN".
+  - Selectbox memakai nama skenario sebagai opsi (bukan `format_func`) agar bisa diuji `AppTest`.
+- Alasan: arahan dosen (d), konsistensi angka laporan–Streamlit (Aturan Emas 7), dan larangan menampilkan cara kerja berbasis contexts.
 

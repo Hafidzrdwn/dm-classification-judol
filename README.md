@@ -18,19 +18,19 @@ notebooks/
   02_data_preparation.ipynb    penggabungan, pembersihan, pelabelan, split
   03_modeling.ipynb            skenario S1–S5 dan evaluasi pada data uji
   04_evaluation.ipynb          analisis kesalahan dan perbandingan akhir
-src/utils.py                   indikator heuristik judol yang dipakai beberapa notebook
+src/utils.py                   indikator heuristik judol dan penanda teks tersamar yang dipakai beberapa notebook
 scraping/                      kode scraping YouTube dan TikTok (arsip)
 data/raw/                      data mentah hasil scraping
 data/arsip_scraping/           file state scraping, bukan dataset
 data/labeled/                  antrean dan hasil pelabelan
 data/processed/                data bersih, data berlabel, train, test
 results/tables/, figures/      semua tabel dan grafik hasil notebook
-streamlit_app.py               dashboard hasil (menyusul)
-contexts/                      catatan proyek untuk tim dan agent AI
+streamlit_app.py               aplikasi Streamlit untuk EDA dan hasil akhir
+contexts/                      catatan kerja, keputusan, dan jadwal tim
 docs/                          panduan final project dan berkas luaran
 ```
 
-Notebook 00 sudah lengkap. Notebook 01–04 masih berupa kerangka yang diisi bertahap.
+Semua notebook 00-04 sudah lengkap. Data uji dibuka sekali di notebook 03 untuk Dummy dan skenario S1-S5.
 
 ## Data
 
@@ -66,7 +66,21 @@ Urutan pengerjaan:
 Notebook 00 hanya membaca data mentah, jadi bisa dijalankan kapan saja. Untuk menjalankan semua notebook sekaligus:
 
 ```powershell
-jupyter nbconvert --to notebook --execute --inplace notebooks/0*.ipynb
+foreach ($nb in "00_scraping", "02_data_preparation", "01_data_understanding", "03_modeling", "04_evaluation") {
+    jupyter nbconvert --to notebook --execute --inplace "notebooks/$nb.ipynb"
+}
 ```
 
+Notebook 01 dijalankan setelah 02 karena bagian B membaca `train.csv`.
+
 Kode di `scraping/` tidak perlu dijalankan lagi. Kalau scraper dijalankan, file di `data/raw/` akan ditulis ulang; penjelasannya ada di `scraping/README.md`.
+
+## Aplikasi Streamlit
+
+Aplikasi menampilkan ringkasan penelitian, EDA, hasil pemodelan, serta temuan dan rekomendasi. Semua angka dan grafiknya dibaca dari `results/`, jadi aplikasi tidak butuh folder `data/` dan tidak memuat model.
+
+```powershell
+streamlit run streamlit_app.py
+```
+
+Untuk Streamlit Community Cloud, pilih `streamlit_app.py` sebagai file utama dan versi Python yang sama dengan lingkungan lokal (3.14), atau versi terdekat yang didukung semua library di `requirements.txt`. Folder `results/` dan `requirements.txt` harus ikut di repositori.
