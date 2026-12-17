@@ -116,9 +116,9 @@ Kolom antrean dan label: `urutan, comment_id, platform, text_original, label, ca
 | Notebook | Tahap CRISP-DM | Pemilik | Status |
 |---|---|---|---|
 | `00_scraping.ipynb` | Data collection (arsip) | Hafidz | Selesai; `JALANKAN_SCRAPING = False` |
-| `01_data_understanding.ipynb` | Business + Data Understanding | Fajar | Business Understanding dan A selesai; B menunggu split |
+| `01_data_understanding.ipynb` | Business + Data Understanding | Fajar | Selesai (Business Understanding, A mentah, B berlabel 2×2) |
 | `02_data_preparation.ipynb` | Data Preparation | Hafidz | Selesai (A, B kappa, C gabung label + split) |
-| `03_modeling.ipynb` | Modeling | Hafidz | Kerangka + kartu skenario |
+| `03_modeling.ipynb` | Modeling | Hafidz | Kerangka evaluasi + Dummy selesai; S1–S5 belum |
 | `04_evaluation.ipynb` | Evaluation | Fawwaz | Kerangka |
 
 ### `src/utils.py`
@@ -153,9 +153,15 @@ Arsip kode yang menghasilkan `data/raw/`. Tidak dijalankan ulang.
 | `tables/ringkasan_ragu.csv` | 02 C | Jumlah komentar `ragu` per pelabel per platform |
 | `tables/keputusan_ragu.csv` | 02 C | Keputusan pembahasan `ragu` per pelabel (judol/umum/buang) |
 | `tables/distribusi_split.csv` | 02 C | Judol/umum per split × platform, persen judol, rasio umum per judol |
+| `tables/eda_2x2.csv` | 01 B | Per kelompok platform × label: komentar, persen, duplikat dibuang (label wakil), panjang median, porsi tersamar, porsi mention, video, porsi top-10 video |
+| `tables/eda_berlabel_platform.csv` | 01 B | Per platform + gabungan: imbalance, buang, ragu, presisi/recall indikator (bukan label), porsi judol tersamar di train (dasar S5) |
+| `figures/01_distribusi_2x2.png` | 01 B | Porsi judol per platform + gabungan |
+| `tables/fold_cv.csv` | 03 | Isi 5 fold CV (judol per fold validasi/latih per platform) |
+| `tables/hasil_skenario.csv` | 03 | Satu baris per skenario: id, deskripsi, pembanding, faktor, `cv_<metrik>_mean/std`, `test_<metrik>` (kosong sampai test dibuka). Metrik: f1_judol, recall_judol, precision_judol, pr_auc, macro_f1, accuracy |
+| `tables/oof_<id>.csv` | 03 | Prediksi out-of-fold train (`comment_id, platform, label, pred, skor`); sudah ada `oof_dummy.csv` |
 | `figures/01_panjang_teks.png`, `01_konsentrasi_video.png`, `01_indikator_kategori.png` | 01 A | Grafik EDA mentah |
 
-File yang direncanakan: `eda_2x2.csv`, `hasil_skenario.csv`, `cm_<id>.csv`, `oof_<id>.csv`, `prediksi_test_<id>.csv`, `error_analysis_<id>.csv`, `metrik_per_platform.csv`, dan `kebocoran_templat.csv` (spesifikasi §6.1).
+File yang direncanakan: `cm_<id>.csv`, `prediksi_test_<id>.csv`, `error_analysis_<id>.csv`, `metrik_per_platform.csv`, dan `kebocoran_templat.csv` (spesifikasi §6.1).
 
 ### `contexts/` dan `docs/`
 
@@ -171,8 +177,8 @@ Daftar file `contexts/` ada di `AGENTS.md` bagian 8. `docs/` hanya berisi Pandua
 | 02 B (kappa, P4) | `label_overlap_*.csv` | `results/tables/kappa.csv` |
 | 02 C (P5) | `dataset_bersih.csv`, `label_*.csv`, `label_overlap_final.csv`, `ragu_untuk_dibahas_answered.csv` | `data/processed/dataset_berlabel.csv`, `train.csv`, `test.csv`, baris tambahan di `log_cleaning.csv` |
 | 01 A | `data/raw/` | `results/tables/eda_mentah.csv`, `eda_kategori_video.csv`, `results/figures/01_*.png` |
-| 01 B (P6) | `dataset_berlabel.csv`, `train.csv` | `results/tables/eda_2x2.csv`, `results/figures/01_distribusi_2x2.png` |
-| 03 | `train.csv`, `test.csv` | `hasil_skenario.csv`, `cm_<id>.csv`, `oof_<id>.csv`, `prediksi_test_<id>.csv` |
+| 01 B (P6) | `dataset_berlabel.csv`, `train.csv`, `results/tables/log_cleaning.csv`, `ringkasan_ragu.csv` | `results/tables/eda_2x2.csv`, `eda_berlabel_platform.csv`, `results/figures/01_distribusi_2x2.png` |
+| 03 | `train.csv`, `test.csv` | `fold_cv.csv`, `hasil_skenario.csv`, `cm_<id>.csv`, `oof_<id>.csv`, `prediksi_test_<id>.csv` |
 | 04 | `results/tables/`, `train.csv`, `test.csv` | `error_analysis_<id>.csv`, `metrik_per_platform.csv`, `kebocoran_templat.csv`, `results/figures/04_*.png` |
 | `streamlit_app.py` | `results/tables/`, `results/figures/` | Tidak menulis apa pun |
 

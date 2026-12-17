@@ -12,6 +12,27 @@ Entri terbaru ditaruh di **atas**. Entri lama tidak dihapus. Format:
 
 Entri sebelum 17 Des 2026 belum mencantumkan nama model. Path di entri lama sudah diarahkan ke lokasi baru (D-024).
 
+### 2026-12-17 | P6 EDA berlabel 2×2 (notebook 01 B) + P7 kerangka evaluasi dan Dummy (notebook 03) | Claude Opus 5.5 (Claude Code)
+- Selesai P6:
+  - `eda_2x2.csv`: judol YouTube 535 (dup dibuang 273), umum 9.048 (446); judol TikTok 164 (36), umum 1.440 (400). Total duplikat cocok dengan log (778/586).
+  - Tersamar: judol 52,0% YT / 48,2% TT vs umum 0,11% / 0,28%.
+  - Mention: judol TikTok 53,1% (banyak pujian generik + mention akun).
+  - Konsentrasi: judol TikTok di 8 video (top-10 = 100%), YouTube di 25 video (top-10 79,4%).
+  - `eda_berlabel_platform.csv`:
+    - presisi/recall indikator (bukan label) YT 0,825/0,778, TT 0,216/0,360. FP TikTok didominasi "deposit/deposito" di video perbankan, "jackpot", dan "gacor" sehari-hari (dicek dari sampel);
+    - judol tersamar di train 284 (50,8%), jadi syarat data S5 ada; keputusan S5 tetap menunggu error analysis S1–S3.
+  - Grafik `01_distribusi_2x2.png` dengan format angka Indonesia.
+- Selesai P7:
+  - Fold dibuat sekali (`fold_cv.csv`: judol per fold validasi 111–112, fold latih 447–448).
+  - `evaluasi_skenario` memakai `cross_validate(return_estimator=True)`. OOF diambil dari model per fold yang sama (tanpa refit, setara `cross_val_predict`). Skor = `predict_proba` atau `decision_function`. Std memakai ddof=1. Precision/F1 memakai `zero_division=0`.
+  - Dummy: accuracy 0,9375, F1 judol 0, PR-AUC 0,0625, macro-F1 0,4839. Kartu S1/S3 diberi angka aktual (judol train 6,2%, 1 : 15,0; judol per fold latih 447–448).
+- Tambahan:
+  - File hasil baru di luar rencana awal: `eda_berlabel_platform.csv` dan `fold_cv.csv`, supaya angka markdown bisa ditelusuri ke `results/`.
+  - En-dash rentang di markdown semua notebook diganti tanda hubung.
+- File: `notebooks/01_data_understanding.ipynb`, `notebooks/03_modeling.ipynb`, `results/tables/{eda_2x2,eda_berlabel_platform,fold_cv,hasil_skenario,oof_dummy}.csv`, `results/figures/01_distribusi_2x2.png`, contexts.
+- Status verifikasi: lolos (kelima notebook dijalankan berurutan 00 → 02 → 01 → 03 → 04 tanpa error; file isian tim tidak berubah; pindai istilah internal bersih).
+- Berikutnya: P8–P10 (S1, S2, S3).
+
 ### 2026-12-17 | P5: keputusan ragu, gabung label, dan split (notebook 02 bagian C) | Claude Opus 5.5 (Claude Code)
 - Selesai:
   - Membaca `ragu_untuk_dibahas_answered.csv` (177 baris, id sama, semua terisi): judol 77, umum 53, buang 47 → `keputusan_ragu.csv`.
