@@ -129,6 +129,8 @@ Penanda teks tersamar:
 - `has_styled_chars`: huruf/angka matematika atau lebar penuh;
 - `has_mixed_script`: kata yang mencampur Latin dengan Sirilik/Yunani.
 
+`normalisasi_teks` (dipindah dari notebook 03 pada 2026-12-17 karena juga dipakai notebook 04): NFKC, huruf kecil, lalu gabung huruf tunggal berspasi. Dipakai sebagai `preprocessor` S5.
+
 Fungsi simpan (ditambahkan 2026-12-17 atas permintaan pengguna): `simpan_csv(data, path, **opsi)` dan `simpan_gambar(fig, path)`. Keduanya menyimpan file lalu mencetak `Tersimpan: <path relatif> (n baris)`. Semua penulisan CSV dan grafik di notebook 00-04 memakai keduanya. File isian tim yang sudah ada mencetak "Sudah ada (isian tim), tidak ditimpa".
 
 ### `scraping/`
@@ -178,6 +180,9 @@ File hasil evaluasi akhir (dibuat 17 Des):
 | `tables/error_analysis_test_<id>.csv` | 04 B | Error analysis test, format sama dengan OOF |
 | `tables/metrik_per_platform.csv` | 04 B | Per skenario × platform: komentar, judol, F1/recall/precision judol test |
 | `tables/kebocoran_templat.csv` | 04 B | Judol test bertemplat lama vs baru, F1 per subset |
+| `tables/fold_per_video.csv` | 04 B | Isi fold StratifiedGroupKFold per video (judol per fold, per platform) |
+| `tables/cv_per_video.csv` | 04 B | S2 dan S5: metrik CV acak vs CV per video (mean, std, selisih) |
+| `tables/cv_per_video_platform.csv` | 04 B | F1 judol out-of-fold acak vs per video, per platform |
 | `figures/04_f1_skenario.png` | 04 B | F1 CV ± std + test, dan scatter recall-precision |
 | `figures/04_confusion_matrix.png` | 04 B | Heatmap confusion matrix test, 6 skenario |
 
@@ -197,7 +202,7 @@ Daftar file `contexts/` ada di `AGENTS.md` bagian 8. `docs/` hanya berisi Pandua
 | 01 A | `data/raw/` | `results/tables/eda_mentah.csv`, `eda_kategori_video.csv`, `results/figures/01_*.png` |
 | 01 B (P6) | `dataset_berlabel.csv`, `train.csv`, `results/tables/log_cleaning.csv`, `ringkasan_ragu.csv` | `results/tables/eda_2x2.csv`, `eda_berlabel_platform.csv`, `results/figures/01_distribusi_2x2.png` |
 | 03 | `train.csv`, `test.csv` | `fold_cv.csv`, `hasil_skenario.csv`, `cm_<id>.csv`, `oof_<id>.csv`, `prediksi_test_<id>.csv` |
-| 04 | `results/tables/`, `train.csv`, `test.csv` | `error_analysis_<id>.csv`, `metrik_per_platform.csv`, `kebocoran_templat.csv`, `results/figures/04_*.png` |
+| 04 | `results/tables/`, `train.csv`, `test.csv` | `error_analysis_<id>.csv`, `metrik_per_platform.csv`, `kebocoran_templat.csv`, `fold_per_video.csv`, `cv_per_video*.csv`, `results/figures/04_*.png` |
 | `streamlit_app.py` | `results/tables/` | Tidak menulis apa pun |
 
 ## 6. Urutan pengerjaan

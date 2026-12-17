@@ -23,6 +23,8 @@ CYRILLIC_GREEK_PATTERN = re.compile(r"[\u0370-\u03ff\u0400-\u04ff]")
 
 ROOT_PROYEK = Path(__file__).resolve().parent.parent
 
+POLA_HURUF_BERSPASI = re.compile(r"(?<!\S)(?:\w ){2,}\w(?!\S)")
+
 _REPEATED_CHARS = re.compile(r"(.)\1+")
 _NON_ALNUM = re.compile(r"[^0-9a-z]+")
 _BRAND_REGEX = re.compile(BRAND_PATTERN)
@@ -114,4 +116,10 @@ def simpan_csv(data, path: Path, **opsi) -> None:
 def simpan_gambar(fig, path: Path) -> None:
     fig.savefig(path)
     print(f"Tersimpan: {_path_relatif(path)}")
+
+
+def normalisasi_teks(teks: str) -> str:
+    """Normalisasi skenario S5: NFKC, huruf kecil, lalu gabung huruf tunggal berspasi ('m a x w i n' -> 'maxwin')."""
+    teks = unicodedata.normalize("NFKC", teks).lower()
+    return POLA_HURUF_BERSPASI.sub(lambda cocok: cocok.group().replace(" ", ""), teks)
 

@@ -1,6 +1,6 @@
 # Keputusan Teknis Proyek
 
-> **Status per 17 Desember 2026.** Keputusan yang berlaku adalah **D-012–D-030**.
+> **Status per 17 Desember 2026.** Keputusan yang berlaku adalah **D-012–D-031**.
 > - **D-015 diubah oleh D-023:** pelabelan akhirnya dilakukan tiga anotator, manual lalu dibantu LLM dengan pemeriksaan ulang, bukan manual penuh. D-025 mencatat alasan overlap hanya dilabeli dua anotator. Antrean acak, overlap, dan kappa tetap berlaku; cutoff tidak terjadi karena antrean selesai.
 > - **D-024** memindahkan dokumen proyek dari `docs/` ke `contexts/`. Path di entri lama sudah diarahkan ke lokasi baru (pemetaannya di `00_INDEX.md`).
 > - **D-001–D-004** (arsitektur paket `src/`, `Makefile`/`run_all.py`, lokasi `reports/`) sudah digantikan struktur notebook (D-017, D-022). Entri lama tetap disimpan sebagai riwayat.
@@ -469,4 +469,19 @@
   - Penjelasan panjang pindah ke laporan.
   - AGENTS.md §7.1 dan §7.2 diubah atas permintaan.
 - Alasan: preferensi orchestrator. Notebook harus mudah ditunjukkan dan dipahami tim saat presentasi.
+
+### D-031: Cek ketahanan dengan validasi silang per video
+- Konteks:
+  - Persiapan presentasi: risiko kritik "komentar satu video ada di train dan test, model menghafal video".
+  - Kebocoran templat hanya mengukur templat yang sama persis.
+- Opsi:
+  1. Cukup argumen.
+  2. Cek StratifiedGroupKFold per video untuk S2 dan S5, di data latih saja.
+- Keputusan (pengguna, 2026-12-17): opsi 2, ditaruh di notebook 04 B setelah kebocoran templat.
+  - Ini **cek ketahanan, bukan skenario**: tidak memilih skenario dan tidak menyentuh data uji.
+  - Split utama tetap acak stratified (arahan dosen).
+  - `normalisasi_teks` dipindah ke `src/utils.py` (dipakai 03 dan 04).
+- Hasil (`cv_per_video.csv`): F1 S2 0,748 → 0,596 ± 0,087, S5 0,799 → 0,644 ± 0,075. Fold tetap seimbang (`fold_per_video.csv`).
+- Koreksi: agent sebelumnya beralasan split per video membuat fold timpang karena judol TikTok hanya dari 8 video. Ternyata salah; fold berisi 22-32 judol TikTok.
+- Alasan: (b) konsentrasi judol per video di EDA, (d) kejujuran temuan untuk dosen. Dicatat sebagai keterbatasan generalisasi ke video baru.
 

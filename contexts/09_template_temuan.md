@@ -203,12 +203,17 @@ Untuk komentar media sosial berbahasa Indonesia dengan rasio judol sekitar 1 : 1
 ### B.3 Temuan tambahan
 - **Per platform** (`metrik_per_platform.csv`): F1 test S5 YouTube 0,821, TikTok 0,706; judol TikTok test hanya 33, sehingga tidak stabil. Porsi judol TikTok lebih tinggi karena cara pengambilan video (kata kunci judol).
 - **Kebocoran templat** (`kebocoran_templat.csv`): 14 dari 140 judol test (10,0%) templatnya ada di train; F1 S5 templat baru 0,782, templat lama 0,903.
+- **Validasi silang per video** (`cv_per_video.csv`, `cv_per_video_platform.csv`, `fold_per_video.csv`; data latih saja, S2 dan S5):
+  - Fold tetap seimbang: 102-123 judol per fold (22-32 TikTok).
+  - F1 turun: S2 0,748 → 0,596 ± 0,087, S5 0,799 → 0,644 ± 0,075. Penurunan sekitar 0,15 melebihi std, jadi sebagian kemampuan model berasal dari pola khas per video.
+  - Turun di kedua platform (S5 YouTube 0,812 → 0,661, TikTok 0,756 → 0,596).
+  - S5 tetap di atas S2, tetapi selisihnya 0,048, di bawah std.
 - **Validitas label** (`kappa.csv`): kappa semua kategori 0,949, biner 0,982 (hampir sempurna), pada overlap 150 yang diperkaya indikator. Indikator kata kunci (indikator, bukan label): presisi YouTube 0,825, TikTok 0,216; recall 0,778 / 0,360.
 
 ### B.4 Keterbatasan
 - Pelabelan manual lalu dibantu LLM (Gemini) dengan pemeriksaan ulang; tidak ada penanda per baris, kappa hanya mencakup overlap manual yang diperkaya indikator.
 - Judol TikTok di test sedikit, sehingga skor per platform tidak stabil.
-- Split acak per komentar: komentar dari video yang sama bisa ada di train dan test (judol TikTok berasal dari 8 video).
+- Split acak per komentar: komentar dari video yang sama bisa ada di train dan test. Diukur dengan validasi silang per video: F1 S5 untuk video baru sekitar 0,644, bukan 0,79. Skor test berlaku untuk video yang sudah dikenal.
 - Normalisasi belum menangani huruf kapital kecil, huruf dalam kotak/lingkaran, dan homoglyph Sirilik.
 - Tanpa tuning hyperparameter (di luar cakupan).
 
@@ -216,4 +221,5 @@ Untuk komentar media sosial berbahasa Indonesia dengan rasio judol sekitar 1 : 1
 - Perluas normalisasi (kapital kecil, huruf kotak/lingkaran, pemetaan homoglyph), berdasar sisa FN S5.
 - Coba n-gram karakter untuk nama situs yang terus berubah.
 - Pakai informasi di luar teks (akun yang di-mention) untuk promosi tanpa kata judi.
-- Split per video atau data YouTube berbasis jargon untuk memisahkan efek platform dari efek cara pengambilan data.
+- Perbanyak jumlah video di data latih, dan bandingkan skenario dengan split per video sejak awal.
+- Data YouTube berbasis jargon untuk memisahkan efek platform dari efek cara pengambilan data.

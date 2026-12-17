@@ -12,6 +12,22 @@ Entri terbaru ditaruh di **atas**. Entri lama tidak dihapus. Format:
 
 Entri sebelum 17 Des 2026 belum mencantumkan nama model. Path di entri lama sudah diarahkan ke lokasi baru (D-024).
 
+### 2026-12-17 | Cek validasi silang per video (D-031) | Claude Opus 5.5 (Claude Code)
+- Selesai:
+  - `normalisasi_teks` dipindah ke `src/utils.py`; notebook 03 mengimpornya (re/unicodedata tidak lagi diimpor).
+  - Notebook 04 B: sub-bagian "Cek ketahanan: validasi silang per video" (StratifiedGroupKFold 5, grup `video_id`, strata label + platform, S2 + S5), sebelum temuan akhir. Temuan akhir mendapat poin 6 dan rekomendasi ditambah.
+  - `09_template_temuan.md` B.3/B.4/B.5 diperbarui.
+  - Halaman persiapan dikoreksi: baris batasan, 2 tanya jawab, peta 04, angka sorotan F1 video baru 0,644.
+- Hasil: F1 S2 0,748 → 0,596, S5 0,799 → 0,644 (turun sekitar 0,15, melebihi std). Selisih S5-S2 per video 0,048, di bawah std.
+- File: `src/utils.py`, `notebooks/03_modeling.ipynb`, `notebooks/04_evaluation.ipynb`, `results/tables/{fold_per_video,cv_per_video,cv_per_video_platform}.csv`, contexts.
+- Status verifikasi:
+  - 03 dan 04 dijalankan tanpa error;
+  - md5 semua CSV lama identik (`normalisasi_teks` di utils menghasilkan hasil S5 yang sama);
+  - CSV baru deterministik pada dua kali run.
+- Berikutnya:
+  - Streamlit belum menampilkan cek per video (tanya pengguna).
+  - Laporan P18 wajib memuat temuan ini sebagai keterbatasan utama.
+
 ### 2026-12-17 | Pesan "Tersimpan" di notebook + penjelasan urutan CRISP-DM | Claude Opus 5.5 (Claude Code)
 - Selesai:
   - Permintaan pengguna: setiap penyimpanan CSV terlihat saat notebook dijalankan.
