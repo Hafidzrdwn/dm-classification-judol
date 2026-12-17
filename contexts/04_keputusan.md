@@ -503,3 +503,16 @@
   - Semua salinan byte-identik (dicek md5 di `docs/laporan/buat_luaran.py`).
 - Alasan: (d) Panduan B.2-B.3 dan kriteria "kode dapat dijalankan"; tanpa file label notebook 02-04 tidak bisa dijalankan ulang.
 
+### D-034: Standar perbaikan bertahap — pengayaan EDA/interpretasi bebas leakage, istilah teknis internasional, README portofolio, acuan laporan UAS Audit, dan batas tahun jurnal ≥ 2022
+- Konteks: Review menyeluruh pengguna pada 17 Des 2026 menyoroti bahasa laporan/README/notebook yang kaku akibat terjemahan literal ("regresi logistik", "matriks kebingungan", "validasi silang", "lipatan"), diagram CRISP-DM dengan panah vertikal keliru, README yang menampakkan skrip generator laporan (`docs/laporan/`), serta laporan yang kurang mendalam secara teori/praktikal.
+- Opsi yang dipertimbangkan:
+  1. Tuning ulang model dan menambah skenario baru pada data uji.
+  2. Mempertahankan seluruh skor eksperimen S1–S5 dan data uji (nol risiko *test-set leakage*), memperkaya analisis deskriptif pada `train.csv`, menyelaraskan istilah baku internasional, membersihkan eksposur skrip laporan dari repo/README, memperbaiki diagram, dan merombak laporan mengikuti standar UAS Audit (`reference_audit/`).
+- Keputusan (pengguna, 2026-12-17): Opsi 2, dikerjakan bertahap (Step 1–4):
+  - **Tanpa tuning ulang / tanpa mengubah hasil S1–S5** agar tidak melanggar aturan "test dibuka sekali".
+  - **Pengayaan analisis bebas leakage (Step 1):** audit nilai kosong data mentah (`kualitas_data_mentah.csv`), *top 15 n-gram* per kelas pada `train.csv` (`top_ngram_kelas.csv`, `01_top_ngram_kelas.png`), dan 15 fitur pendorong `judol` vs `umum` dari koefisien *Logistic Regression* S5 pada `train.csv` (`fitur_terpenting_s5.csv`, `04_fitur_terpenting_s5.png`).
+  - **Standar istilah teknis:** gunakan istilah baku internasional (dimiringkan di laporan sesuai EYD: *Logistic Regression*, *LinearSVC*, *confusion matrix*, *cross-validation*, *fold*, *False Negative*, *False Positive*, *trade-off*, *loss function*, *preprocessing*, *hyperparameter tuning*, *deep learning*, *overlap*, *game*, *browser*).
+  - **README & repo bersih:** `README.md` ditulis ulang bergaya portofolio tanpa menyebut `docs/laporan/` maupun skrip pembuat laporan; `reference_audit/` dan `docs/laporan/` ditambahkan ke `.gitignore`.
+  - **Laporan akhir (Step 3):** mengikuti standar `reference_audit/AGENTS.md` (*aligned grid* 1,15 cm, bahasa mengalir mendalam berbasis teori/praktikal, tanpa meninggalkan skrip generator laporan di repositori) dengan syarat tambahan **jurnal/artikel ilmiah minimal tahun 2022** (buku & sumber internet kredibel boleh lebih lama; semua sumber diverifikasi dapat diakses).
+- Alasan: (a, d) memenuhi Panduan FP bagian D & F (bebas *data leakage*, kualitas interpretasi & laporan, konsistensi), (b) analisis fitur S5 mengungkap pola bot pujian palsu (`editingnya` +3,66) dan nama situs (`garudahoki` +8,46) yang memperkuat pembahasan BAB IV.
+

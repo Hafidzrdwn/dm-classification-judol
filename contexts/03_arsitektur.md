@@ -166,7 +166,9 @@ Arsip kode yang menghasilkan `data/raw/`. Tidak dijalankan ulang.
 | `tables/distribusi_split.csv` | 02 C | Judol/umum per split × platform, persen judol, rasio umum per judol |
 | `tables/eda_2x2.csv` | 01 B | Per kelompok platform × label: komentar, persen, duplikat dibuang (label wakil), panjang median, porsi tersamar, porsi mention, video, porsi top-10 video |
 | `tables/eda_berlabel_platform.csv` | 01 B | Per platform + gabungan: imbalance, buang, ragu, presisi/recall indikator (bukan label), porsi judol tersamar di train (dasar S5) |
-| `figures/01_distribusi_2x2.png` | 01 B | Porsi judol per platform + gabungan |
+| `tables/kualitas_data_mentah.csv` | 01 A | Jumlah dan persen nilai kosong per kolom pada data mentah YouTube dan TikTok |
+| `tables/top_ngram_kelas.csv` | 01 B | 15 unigram/bigram teratas (document frequency) kelas `judol` dan `umum` pada `train.csv` |
+| `figures/01_distribusi_2x2.png`, `01_top_ngram_kelas.png` | 01 B | Porsi judol per platform + gabungan, dan 15 kata/frasa teratas per kelas |
 | `tables/fold_cv.csv` | 03 | Isi 5 fold CV (judol per fold validasi/latih per platform) |
 | `tables/hasil_skenario.csv` | 03 | Satu baris per skenario: id, deskripsi, pembanding, faktor, `cv_<metrik>_mean/std`, `test_<metrik>` (kosong sampai test dibuka). Metrik: f1_judol, recall_judol, precision_judol, pr_auc, macro_f1, accuracy |
 | `tables/oof_<id>.csv` | 03 | Prediksi out-of-fold train (`comment_id, platform, label, pred, skor`); sudah ada `oof_dummy.csv` |
@@ -186,8 +188,8 @@ File hasil evaluasi akhir (dibuat 17 Des):
 | `tables/fold_per_video.csv` | 04 B | Isi fold StratifiedGroupKFold per video (judol per fold, per platform) |
 | `tables/cv_per_video.csv` | 04 B | S2 dan S5: metrik CV acak vs CV per video (mean, std, selisih) |
 | `tables/cv_per_video_platform.csv` | 04 B | F1 judol out-of-fold acak vs per video, per platform |
-| `figures/04_f1_skenario.png` | 04 B | F1 CV ± std + test, dan scatter recall-precision |
-| `figures/04_confusion_matrix.png` | 04 B | Heatmap confusion matrix test, 6 skenario |
+| `tables/fitur_terpenting_s5.csv` | 04 B | 15 fitur pendorong `judol` (bobot positif) dan 15 fitur pendorong `umum` (bobot negatif) dari Logistic Regression S5 pada `train.csv` |
+| `figures/04_f1_skenario.png`, `04_confusion_matrix.png`, `04_fitur_terpenting_s5.png` | 04 B | F1 CV ± std + test, heatmap confusion matrix test, dan bobot kata terpenting S5 |
 
 ### `contexts/` dan `docs/`
 

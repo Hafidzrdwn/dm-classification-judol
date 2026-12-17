@@ -34,7 +34,11 @@ Isi file ini adalah fakta beserta sumbernya. Data yang belum ada ditandai "(belu
 - Pengguna (Hafidz) mengerjakan semua operasi git sendiri (setup, add, commit, push). Agent hanya mengusulkan commit message di akhir tugas, tidak menjalankan perintah git yang menulis, dan tidak mengangkat setup git (init, restore `.git`, branch) sebagai pertanyaan atau penghambat. Jika suatu langkah bergantung pada git (misalnya deploy Streamlit butuh repo GitHub), cukup sebutkan ketergantungannya (dari pengguna, 2026-12-11; dipindah dari auto memory Claude 2026-12-17).
 - Pengguna bisa berganti model AI atau agent (Claude Code, Antigravity, dan lainnya), sehingga semua memori disimpan di `contexts/` (dari pengguna, 2026-12-17).
 - Pengguna meminta agent bertanya dan menggali kebutuhan saat ada yang belum jelas, bukan memutuskan sendiri (dari pengguna, 2026-12-17).
-- Branch kerja saat ini: `feat/refactor-architecture`; branch utama `main`.
+- Branch kerja saat ini: `main` (diperbarui 2026-12-17, sebelumnya `feat/refactor-architecture`).
+- Standar penulisan laporan dan daftar pustaka (dari pengguna, 2026-12-17, D-034):
+  - mengacu pada standar tata letak dan bahasa dari proyek UAS Audit (`reference_audit/AGENTS.md` dan `reference_audit/contexts/04_keputusan.md`: *aligned grid* 1,15 cm, bahasa natural tanpa terjemahan literal kaku, tidak meninggalkan skrip generator laporan di repositori publik);
+  - istilah teknis Data Mining/ML memakai bentuk baku internasional (dimiringkan di laporan sesuai EYD: *Logistic Regression*, *LinearSVC*, *confusion matrix*, *cross-validation*, *fold*, *False Negative*, *False Positive*, *trade-off*, *loss function*, *preprocessing*, *hyperparameter tuning*);
+  - referensi jurnal/artikel ilmiah dibatasi terbitan **2022 ke atas** (buku dan sumber internet kredibel boleh lebih lama; semua tautan wajib diperiksa aksesibilitas dan kredibilitasnya).
 
 ## Data
 

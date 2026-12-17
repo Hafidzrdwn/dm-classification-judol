@@ -8,17 +8,16 @@ Baca file ini pertama kali di setiap sesi, setelah `AGENTS.md`. Lanjutkan dengan
 - Tenggat: **Kamis, 17 Desember 2026** (hari ini per pembaruan terakhir). Presentasi ke dosen: Jumat, 18 Desember 2026.
 - **Sudah selesai:**
   - fondasi dan refactor;
-  - notebook 00;
-  - Business Understanding dan EDA data mentah (notebook 01 A);
-  - penggabungan, dedup, dan antrean (notebook 02 A);
-  - **pelabelan oleh tiga anotator**: manual, lalu dibantu Gemini dengan pemeriksaan ulang semua label (D-023). Overlap dilabeli dua anotator, dan Hafidz menjadi penengah netral (D-025).
-- **Belum:**
-  - kappa, gabung label, dan split;
-  - EDA berlabel;
-  - seluruh modeling dan evaluasi;
-  - Streamlit;
-  - laporan dan luaran.
-- Langkah berikutnya: laporan DOCX sudah dibuat (`docs/luaran/FP-DM-C-01-REPORT.docx`, 45 halaman, D-032). Luaran lengkap dibuat (D-033). Tersisa: tim membaca ulang laporan (ekspor ulang PDF jika DOCX diubah), pastikan link Streamlit dan repo GitHub bisa dibuka tanpa login, lalu kumpulkan.
+  - notebook 00–04 (termasuk audit kualitas data mentah, *top n-gram* kelas, dan interpretasi fitur S5 pada data latih — D-034);
+  - pelabelan tiga anotator (manual + dibantu Gemini + pemeriksaan ulang, D-023), kappa overlap 150 (D-025), pembahasan 177 `ragu` (D-026);
+  - pemodelan S1–S5, pengujian data uji sekali, evaluasi akhir + *grouped cross-validation* per video (D-027, D-028, D-031);
+  - dashboard Streamlit + deploy (`https://dm-classification-judol.streamlit.app/`, D-029);
+  - perombakan `README.md` portofolio (bebas penyebutan skrip generator laporan) dan pembaruan `.gitignore` (Step 1, D-034).
+- **Sedang berjalan / Belum (perombakan bertahap 17 Des malam):**
+  - Step 2: perbaikan diagram CRISP-DM (arah siklus & panah iteratif) + diagram alur data & skenario;
+  - Step 3: rombak besar laporan akhir mengikuti standar `reference_audit/` (gaya bahasa alami tanpa terjemahan kaku, kedalaman teori/praktikal, jurnal ≥ 2022, tanpa meninggalkan skrip generator di repo);
+  - Step 4: pembaruan & QA menyeluruh `docs/luaran/` (`READ-ME.pdf`, `LINKSTREAMLIT.pdf`, salinan `KODEPROGRAM` terbaru) + cek akses publik Streamlit & GitHub.
+- Langkah berikutnya: lanjut ke **Step 2 (Perbaikan Diagram CRISP-DM, Alur Data, dan Skenario)**.
 
 ## Posisi di Urutan Prompt
 

@@ -41,6 +41,10 @@ data/processed/*
 *.log
 *.tmp
 
+# Local references and report build helpers (keep public repo clean)
+reference_audit/
+docs/laporan/
+
 # OS and editor metadata
 .DS_Store
 Thumbs.db

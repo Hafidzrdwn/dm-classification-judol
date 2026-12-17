@@ -1,82 +1,104 @@
 # Klasifikasi Komentar Judi Online (Judol) pada YouTube dan TikTok Berbahasa Indonesia
 
-Final Project Data Mining, kelas C, kelompok 01, Program Studi Sistem Informasi UPN "Veteran" Jawa Timur.
+> **Studi Ketidakseimbangan Kelas (*Class Imbalance*) pada Deteksi Komentar Promosi Judi Online Berbahasa Indonesia**
+>
+> Final Project Data Mining — Kelas C, Kelompok 01 | Program Studi Sistem Informasi, UPN "Veteran" Jawa Timur
 
-| Anggota | NPM |
-|---|---|
-| Hafidz Ridwan Cahya | 23082010093 |
-| Fajar Ramadhandi Hidayat | 23082010099 |
-| Muhammad Fawwaz Dhiaulhaq Hud | 23082010127 |
+| Anggota | NPM | Fokus Utama |
+| --- | --- | --- |
+| Hafidz Ridwan Cahya | 23082010093 | Data Preparation, Modeling, Lingkungan |
+| Fajar Ramadhandi Hidayat | 23082010099 | Data Understanding (EDA), Anotasi, Dashboard Streamlit |
+| Muhammad Fawwaz Dhiaulhaq Hud | 23082010127 | Evaluation, Analisis Kesalahan, Laporan |
 
-Dashboard Streamlit: https://dm-classification-judol.streamlit.app/
+**Dashboard Interaktif:** [dm-classification-judol.streamlit.app](https://dm-classification-judol.streamlit.app/)
 
-Proyek ini mengklasifikasikan komentar YouTube dan TikTok menjadi `judol` (promosi judi online) atau `umum`. Komentar judol jauh lebih sedikit daripada komentar umum, sehingga ketidakseimbangan kelas dijadikan objek kajian:
-- seberapa besar pengaruhnya terhadap deteksi judol;
-- penanganan mana yang lebih efektif, pembobotan kelas atau SMOTE;
-- apakah pilihan algoritma ikut berpengaruh;
-- apakah normalisasi teks tersamar (huruf bergaya Unicode, huruf dipisah spasi) membantu.
+---
 
-Alurnya mengikuti CRISP-DM. Teks direpresentasikan dengan TF-IDF kata (1-2 gram), lalu dimodelkan dengan Logistic Regression dan LinearSVC. Metrik utamanya F1 kelas judol. Accuracy hanya acuan karena model yang selalu menebak `umum` pun sudah mencapai 0,937.
+## Ringkasan Proyek
 
-## Hasil singkat
+Kolom komentar media sosial di Indonesia semakin sering menjadi target spam promosi judi online (*judol*). Dalam kondisi nyata, komentar promosi tersebut hanya merupakan sebagian kecil dari seluruh komentar pengguna sehingga membentuk distribusi kelas yang sangat tidak seimbang (*imbalanced data*). Pelaku juga kerap menyamarkan nama situs dan kata kunci memakai huruf bergaya Unicode (misalnya `𝗠𝗔𝗫𝗪𝗜𝗡`), huruf mirip dari aksara Sirilik/Yunani, maupun spasi antarhuruf (`m a x w i n`).
 
-Validasi silang 5 lipatan pada data latih (8.949 komentar, 559 judol), lalu data uji dibuka sekali (2.238 komentar, 140 judol).
+Alih-alih sekadar mengejar skor akurasi tertinggi, penelitian ini menjadikan **ketidakseimbangan kelas sebagai objek kajian utama** melalui eksperimen terkontrol (satu faktor pembeda antar-skenario) mengikuti kerangka **CRISP-DM**:
 
-| Skenario | Perlakuan | F1 judol CV | F1 judol uji | Recall uji | Precision uji |
-|---|---|---|---|---|---|
-| Dummy | Selalu menebak kelas mayoritas | 0,000 | 0,000 | 0,000 | 0,000 |
-| S1 | TF-IDF + Logistic Regression tanpa penanganan | 0,129 ± 0,047 | 0,236 | 0,136 | 0,905 |
-| S2 | S1 + pembobotan kelas | 0,748 ± 0,040 | 0,772 | 0,786 | 0,759 |
-| S3 | S1 + SMOTE | 0,741 ± 0,043 | 0,759 | 0,743 | 0,776 |
-| S4 | S2 dengan LinearSVC | 0,783 ± 0,040 | 0,788 | 0,729 | 0,857 |
-| S5 | S2 + normalisasi teks tersamar | 0,799 ± 0,029 | 0,794 | 0,829 | 0,763 |
+1. **RQ1 (Dampak *Class Imbalance*):** Seberapa besar dampak ketidakseimbangan kelas terhadap deteksi komentar `judol` jika tidak ditangani?
+2. **RQ2 (Level Algoritma vs Level Data):** Mana yang lebih efektif antara pembobotan kelas (`class_weight='balanced'`) dan *oversampling* (`SMOTE`), serta berapa besar *trade-off* antara *recall* dan *precision* yang harus dibayar?
+3. **RQ3 (Pengaruh Algoritma):** Dengan penanganan ketidakseimbangan terbaik, apakah penggantian algoritma dari *Logistic Regression* ke *LinearSVC* memberi perbedaan yang berarti?
+4. **RQ Tambahan (Normalisasi Teks Tersamar):** Apakah normalisasi teks tersamar (Unicode NFKC dan penggabungan huruf berspasi) meningkatkan kemampuan deteksi pada komentar yang disamarkan?
 
-Angka di atas berasal dari `results/tables/hasil_skenario.csv`. Ringkasnya:
-- tanpa penanganan, sebagian besar judol lolos meskipun accuracy tinggi;
-- pembobotan kelas dan SMOTE tidak berbeda berarti, dan pembobotan kelas lebih sederhana;
-- LinearSVC hanya menggeser keseimbangan ke precision;
-- normalisasi teks tersamar memberi kenaikan terbesar.
+---
 
-Pada validasi silang per video, F1 S5 turun menjadi 0,644 ± 0,074 (`results/tables/cv_per_video.csv`). Jadi kinerja pada video yang belum pernah dilihat model lebih rendah daripada skor data uji. Pembahasan lengkapnya ada di laporan.
+## Temuan Utama
 
-## Struktur
+Evaluasi dilakukan menggunakan *stratified 5-fold cross-validation* pada data latih (**8.949 komentar**, 559 `judol`), kemudian **data uji dibuka satu kali** (**2.238 komentar**, 140 `judol`) setelah daftar skenario dikunci. Seluruh angka bersumber langsung dari `results/tables/hasil_skenario.csv`.
 
+| Skenario | Perlakuan | F1 Judol (5-Fold CV) | F1 Judol (Test) | Recall (Test) | Precision (Test) | PR-AUC (Test) | Accuracy (Test) |
+| --- | --- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Dummy** | Menebak kelas mayoritas (`umum`) | 0,000 ± 0,000 | 0,000 | 0,000 | 0,000 | 0,063 | 0,937 |
+| **S1** | TF-IDF (1–2 gram) + *Logistic Regression* (tanpa penanganan) | 0,129 ± 0,047 | 0,236 | 0,136 | 0,905 | 0,740 | 0,945 |
+| **S2** | S1 + `class_weight='balanced'` | 0,748 ± 0,040 | 0,772 | 0,786 | 0,759 | 0,776 | 0,971 |
+| **S3** | S1 + `SMOTE(k=5)` di dalam *pipeline* | 0,741 ± 0,043 | 0,759 | 0,743 | 0,776 | 0,780 | 0,971 |
+| **S4** | S2 dengan algoritma *LinearSVC* | 0,783 ± 0,040 | 0,788 | 0,729 | **0,857** | **0,837** | **0,975** |
+| **S5** | **S2 + normalisasi teks tersamar (NFKC + spasi)** | **0,799 ± 0,029** | **0,794** | **0,829** | 0,763 | 0,807 | 0,973 |
+
+**Poin penting hasil penelitian:**
+
+- **Akurasi menyesatkan pada data timpang (RQ1):** Model *Dummy* sudah mencapai akurasi **0,937** tanpa menangkap satu pun komentar `judol`. Tanpa penanganan (S1), model meloloskan **121 dari 140** komentar `judol` pada data uji (*recall* 0,136), padahal PR-AUC sudah mencapai 0,740.
+- **Pembobotan kelas setara dengan SMOTE dan lebih praktis (RQ2):** Selisih F1 CV antara S2 (0,748) dan S3 (0,741) berada jauh di bawah simpangan baku. Pembobotan kelas dipilih karena lebih sederhana, tidak menambah sampel sintetis pada matriks TF-IDF yang jarang, dan menaikkan *recall* CV hingga +0,662 dengan penurunan *precision* sekitar 0,155.
+- **Penggantian algoritma menggeser titik operasi (RQ3):** *LinearSVC* (S4) tidak mengubah F1 secara berarti dibanding S2 (selisih CV +0,035 < std 0,040), tetapi menekan *False Positive* secara signifikan (hanya 17 FP pada data uji dengan *precision* 0,857).
+- **Normalisasi teks tersamar memberi dampak terbesar (RQ Tambahan):** Menyatukan variasi huruf bergaya Unicode dan huruf berspasi menaikkan F1 CV S5 menjadi **0,799** (+0,051 > std) serta mendongkrak *recall* pada subset komentar yang terdampak normalisasi dari **0,691 → 0,840**.
+- **Cek ketahanan terhadap video baru (*Grouped Cross-Validation*):** Saat dievaluasi menggunakan *StratifiedGroupKFold* berbasis `video_id` pada data latih (`results/tables/cv_per_video.csv`), F1 S5 turun dari **0,799** menjadi **0,644 ± 0,075**. Temuan ini menunjukkan bahwa skor data uji berlaku untuk video yang telah terwakili pada data latih, sedangkan generalisasi ke video baru memerlukan cakupan video latih yang lebih luas.
+
+---
+
+## Dataset dan Transparansi Pelabelan
+
+Data dikumpulkan pada **2 Desember 2026** dan dibekukan tanpa penambahan data baru:
+
+| Sumber | Metode Pengumpulan | Komentar Mentah | Video Berkomentar |
+| --- | --- | :---: | :---: |
+| YouTube | YouTube Data API v3 resmi (kueri topik umum + bertarget) | 11.094 | 78 |
+| TikTok | Playwright mode tamu tanpa login (kueri jargon + topik umum) | 3.503 | 44 |
+| **Total Mentah** | **Digabung (`platform` hanya sebagai metadata, bukan fitur)** | **14.597** | **122** |
+
+**Alur pembersihan dan pelabelan:**
+
+1. Pembuangan 71 teks kosong dan 1.364 duplikat ternormalisasi lintas platform (prioritas YouTube → TikTok) dilakukan **sebelum pelabelan dan pembagian data**, menyisakan **13.162 komentar unik**.
+2. **Pelabelan oleh tiga anotator manusia (*LLM-assisted annotation* dengan verifikasi manusia):** Setiap anotator melabeli secara manual sekitar 1.500 komentar dari antreannya, melanjutkan sisa antrean dengan bantuan LLM (Gemini) melalui *few-shot prompting* berbekal contoh label manual dan panduan pelabelan, lalu **memeriksa ulang dan mengoreksi seluruh label usulan** sehingga seluruh label akhir telah diverifikasi manusia.
+3. **Validasi kesepakatan (*Inter-Annotator Agreement*):** Sebanyak 150 komentar *overlap* (diperkaya indikator agar tidak didominasi kelas mayoritas) dilabeli manual penuh secara terpisah oleh dua anotator dengan anotator ketiga sebagai penengah netral, menghasilkan **Cohen's Kappa 0,949** (4 kategori) dan **0,982** (biner `judol`/`umum`). Seluruh 177 komentar berlabel `ragu` dibahas bersama (77 `judol`, 53 `umum`, 47 `buang`).
+4. Setelah 1.975 komentar `buang` (non-Indonesia / tidak bermakna) dikeluarkan, terbentuk **11.187 komentar berlabel** dengan **699 `judol` (6,2%, rasio 1 : 15,0)**, lalu dibagi 80:20 secara *stratified* berdasarkan kombinasi `label + platform` (`SEED = 42`).
+
+**Privasi:** Identitas akun hanya disimpan sebagai hash SHA-256 bersalt pada data mentah, dan dataset pemodelan tidak membawa kolom identitas maupun `platform`/`kueri_sumber` sebagai fitur.
+
+---
+
+## Struktur Repositori
+
+```text
+.
+├── notebooks/
+│   ├── 00_scraping.ipynb            # Arsip metode pengumpulan data & ringkasan data mentah
+│   ├── 01_data_understanding.ipynb  # Business Understanding, EDA mentah, & EDA berlabel 2x2
+│   ├── 02_data_preparation.ipynb    # Cleaning, deduplikasi, antrean, Cohen's Kappa, & split
+│   ├── 03_modeling.ipynb            # Eksperimen Dummy & S1-S5 (5-fold CV) + evaluasi test set
+│   └── 04_evaluation.ipynb          # Error analysis, per platform, templat, grouped CV, & fitur S5
+├── src/
+│   └── utils.py                     # Fungsi bersama: indikator heuristik, penanda teks, normalisasi S5
+├── scraping/                        # Arsip kode pengumpulan data YouTube & TikTok
+├── results/
+│   ├── tables/                      # Seluruh tabel metrik, log cleaning, kappa, & error analysis (CSV)
+│   └── figures/                     # Grafik EDA dan evaluasi (PNG)
+├── data/                            # Tidak di-commit (dibagikan terpisah: raw/, labeled/, processed/)
+├── docs/
+│   └── luaran/                      # Berkas luaran Final Project (FP-DM-C-01-*)
+├── streamlit_app.py                 # Dashboard visualisasi EDA dan hasil pemodelan
+└── requirements.txt                 # Daftar pustaka Python terpin
 ```
-notebooks/
-  00_scraping.ipynb            cara data dikumpulkan dan ringkasan data mentah
-  01_data_understanding.ipynb  pemahaman masalah, EDA data mentah, dan EDA data berlabel
-  02_data_preparation.ipynb    penggabungan, pembersihan, antrean pelabelan, kappa, label, split
-  03_modeling.ipynb            skenario Dummy dan S1-S5, validasi silang, pengujian sekali pada data uji
-  04_evaluation.ipynb          analisis kesalahan, metrik per platform, kebocoran templat, validasi per video
-src/utils.py                   fungsi bersama: indikator heuristik judol, penanda teks tersamar,
-                               normalisasi teks, serta penyimpan tabel dan grafik
-streamlit_app.py               dashboard Streamlit untuk EDA dan hasil pemodelan
-scraping/                      kode scraping YouTube dan TikTok (arsip)
-data/raw/                      data mentah hasil scraping (tidak ikut git)
-data/labeled/                  antrean dan hasil pelabelan (tidak ikut git)
-data/processed/                data bersih, data berlabel, train, test (tidak ikut git)
-data/arsip_scraping/           file state scraping, bukan dataset (tidak ikut git)
-results/tables/, figures/      semua tabel dan grafik hasil notebook
-docs/laporan/                  skrip pembuat laporan, kode diagram Mermaid, gambar pendukung
-docs/luaran/                   berkas yang dikumpulkan (FP-DM-C-01-*)
-```
 
-## Data
+---
 
-Komentar diambil pada 2 Desember 2026 dan tidak ditambah lagi setelahnya.
+## Cara Menjalankan
 
-| File | Isi | Komentar |
-|---|---|---|
-| `data/raw/yt_comments_raw.csv` | Komentar YouTube, lewat YouTube Data API v3 | 11.094 |
-| `data/raw/tt_comments_raw.csv` | Komentar TikTok, lewat Playwright tanpa login | 3.503 |
-| `data/raw/yt_videos.csv`, `tt_videos.csv` | Daftar video beserta kueri asalnya | |
-| `data/raw/yt_video_probes.csv`, `tt_video_probes.csv` | Catatan pemeriksaan video saat scraping | |
-
-Setelah teks kosong dan duplikat dibuang, tersisa 13.162 komentar untuk dilabeli. Pelabelan dikerjakan tiga anotator. Setiap anotator melabeli secara manual sekitar 1.500 komentar dari antreannya. Sisa antrean dilanjutkan dengan bantuan LLM (Gemini) lewat contoh label manual anotator itu, lalu semua label usulan diperiksa ulang dan dikoreksi oleh anotator yang sama. Sebanyak 150 komentar overlap dilabeli manual penuh oleh dua anotator untuk menghitung Cohen's Kappa (biner 0,982). Dataset berlabel akhir berisi 11.187 komentar, 699 di antaranya judol (6,2%).
-
-ID penulis dan kreator hanya disimpan sebagai hash, dan dataset untuk pemodelan tidak membawa kolom identitas. Folder `data/` tidak ikut git, jadi file data diambil dari folder bersama tim lalu ditaruh di `data/raw/` dan `data/labeled/` dengan nama yang sama.
-
-## Menjalankan
+### 1. Menyiapkan Lingkungan Python
 
 ```powershell
 python -m venv .venv
@@ -84,14 +106,9 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-Urutan menjalankan notebook:
-1. `00_scraping`: ringkasan data mentah, bisa dijalankan kapan saja.
-2. `02_data_preparation`: pembersihan, antrean, kappa, penggabungan label, dan pembagian data latih dan uji.
-3. `01_data_understanding`: dijalankan setelah 02 karena EDA data berlabel membaca `train.csv`.
-4. `03_modeling`.
-5. `04_evaluation`.
+### 2. Menjalankan Ulang Seluruh Notebook CRISP-DM
 
-Untuk menjalankan semuanya sekaligus:
+Letakkan file data mentah di `data/raw/` dan file label di `data/labeled/`, lalu jalankan notebook sesuai urutan ketergantungan data (`00 → 02 → 01 → 03 → 04`, karena EDA berlabel di `01` membaca `train.csv` hasil `02`):
 
 ```powershell
 foreach ($nb in "00_scraping", "02_data_preparation", "01_data_understanding", "03_modeling", "04_evaluation") {
@@ -99,39 +116,21 @@ foreach ($nb in "00_scraping", "02_data_preparation", "01_data_understanding", "
 }
 ```
 
-Semua proses acak memakai seed 42, sehingga hasilnya sama setiap kali dijalankan. Notebook tidak menulis ulang data mentah maupun file label. File diskusi tim (`ketidaksepakatan_overlap.csv`, `ragu_untuk_dibahas.csv`) hanya dibuat jika belum ada.
+Seluruh proses acak memakai `SEED = 42` agar deterministik dan dapat direproduksi. File data mentah, file label tim, dan file diskusi tidak pernah ditimpa oleh kode.
 
-Kode di `scraping/` tidak perlu dijalankan lagi. Kalau scraper dijalankan, file di `data/raw/` akan ditulis ulang. Penjelasannya ada di `scraping/README.md`.
+### 3. Menjalankan Dashboard Streamlit secara Lokal
 
-## Aplikasi Streamlit
-
-Dashboard berisi metrik utama serta dua tab, EDA dan hasil pemodelan. Semua angka dan grafiknya dibangun dari tabel di `results/tables/`, jadi aplikasi tidak butuh folder `data/` dan tidak memuat model.
+Dashboard hanya membaca tabel di `results/tables/` (tanpa memerlukan folder `data/` maupun berkas model):
 
 ```powershell
 streamlit run streamlit_app.py
 ```
 
-Versi online di https://dm-classification-judol.streamlit.app/ di-deploy lewat Streamlit Community Cloud dari repositori ini, dengan `streamlit_app.py` sebagai file utama. Folder `results/` dan `requirements.txt` harus ikut di repositori.
+---
 
-## Laporan dan berkas luaran
+## Keterbatasan Penelitian
 
-Laporan dibuat dari skrip supaya angkanya selalu sama dengan `results/tables/`. Skrip ini membutuhkan `python-docx`, yang tidak termasuk `requirements.txt` karena hanya dipakai untuk menyusun dokumen.
-
-```powershell
-pip install python-docx
-python docs/laporan/render_diagram.py   # diagram Mermaid ke PNG (butuh Playwright + Chromium)
-python docs/laporan/buat_laporan.py     # docs/luaran/FP-DM-C-01-REPORT.docx
-python docs/laporan/buat_luaran.py      # salinan DATASET dan KODEPROGRAM, READ-ME, LINKSTREAMLIT
-```
-
-Setelah DOCX dibuat, buka di Microsoft Word lalu tekan Ctrl+A, F9 untuk memperbarui daftar isi, nomor tabel dan gambar, serta rujukan silang. Cara lainnya adalah menjalankan `docs/laporan/perbarui_field.ps1`, yang sekaligus mengekspor PDF.
-
-Berkas yang dikumpulkan ada di `docs/luaran/`:
-
-| Berkas | Isi |
-|---|---|
-| `FP-DM-C-01-REPORT.pdf` | Laporan BAB I-V |
-| `FP-DM-C-01-DATASET-1..11.csv` | Data mentah (1-4) dan file label tim (5-11) |
-| `FP-DM-C-01-KODEPROGRAM-1..7` | Notebook 00-04, `src/utils.py`, `streamlit_app.py` |
-| `FP-DM-C-01-READ-ME.pdf` | Isi setiap berkas dan cara menjalankannya |
-| `FP-DM-C-01-LINKSTREAMLIT.pdf` | Tautan dashboard Streamlit |
+- **Validitas pelabelan:** Cohen's Kappa hanya mengukur kesepakatan pada 150 komentar *overlap* manual, bukan pada porsi komentar yang dibantu LLM; tidak tersedia penanda per baris untuk memisahkan porsi manual murni dan porsi berbantuan LLM.
+- **Sampling terarah (*purposive*):** Video TikTok banyak dicari dengan kueri jargon judol sedangkan YouTube didominasi topik umum, sehingga perbandingan porsi antar-platform tidak mencerminkan prevalensi populasi dunia nyata.
+- **Generalisasi ke video baru:** *Grouped cross-validation* per video menunjukkan F1 S5 turun dari 0,799 menjadi 0,644 ± 0,075 karena konsentrasi promosi pada sejumlah kecil video.
+- **Cakupan normalisasi dan fitur:** Normalisasi S5 belum mencakup huruf kapital kecil (*small caps*), huruf dalam kotak/lingkaran, dan *homoglyph* Sirilik; komentar promosi berupa *mention* akun disertai pujian umum tanpa kata judi masih memerlukan sinyal di luar teks komentar.

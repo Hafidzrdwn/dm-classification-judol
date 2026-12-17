@@ -10,6 +10,19 @@ Entri terbaru ditaruh di **atas**. Entri lama tidak dihapus. Format:
 - Berikutnya: <usulan>
 ```
 
+### 2026-12-17 | Step 1 perombakan bertahap: pengayaan EDA/interpretasi bebas leakage, polesan bahasa, README portofolio | Gemini 4 Neon (Antigravity)
+- Selesai:
+  - Membaca `docs/Panduan Final Project Data Mining [UPDATED].pdf`, `reference_audit/`, seluruh notebook 00–04, diagram, dan laporan lama.
+  - Notebook `01`: menambah pemeriksaan nilai kosong data mentah (`kualitas_data_mentah.csv`) dan 15 *top n-gram* kelas `judol` vs `umum` pada `train.csv` (`top_ngram_kelas.csv`, `01_top_ngram_kelas.png`).
+  - Notebook `03` dan `04`: menyelaraskan istilah `validasi silang` → *cross-validation*; menambah interpretasi 15 fitur pendorong `judol` vs `umum` dari *Logistic Regression* S5 pada `train.csv` (`fitur_terpenting_s5.csv`, `04_fitur_terpenting_s5.png`).
+  - `streamlit_app.py`: menyelaraskan istilah ke *cross-validation*.
+  - `README.md`: ditulis ulang bergaya portofolio tanpa menyebut skrip pembuat laporan maupun `docs/laporan/`.
+  - `.gitignore`: menambahkan `reference_audit/` dan `docs/laporan/`.
+- File: `notebooks/{01_data_understanding,03_modeling,04_evaluation}.ipynb`, `results/tables/{kualitas_data_mentah,top_ngram_kelas,fitur_terpenting_s5}.csv`, `results/figures/{01_top_ngram_kelas,04_fitur_terpenting_s5}.png`, `streamlit_app.py`, `README.md`, `.gitignore`, `contexts/{00_INDEX,01_proyek,03_arsitektur,04_keputusan,05_log_sesi}.md`
+- Status verifikasi: lolos (`01`, `03`, `04` dijalankan via `nbconvert --execute` tanpa error; 50/50 CSV baseline memiliki hash MD5 100% identik; 2 grafik baru diperiksa visual; `Streamlit AppTest` 0 exception).
+- Catatan git: `docs/laporan/` masih terlacak git; pengguna perlu menjalankan `git rm -r --cached docs/laporan` jika ingin menghilangkannya dari repo GitHub sambil tetap menjaga salinan lokal.
+- Berikutnya: Step 2 (perbaikan diagram CRISP-DM, alur data, dan skenario) → Step 3 (rombak besar laporan akhir standar `reference_audit/` + jurnal ≥ 2022) → Step 4 (pembaruan luaran & QA).
+
 ### 2026-12-17 | README repositori diperbarui | Claude Opus 5.5 (Claude Code)
 - Selesai: README ditulis ulang: anggota + NPM, link Streamlit, tabel hasil singkat (dari `hasil_skenario.csv`, `cv_per_video.csv`), struktur terbaru (`docs/laporan`, `docs/luaran`, tanpa menyebut folder catatan kerja), proses pelabelan apa adanya, urutan menjalankan, cara membuat ulang laporan dan luaran.
 - File: `README.md`

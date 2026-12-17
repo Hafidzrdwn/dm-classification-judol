@@ -153,7 +153,7 @@ def tab_hasil() -> None:
     ).properties(height=260)
     with kiri:
         st.subheader("F1 kelas judol")
-        tampilkan(grafik_f1, "Batang: rata-rata validasi silang (garis = ± std). Berlian: data uji.")
+        tampilkan(grafik_f1, "Batang: rata-rata cross-validation (garis = ± std). Berlian: data uji.")
 
     rp = pd.DataFrame({
         "skenario": nama * 2,
