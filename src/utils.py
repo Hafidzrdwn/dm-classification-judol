@@ -1,4 +1,4 @@
-"""Indikator heuristik komentar judol yang dipakai notebook 01, 02, dan 04: indikator, bukan label."""
+"""Indikator heuristik komentar judol (indikator, bukan label) dan penanda teks tersamar, dipakai notebook 01, 02, dan 04."""
 
 import re
 import unicodedata
@@ -16,6 +16,9 @@ BRAND_PATTERN = r"\b[a-z]{3,}(?:(\d)\1{1,3}|4d|toto|togel|hoki|win|slot|bet\d*)\
 COMPACT_KEYWORD_MIN_LENGTH = 5
 MATH_ALPHANUMERIC_RANGE = (0x1D400, 0x1D7FF)
 MATH_DIGIT_RANGE = (0x1D7CE, 0x1D7FF)
+FULLWIDTH_PATTERN = re.compile(r"[\uff01-\uff5e]")
+LATIN_PATTERN = re.compile(r"[a-zA-Z]")
+CYRILLIC_GREEK_PATTERN = re.compile(r"[\u0370-\u03ff\u0400-\u04ff]")
 
 _REPEATED_CHARS = re.compile(r"(.)\1+")
 _NON_ALNUM = re.compile(r"[^0-9a-z]+")
@@ -82,3 +85,14 @@ def detect_signals(text: str) -> dict[str, bool]:
         "styled_digit": styled_digit,
         "flagged": keyword_hit or brand_hit or styled_digit,
     }
+
+
+def has_styled_chars(text: str) -> bool:
+    """Cek huruf atau angka bergaya Unicode dan huruf lebar penuh."""
+    signals = detect_signals(text)
+    return signals["math_alnum"] or signals["styled_digit"] or bool(FULLWIDTH_PATTERN.search(text))
+
+
+def has_mixed_script(text: str) -> bool:
+    """Cek kata yang mencampur huruf Latin dengan huruf Sirilik atau Yunani yang mirip."""
+    return any(LATIN_PATTERN.search(word) and CYRILLIC_GREEK_PATTERN.search(word) for word in text.split())

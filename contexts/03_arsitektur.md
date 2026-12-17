@@ -159,9 +159,11 @@ Arsip kode yang menghasilkan `data/raw/`. Tidak dijalankan ulang.
 | `tables/fold_cv.csv` | 03 | Isi 5 fold CV (judol per fold validasi/latih per platform) |
 | `tables/hasil_skenario.csv` | 03 | Satu baris per skenario: id, deskripsi, pembanding, faktor, `cv_<metrik>_mean/std`, `test_<metrik>` (kosong sampai test dibuka). Metrik: f1_judol, recall_judol, precision_judol, pr_auc, macro_f1, accuracy |
 | `tables/oof_<id>.csv` | 03 | Prediksi out-of-fold train (`comment_id, platform, label, pred, skor`); sudah ada `oof_dummy.csv` |
+| `tables/recall_terdampak_normalisasi.csv` | 03 (S5) | Recall judol OOF S2 vs S5 pada komentar yang berubah oleh normalisasi |
+| `tables/error_analysis_<id>.csv` | 04 A | Per FN/FP × pola (tiktok, tersamar, ada_mention, ada_angka, pendek): n, porsi di kesalahan, porsi di pembanding; s1–s5 |
 | `figures/01_panjang_teks.png`, `01_konsentrasi_video.png`, `01_indikator_kategori.png` | 01 A | Grafik EDA mentah |
 
-File yang direncanakan: `cm_<id>.csv`, `prediksi_test_<id>.csv`, `error_analysis_<id>.csv`, `metrik_per_platform.csv`, dan `kebocoran_templat.csv` (spesifikasi §6.1).
+File yang direncanakan: `cm_<id>.csv`, `prediksi_test_<id>.csv`, `metrik_per_platform.csv`, dan `kebocoran_templat.csv` (spesifikasi §6.1).
 
 ### `contexts/` dan `docs/`
 

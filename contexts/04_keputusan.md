@@ -1,6 +1,6 @@
 # Keputusan Teknis Proyek
 
-> **Status per 17 Desember 2026.** Keputusan yang berlaku adalah **D-012–D-027**.
+> **Status per 17 Desember 2026.** Keputusan yang berlaku adalah **D-012–D-028**.
 > - **D-015 diubah oleh D-023:** pelabelan akhirnya dilakukan tiga anotator, manual lalu dibantu LLM dengan pemeriksaan ulang, bukan manual penuh. D-025 mencatat alasan overlap hanya dilabeli dua anotator. Antrean acak, overlap, dan kappa tetap berlaku; cutoff tidak terjadi karena antrean selesai.
 > - **D-024** memindahkan dokumen proyek dari `docs/` ke `contexts/`. Path di entri lama sudah diarahkan ke lokasi baru (pemetaannya di `00_INDEX.md`).
 > - **D-001–D-004** (arsitektur paket `src/`, `Makefile`/`run_all.py`, lokasi `reports/`) sudah digantikan struktur notebook (D-017, D-022). Entri lama tetap disimpan sebagai riwayat.
@@ -420,4 +420,19 @@
   - **S5 = S2 + `preprocessor` NFKC + lower + gabung huruf tunggal berspasi**, dibanding S2. Metrik subset: recall judol pada komentar yang teksnya berubah oleh normalisasi (`recall_terdampak_normalisasi.csv`). Keterbatasan: huruf kapital kecil (ᴍᴀxᴡɪɴ) dan homoglyph Sirilik tidak tertangani NFKC, dan tidak ditambah agar sesuai kartu.
   - **Threshold 0,5 dipertahankan**, karena recall/precision S2 seimbang.
 - Alasan: aturan pemilihan di spesifikasi §5.4 (c); RQ3 (a); temuan EDA tersamar 50,8% + pola FN (b, c).
+
+### D-028: Daftar skenario final dikunci (Dummy + S1–S5); error analysis OOF sebelum test dibuka
+- Konteks:
+  - Hasil CV di `hasil_skenario.csv`: S4 F1 0,783 ± 0,040 (precision 0,888, PR-AUC 0,839); S5 F1 0,799 ± 0,029 (recall 0,816).
+  - Recall judol terdampak normalisasi naik 0,691 → 0,840 (`recall_terdampak_normalisasi.csv`).
+  - Agent menawarkan opsi S6 (S5 + LinearSVC).
+- Opsi: kunci Dummy + S1–S5, atau tambah S6. Untuk urutan: test dulu, atau error analysis OOF dulu.
+- Keputusan (dari pengguna, 2026-12-17):
+  - **Dummy + S1–S5, tanpa S6.**
+  - Urutan: pengguna meminta yang lebih baik ("gausah berpatokan sama tenggat"), jadi agent memilih **error analysis OOF (notebook 04 A) dulu, baru test**, sesuai urutan rancangan.
+  - Model utama untuk dilaporkan tetap LR (S2/S5). Tafsir S4: selisih F1 di bawah std, sehingga algoritma tidak berpengaruh berarti pada F1, tetapi menggeser trade-off ke precision.
+- Alasan:
+  - (a) semua RQ terjawab tanpa skenario baru;
+  - (c) S6 akan menjadi skenario yang dipilih setelah melihat hasil, di luar rancangan;
+  - urutan rancangan §5.4 dan aturan 6 (error analysis yang menentukan arah tidak memakai test).
 

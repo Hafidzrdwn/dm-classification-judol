@@ -18,7 +18,7 @@ Baca file ini pertama kali di setiap sesi, setelah `AGENTS.md`. Lanjutkan dengan
   - seluruh modeling dan evaluasi;
   - Streamlit;
   - laporan dan luaran.
-- Langkah berikutnya: pengguna menjalankan Restart & Run All notebook 03 (sel S4 dan S5 sudah disiapkan, belum dijalankan), lalu agent menulis hasil S4/S5. Setelah itu P11 (error analysis OOF, notebook 04 A), kunci daftar skenario, dan buka test (P15). Dataset model: 11.187 komentar (judol 699), train 8.949, test 2.238.
+- Langkah berikutnya: **P15** pengguna menjalankan Restart & Run All notebook 03 (sel evaluasi test sudah disiapkan, test BELUM dibuka), lalu agent mencatat jam pembukaan test dan menulis hasil, lalu P16 (notebook 04 B: perbandingan akhir, per platform, kebocoran templat). Dataset model: 11.187 komentar (judol 699), train 8.949, test 2.238.
 
 ## Posisi di Urutan Prompt
 
@@ -36,9 +36,9 @@ Prompt lengkap ada di `prompts/prompts_crispdm.md`.
 | P6 | EDA berlabel 2×2 (notebook 01 B) | Selesai (17 Des) |
 | P7 | Kerangka evaluasi + Dummy (notebook 03) | Selesai (17 Des) |
 | P8–P10 | S1, S2, S3 (CV) | Selesai (17 Des, dijalankan pengguna); S2 terbaik (D-027) |
-| P11 | Error analysis out-of-fold (notebook 04 A) | Bisa dikerjakan (OOF s1–s3 ada) |
+| P11 | Error analysis out-of-fold (notebook 04 A) | Selesai (17 Des) untuk s1–s5 |
 | P12 | Gerbang setelah S1–S3 | Selesai (D-027) berdasarkan CV + cek cepat OOF; error analysis formal tetap di P11 |
-| P13, P14 | S4 (LinearSVC), S5 (bersyarat) | Sel siap, menunggu pengguna Run All notebook 03 |
+| P13, P14 | S4 (LinearSVC), S5 (bersyarat) | Selesai (17 Des); daftar final dikunci D-028 |
 | P15 | Membuka test sekali | Menunggu daftar skenario dikunci |
 | P16 | Notebook evaluasi dan temuan | Menunggu P15 |
 | P17 | Streamlit + deploy | Bisa dimulai dari EDA; hasil akhir menunggu P16 |

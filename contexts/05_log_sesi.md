@@ -12,6 +12,22 @@ Entri terbaru ditaruh di **atas**. Entri lama tidak dihapus. Format:
 
 Entri sebelum 17 Des 2026 belum mencantumkan nama model. Path di entri lama sudah diarahkan ke lokasi baru (D-024).
 
+### 2026-12-17 | Hasil S4/S5, kunci daftar skenario, error analysis OOF (P11), dan penyiapan test (P15) | Claude Opus 5.5 (Claude Code)
+- Selesai:
+  - Pengguna menjalankan S4/S5. Agent menulis "Hasil S4" dan "Hasil S5" dari CSV.
+    - S4: F1 0,783 ± 0,040, selisih 0,035 di bawah std; precision 0,888; PR-AUC 0,839.
+    - S5: F1 0,799 ± 0,029; recall terdampak 0,691 → 0,840.
+  - D-028: daftar final dikunci (Dummy + S1–S5).
+  - `src/utils.py`: tambah `has_styled_chars` dan `has_mixed_script`, dipindah dari notebook 01 karena juga dipakai notebook 04. Notebook 01 memakai keduanya, dan hash keempat `eda_*.csv` identik.
+  - Notebook 04 A: penanda pola, `error_analysis_s1..s5.csv`, contoh 25 FN/FP S2 dan S5 dengan mention disamarkan `@akun`. Temuan:
+    - tersamar 58,7% FN S2 vs 50,8% judol, turun ke 47,6% di S5;
+    - FN S5 tersisa: huruf kotak/lingkaran, kapital kecil, nama situs polos, mention saja, kode referral; pendek 12,6% vs 5,7%, TikTok 34,0% vs 23,4%;
+    - FP: pujian pendek atau bertemplat, kode referral bank, pertanyaan WD; TikTok terlalu terwakili di FP.
+  - Notebook 03: fungsi evaluasi mencatat `PIPELINE`, dan sel evaluasi test ditambahkan (`SKENARIO_FINAL`, fit ulang di seluruh train, `cm_<id>`, `prediksi_test_<id>`, kolom `test_*`). Sel ini **belum dijalankan, test belum dibuka**.
+- File: `src/utils.py`, `notebooks/01_data_understanding.ipynb`, `notebooks/03_modeling.ipynb`, `notebooks/04_evaluation.ipynb`, `results/tables/error_analysis_s{1..5}.csv`, contexts.
+- Status verifikasi: notebook 01 dan 04 dijalankan agent tanpa error; sel notebook 03 lolos `ast.parse`, tetapi belum dijalankan; pindai istilah bersih.
+- Berikutnya: pengguna Run All notebook 03 (membuka test) → agent mencatat jam, menulis hasil test → P16.
+
 ### 2026-12-17 | P8–P10 hasil S1–S3, keputusan lanjutan, dan penyiapan S4/S5 | Claude Opus 5.5 (Claude Code)
 - Selesai:
   - Pengguna menjalankan S1–S3 sendiri (hemat token; preferensi: agent memberi langkah, pengguna menjalankan notebook) dengan kode dari agent.
