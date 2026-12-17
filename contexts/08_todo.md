@@ -1,6 +1,6 @@
 # TODO: Notebook, Kode, dan Lingkungan
 
-Dokumen ini berisi daftar pekerjaan, bukan hasil. Refactor arsitektur sudah selesai pada 11 Des (D-022): struktur folder, arsip scraping, lingkungan, dan kerangka notebook sudah siap. Pekerjaan berikutnya mengikuti prompt di `docs/PROMPTS.md`.
+Dokumen ini berisi daftar pekerjaan, bukan hasil. Refactor arsitektur sudah selesai pada 11 Des (D-022): struktur folder, arsip scraping, lingkungan, dan kerangka notebook sudah siap. Pekerjaan berikutnya mengikuti prompt di `contexts/prompts/prompts_crispdm.md`.
 
 ## 1. Notebook
 
@@ -9,8 +9,8 @@ Kelima notebook sudah ada dan lolos `jupyter nbconvert --execute`. Notebook 01�
 | Notebook | Pemilik | Isi | Status | Prompt |
 |---|---|---|---|---|
 | `00_scraping.ipynb` | Hafidz | Arsip proses scraping: metode, pengaturan, ringkasan file mentah. `JALANKAN_SCRAPING = False` | Selesai | refactor |
-| `01_data_understanding.ipynb` | Fajar | Business understanding (P1); A: EDA data mentah per platform (P2); B: EDA berlabel 2×2 (P6) | Kerangka | P1, P2, P6 |
-| `02_data_preparation.ipynb` | Hafidz | A: gabung, cleaning, dedup, antrean (P3); B: kappa (P4); C: gabung label, cutoff, split (P5) | Kerangka | P3, P4, P5 |
+| `01_data_understanding.ipynb` | Fajar | Business understanding (P1); A: EDA data mentah per platform (P2); B: EDA berlabel 2×2 (P6) | P1 dan A selesai (dikerjakan Hafidz/AI karena Fajar melabeli); B menunggu split | P1, P2, P6 |
+| `02_data_preparation.ipynb` | Hafidz | A: gabung, cleaning, dedup, antrean (P3); B: kappa (P4); C: gabung label, cutoff, split (P5) | A selesai; B–C menunggu label | P3, P4, P5 |
 | `03_modeling.ipynb` | Hafidz | Kerangka evaluasi + Dummy (P7); S1–S5 (P8–P10, P13, P14); gerbang (P12); test sekali (P15) | Kerangka + kartu skenario | P7–P15 |
 | `04_evaluation.ipynb` | Fawwaz | A: error analysis out-of-fold per skenario (P11); B: perbandingan, CM, error analysis test, per platform, kebocoran templat (P16) | Kerangka | P11, P16 |
 | `streamlit_app.py` | Fajar | Visualisasi EDA + hasil akhir, hanya membaca `results/` (D-018); deploy ke Streamlit Community Cloud | Belum dibuat | P17 |
@@ -32,9 +32,10 @@ Kelima notebook sudah ada dan lolos `jupyter nbconvert --execute`. Notebook 01�
 ## 4. Data dan berbagi file
 
 - [x] Data mentah ada di `data/raw/` dengan awalan `yt_`/`tt_`, isinya byte-identik (hash diverifikasi). File state scraping dipindah ke `data/arsip_scraping/`.
-- [ ] **`.gitignore` mengabaikan isi `data/`.** File data, antrean, dan label **tidak tersebar lewat git**, jadi gunakan folder bersama (misalnya Google Drive, lihat `PANDUAN_TIM.md` §5). Setiap anggota menaruh file mentah dengan nama yang sama di `data/raw/`.
-- [ ] **`.gitignore` juga mengabaikan `prompt/*`.** Prompt refactor tidak ikut ke repo. Jika anggota lain butuh, bagikan terpisah atau keluarkan dari ignore.
-- [ ] Pemetaan kolom `kueri_sumber`: YouTube → `yt_videos.query`, TikTok → `tt_videos.source` (baris rekan: `rekan:search:<query>`). Dikerjakan di P3.
+- [ ] **`.gitignore` mengabaikan isi `data/`.** File data, antrean, dan label **tidak tersebar lewat git**, jadi gunakan folder bersama (misalnya Google Drive, lihat `07_panduan_tim.md` §5). Setiap anggota menaruh file mentah dengan nama yang sama di `data/raw/`.
+- [x] Folder `prompt/` dipindah ke `contexts/prompts/` dan dikeluarkan dari `.gitignore` (17 Des, D-024).
+- [x] Pemetaan kolom `kueri_sumber`: YouTube → `yt_videos.query`, TikTok → `tt_videos.source` (baris rekan: `rekan:search:<query>`). Selesai di P3.
+- [x] Pelabelan selesai 17 Des (manual + dibantu LLM, D-023). Semua `label_*.csv` ada di `data/labeled/`. Nama file overlap Fajar sudah dirapikan pengguna (tanpa spasi).
 - [x] Data rekan tim digabung ke file TikTok, dan folder `judol-classification-dm/` dihapus (11 Des, D-019).
 
 ## 5. Luaran pengumpulan (Panduan FP)

@@ -1,4 +1,68 @@
-# Log Kemajuan Proyek
+# Log Sesi
+
+Entri terbaru ditaruh di **atas**. Entri lama tidak dihapus. Format:
+
+```
+### YYYY-MM-DD | <judul tugas> | <nama model/agent>
+- Selesai: <apa>
+- File: <daftar singkat>
+- Status verifikasi: <lolos / sebagian / belum>
+- Berikutnya: <usulan>
+```
+
+Entri sebelum 17 Des 2026 belum mencantumkan nama model. Path di entri lama sudah diarahkan ke lokasi baru (D-024).
+
+### 2026-12-17 | Klarifikasi pelabelan, penjelasan folder, dan audit bahasa notebook | Claude Opus 5.5 (Claude Code)
+- Selesai:
+  - Klarifikasi pelabelan dari pengguna dicatat: anotatornya **tiga orang**. Setiap orang melabeli manual ≥ ±1.500 komentar, lalu melanjutkan dengan Gemini (web, "Neon", effort high) lewat *few-shot*, dan **semua label usulan Gemini diperiksa ulang**. D-023 diperbarui, Aturan Emas 3 ditulis ulang.
+  - Alasan overlap dua anotator dicatat: Hafidz pihak netral (penyiap sampel, penghitung kappa, penengah). Nama teknik: *double annotation*, IAA, Cohen's Kappa, *adjudication* (D-025).
+  - `03_arsitektur.md` ditambah tiga bagian: fungsi setiap folder, alasan data dipecah empat folder (beserta perjalanan sebuah komentar), dan urutan pengerjaan.
+  - `01_proyek.md` ditambah bagian teknik pelabelan, keterbatasan wajib, dan preferensi kerja pengguna.
+  - AGENTS.md §7.3 ditambah daftar istilah internal yang dilarang di notebook/README/laporan, dan aturan bahwa teks rencana diperbarui menjadi kejadian sebenarnya.
+  - Audit semua notebook:
+    - 00: kalimat "label dibuat manual di notebook 02" diperbaiki.
+    - 01: heading "Artefak cara sampling" → "Pengaruh cara pengambilan video", dan batasan pelabelan diperbarui.
+    - 02: alasan dua penilai overlap ditambahkan; teks instruksi antrean diubah menjadi penjelasan; sel baru "Proses pelabelan"; TODO C tanpa cutoff.
+    - 03: "gerbang keputusan" → "memilih skenario lanjutan".
+- File: `AGENTS.md`, `contexts/{00_INDEX,01_proyek,02_spesifikasi,03_arsitektur,04_keputusan,06_catatan_dosen,07_panduan_tim}.md`, `notebooks/0{0,1,2,3}_*.ipynb`
+- Status verifikasi: lolos (kelima notebook nbconvert --execute 0 error; pemindaian istilah internal di markdown notebook bersih).
+- Berikutnya: P4 kappa overlap.
+- Tambahan (jawaban pengguna di sesi yang sama):
+  - NPM Hafidz Ridwan Cahya 23082010093, Fajar Ramadhandi Hidayat 23082010099, Muhammad Fawwaz D H 23082010127.
+  - `label_overlap_fajar.csv` sudah di-rename tanpa spasi.
+  - Dosen tidak diberi tahu terpisah; presentasi 18 Des.
+  - `agent_references/` sudah dihapus.
+  - Catatan terkait di AGENTS.md, README, `00_INDEX`, `01_proyek`, `03_arsitektur`, `06_catatan_dosen`, dan `08_todo` diperbarui.
+
+### 2026-12-17 | Reorganisasi contexts, aturan agent, dan pencatatan pelabelan | Claude Opus 5.5 (Claude Code)
+- Selesai:
+  - Dokumen proyek dipindah dari `docs/` dan `prompt/` ke `contexts/` dengan nama bernomor (D-024).
+  - Ditambah `00_INDEX`, `01_proyek`, `03_arsitektur`, dan `06_catatan_dosen`.
+  - `AGENTS.md` ditulis ulang (aturan saja, protokol contexts, aturan laporan DOCX). `CLAUDE.md` dan `GEMINI.md` (Antigravity) dibuat.
+  - Proses pelabelan dicatat: manual + dibantu LLM Gemini, tanpa penanda per baris; overlap manual (Fawwaz 4:48, Fajar 5:12). Aturan Emas 3 diubah (D-023).
+  - Klaim "label manual" diperbaiki di spesifikasi, panduan tim, todo, prompt, templat, README, dan batasan di notebook 01.
+  - `prompt/*` dikeluarkan dari `.gitignore`. `docs/luaran/` dibuat.
+  - Auto memory Claude (catatan git) dipindah ke `01_proyek.md` lalu dihapus.
+- Keputusan diambil lewat wawancara pengguna: pindah + rapikan; format log/keputusan gabungan; docs = panduan + luaran; prompt ke `contexts/prompts/`; aturan di AGENTS, fakta di contexts; contexts satu-satunya memori; GEMINI untuk Antigravity; laporan DOCX + aturan referensi; semua label dipakai; `agent_references/` dihapus sendiri oleh pengguna.
+- File: `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `README.md`, `.gitignore`, `contexts/*`, `contexts/prompts/*`, `docs/luaran/.gitkeep`, `notebooks/01_data_understanding.ipynb` (satu kalimat batasan)
+- Status verifikasi: lolos (tidak ada rujukan path lama yang tersisa; notebook 01 hanya berubah di markdown).
+- Berikutnya: P4 kappa overlap; tim mendiskusikan ketidaksepakatan → `label_overlap_final.csv`; P5 split; P7 paralel.
+
+### 2026-12-17 | P1 + P2: Business Understanding dan EDA data mentah (notebook 01) | Claude Opus 5.5 (Claude Code)
+- Selesai: Business Understanding (masalah + 6 sumber, tujuan, RQ1–RQ3 + RQ bersyarat sama dengan spesifikasi §2.2, alasan klasifikasi, ukuran keberhasilan, batasan termasuk artefak sampling dan pembekuan data). Bagian A: profil, indikator/huruf bergaya/huruf mirip/non-Indonesia, kosong dan duplikat, kembaran per indikator, panjang teks, konsentrasi video, kategori video, 9 temuan + paragraf artefak sampling. Semua angka indikator ditandai "bukan label".
+- Cocok dengan audit §3.2: indikator mentah 750/437, unik 505/381, kembaran YT-berindikator 44,9%, TT 17,8%, top-10 indikator 78,1%/73,9%, 44 teks lintas platform, non-Indonesia ±192/±484.
+- Temuan baru: 59 komentar TikTok > 1.000 karakter, 35 ditandai indikator, banyak berupa reaksi "JACKPOOO…" (umum menurut panduan); 252 teks TikTok satu karakter (kebanyakan emoji).
+- Pengerjaan dialihkan dari Fajar ke Hafidz (AI) karena Fajar sedang melabeli overlap.
+- File: `notebooks/01_data_understanding.ipynb`, `results/tables/{eda_mentah,eda_kategori_video}.csv`, `results/figures/01_{panjang_teks,konsentrasi_video,indikator_kategori}.png`
+- Status verifikasi: lolos (nbconvert --execute, 0 error; tidak ada kolom identitas dimuat).
+- Berikutnya: P7 (kerangka evaluasi + Dummy) sambil menunggu label; P4 setelah label overlap masuk.
+
+### 2026-12-17 | P3: penggabungan, cleaning, dedup, dan antrean pelabelan | Claude Opus 5.5 (Claude Code)
+- Selesai: notebook 02 bagian A. Hasil `log_cleaning.csv`: 14.597 mentah → 14.526 setelah buang kosong (YT 3, TT 68) → 13.162 setelah dedup (YT 778, TT 586); sama dengan angka audit. Antrean: overlap 150 (75 berindikator, 75 tidak; YT 103, TT 47) dan tiga antrean 4.337–4.338 komentar per orang. Semua pemeriksaan P3 lolos (tidak ada teks kembar, setiap id tepat sekali, tanpa kolom identitas/indikator, id TikTok 19 digit).
+- Catatan jadwal: pelabelan belum dimulai per 17 Des (tenggat). Orchestrator memutuskan tetap mengejar hari ini; cutoff pelabelan dipercepat (jam ditentukan orchestrator).
+- File: `notebooks/02_data_preparation.ipynb`, `data/processed/dataset_bersih.csv`, `data/labeled/antrean_{overlap,hafidz,fajar,fawwaz}.csv`, `results/tables/{log_cleaning,ringkasan_antrean}.csv`
+- Status verifikasi: lolos (nbconvert --execute tanpa error; output identik saat dijalankan ulang).
+- Berikutnya: pelabelan (overlap dulu oleh Fajar dan Fawwaz); sambil menunggu, P2 (EDA mentah).
 
 ### 2026-12-12 | Penulisan ulang README dan markdown notebook
 - **Selesai:**
@@ -6,7 +70,7 @@
   - Markdown kelima notebook ditulis ulang dengan bahasa yang lebih natural. Kartu S1–S5 isinya tetap, tetapi tanpa rujukan dokumen dan tanpa angka audit.
   - Notebook 00 kini menyimpan `results/tables/ringkasan_data_mentah.csv` dan `asal_data_mentah.csv`. Angka di markdown-nya diisi dari kedua file itu: 14.597 komentar; YouTube mode all 4.858 (56 video) dan mode targeted 6.236 (22 video); TikTok proyek 3.227 (27 video) dan rekan 276 (17 video).
   - Aturan gaya tulisan ditambahkan ke AGENTS §5.
-- **File:** `README.md`, `scraping/README.md`, `notebooks/0*.ipynb`, `results/tables/{ringkasan,asal}_data_mentah.csv`, `AGENTS.md`, `docs/Blueprint_Proyek.md` (§6.1), `docs/PROMPTS.md`
+- **File:** `README.md`, `scraping/README.md`, `notebooks/0*.ipynb`, `results/tables/{ringkasan,asal}_data_mentah.csv`, `AGENTS.md`, `contexts/02_spesifikasi.md` (§6.1), `contexts/prompts/prompts_crispdm.md`
 - **Status verifikasi:** lolos.
   - `jupyter nbconvert --execute` pada 5 notebook berjalan tanpa error.
   - Tidak ada rujukan `docs/` di notebook maupun README.
@@ -33,7 +97,7 @@
 ### 2026-12-11 | Keputusan bentuk dataset luaran
 - **Selesai:** orchestrator memilih dataset luaran per platform, apa adanya (D-020): `FP-DM-C-01-DATASET-1..4` + file label. Spesifikasi §10.1/§10.3, README, dan TODO disesuaikan.
 - **Ditunda atas arahan orchestrator:** setup lingkungan, refactor, dan P3. Orchestrator membenahi pondasi proyek sesuai revisi dosen terlebih dahulu.
-- **File:** `docs/Blueprint_Proyek.md`, `README.md`, `docs/TODO_NOTEBOOK.md`, `docs/DECISIONS.md`
+- **File:** `contexts/02_spesifikasi.md`, `README.md`, `contexts/08_todo.md`, `contexts/04_keputusan.md`
 - **Status verifikasi:** lolos (dokumen saja).
 - **Berikutnya:** menunggu arahan orchestrator.
 
@@ -54,7 +118,7 @@
   - Rekomendasi: B, karena hanya satu file yang dimuat kode.
 - **File:**
   - Data: `data/raw/comments_raw.csv`, `data/raw/videos.csv` (hanya ditambah baris).
-  - Dokumen: `docs/Blueprint_Proyek.md` (§3.1–3.3, §4, §5, §7, §10), `AGENTS.md`, `README.md`, `docs/DECISIONS.md` (D-019), `docs/PROMPTS.md` (P2, P3), `docs/TODO_NOTEBOOK.md`, `docs/PANDUAN_TIM.md`.
+  - Dokumen: `contexts/02_spesifikasi.md` (§3.1–3.3, §4, §5, §7, §10), `AGENTS.md`, `README.md`, `contexts/04_keputusan.md` (D-019), `contexts/prompts/prompts_crispdm.md` (P2, P3), `contexts/08_todo.md`, `contexts/07_panduan_tim.md`.
 - **Status verifikasi:** lolos.
   - Uji kering lalu jalan sungguhan; prefiks byte kedua file tidak berubah.
   - Jumlah baris cocok; ID unik; semua `video_id` komentar ada di `videos.csv`; semua `comment_id` 19 digit; tidak ada handle tersimpan.
@@ -75,12 +139,12 @@
     - **(A) Kumpulkan file per sumber apa adanya** (`DATASET-1..n`). Paling mentah, tetapi jumlah filenya banyak dan `tt_rekan` melanggar privasi kecuali kolomnya dibuang.
     - **(B) Satu file mentah gabungan:** semua baris ketiga sumber ditumpuk tanpa dibuang apa pun (teks kosong dan duplikat tetap ada), kolom identitas dibuang, ditambah `sumber`/`platform`/`kueri_sumber`. File ini dibuat di tahap pengumpulan data (`00_scraping`), sedangkan label manual menjadi file kedua. Hanya satu file yang dimuat notebook 01/02, privasi aman, dan Data Understanding/Preparation tetap bisa dilakukan penuh.
     - Rekomendasi: B.
-- **File:** `docs/Blueprint_Proyek.md` (§2.4, §6, §6.1, §8, §10), `AGENTS.md`, `README.md`, `docs/DECISIONS.md` (D-018), `docs/PANDUAN_TIM.md`, `docs/PROMPTS.md` (P17 Streamlit baru, Laporan jadi P18), `docs/TODO_NOTEBOOK.md`.
+- **File:** `contexts/02_spesifikasi.md` (§2.4, §6, §6.1, §8, §10), `AGENTS.md`, `README.md`, `contexts/04_keputusan.md` (D-018), `contexts/07_panduan_tim.md`, `contexts/prompts/prompts_crispdm.md` (P17 Streamlit baru, Laporan jadi P18), `contexts/08_todo.md`.
 - **Status verifikasi:** lolos untuk dokumen. Fakta handle dicek read-only pada file mentah rekan, tanpa menampilkan nilainya.
 - **Berikutnya:** keputusan bentuk dataset dan kelas/nomor kelompok, lalu refactor dan P3.
 
 ### 2026-12-11 | Audit dan revisi dokumen setelah konsultasi dosen
-- **Selesai.** Menjalankan `prompt/prompt_konsultasi_dosen_fp_datmin.md`:
+- **Selesai.** Menjalankan `contexts/prompts/prompt_konsultasi_dosen.md`:
   - Fase 1: laporan audit read-only.
   - Fase 2: revisi dokumen, disetujui orchestrator ("revisi semua … execute now").
 - **Kasus final.** Biner `judol` vs `umum`, YouTube + TikTok digabung, imbalance sebagai objek penelitian, RQ1–RQ3 + RQ tambahan bersyarat, skenario S1–S5, metrik utama F1 judol (D-012, D-013).
@@ -94,8 +158,8 @@
   - 554 komentar bersinyal kuat (huruf bergaya/homoglyph/nama situs).
   - **Belum ada label sama sekali.** Pelabelan menjadi jalur kritis.
 - **File:**
-  - Ditulis ulang: `docs/Blueprint_Proyek.md` (spesifikasi teknis), `AGENTS.md`, `README.md`.
-  - Ditambah: `docs/DECISIONS.md` (status entri lama + D-012–D-017), `docs/PANDUAN_TIM.md`, `docs/PROMPTS.md`, `docs/TEMPLATE_TEMUAN.md`, `docs/TODO_NOTEBOOK.md`.
+  - Ditulis ulang: `contexts/02_spesifikasi.md` (spesifikasi teknis), `AGENTS.md`, `README.md`.
+  - Ditambah: `contexts/04_keputusan.md` (status entri lama + D-012–D-017), `contexts/07_panduan_tim.md`, `contexts/prompts/prompts_crispdm.md`, `contexts/09_template_temuan.md`, `contexts/08_todo.md`.
   - Data, kode, notebook, dan `prompt/` **tidak diubah**.
 - **Status verifikasi:** sebagian. Ini tugas dokumen; angka audit berasal dari skrip profil read-only di scratchpad (di luar repo), dan tidak ada notebook yang dijalankan.
 - **Berikutnya:**
@@ -116,7 +180,7 @@
 
 ### 2026-12-03 | S2 ulang: Adopsi pendekatan rekan tim (query jargon judol + endpoint komentar)
 - Selesai: Repo rekan tim `judol-classification-dm` dipelajari (read-only). Komentar kini diambil dari endpoint `/api/comment/list/` lewat `context.request` di sesi browser yang sama: tidak lagi membuka halaman video atau scroll panel, 50 komentar per halaman, paginasi `cursor`; permintaan yang ditolak membuat video dilewati dan dicoba lagi di run berikutnya. Ada warm-up homepage saat browser dibuka. Query default diganti ke jargon judol + nama game slot + 3 topik umum pembanding; hashtag `maxwin`, `gacor`, `rtp`. `min_comment_count` 50 → 20. Selector ikon/panel komentar dihapus dari config. Proxy dan UA palsu dari repo rekan tim sengaja tidak diambil (D-011). Pemilihan video yang dikunjungi kini hanya dari sumber run ini, diurutkan menurut urutan sumber di config (jargon dulu), lalu menurut jumlah komentar. Akibatnya 538 kandidat topik umum dari run orchestrator sebelumnya (02:46–02:56, kode lama: 20 video diprobe, 2 lolos, 601 komentar; file `data/raw/` tidak diubah) tidak menyerobot antrean.
-- File: `src/scraping/tiktok_browser.py`, `src/scraping/tiktok_collector.py`, `src/scraping/scrape_state.py`, `src/config.py`, `tests/test_tiktok_browser.py` (baru), `tests/test_tiktok_collector.py`, `README.md`, `docs/Blueprint_Proyek.md`, `docs/DECISIONS.md`
+- File: `src/scraping/tiktok_browser.py`, `src/scraping/tiktok_collector.py`, `src/scraping/scrape_state.py`, `src/config.py`, `tests/test_tiktok_browser.py` (baru), `tests/test_tiktok_collector.py`, `README.md`, `contexts/02_spesifikasi.md`, `contexts/04_keputusan.md`
 - Status verifikasi: lolos. `pytest` 34/34; `ruff check` dan `ruff format --check` lolos. Smoke test live (output ke folder sementara, bukan `data/raw/`): 79 kandidat, 8 video diprobe, 6 lolos, 1.461 komentar tersimpan, 147 ter-flag indikator (±10%, bukan label).
 - Berikutnya: Orchestrator menjalankan `python scripts/01_scrape.py` ke `data/raw/`; kirim ringkasan log/`video_probes.csv`, lalu lanjut S3 (EDA).
 
@@ -135,7 +199,7 @@
 
 ### 2026-12-03 | S2b: Scraper bertarget probe-then-harvest untuk video kaya spam judol
 - Selesai: Mode `--mode targeted` di `scripts/01_scrape.py`: discovery dengan filter `search.list` (`order`, `videoDuration`, `eventType`), statistik video via `videos.list`, probe 1 halaman komentar per kandidat dengan skor indikator judol (`judol_probe.py`), perluasan channel terbaik via `playlistItems.list`, lalu harvest penuh video lolos ambang ke `videos.csv`/`comments_raw.csv` (append). Skor probe tercatat di `data/raw/video_probes.csv`. Keyword hanya untuk memilih video (D-006); append disetujui (D-007).
-- File: `src/config.py`, `src/scraping/judol_probe.py`, `src/scraping/video_catalog.py`, `src/scraping/video_discovery.py`, `src/scraping/targeted.py`, `src/scraping/targeted_selection.py`, `src/scraping/targeted_state.py`, `scripts/01_scrape.py`, `tests/test_targeted_scraping.py`, `README.md`, `docs/DECISIONS.md`, `docs/PROGRESS.md`
+- File: `src/config.py`, `src/scraping/judol_probe.py`, `src/scraping/video_catalog.py`, `src/scraping/video_discovery.py`, `src/scraping/targeted.py`, `src/scraping/targeted_selection.py`, `src/scraping/targeted_state.py`, `scripts/01_scrape.py`, `tests/test_targeted_scraping.py`, `README.md`, `contexts/04_keputusan.md`, `contexts/05_log_sesi.md`
 - Status verifikasi: sebagian. `pytest -v` 27/27 passed (termasuk end-to-end dengan service tiruan); `ruff check .` dan `ruff format --check .` lolos; `01_scrape.py --help` ok. Run live ke YouTube Data API **belum** dijalankan (menunggu orchestrator, memakai kuota).
 - Berikutnya: Orchestrator menjalankan `python scripts/01_scrape.py --mode targeted`, lalu cek `video_probes.csv` (berapa video lolos ambang) sebelum lanjut S3.
 
@@ -147,12 +211,12 @@
 
 ### 2026-11-30 | S2: Implementasi scraper YouTube Data API v3
 - Selesai: Menambahkan `ScrapingConfig` dan query default 6 kategori di `src/config.py`; membangun modul modular `src/scraping/api_retry.py`, `src/scraping/video_discovery.py`, `src/scraping/youtube_client.py`, `src/scraping/collector.py`, CLI `scripts/01_scrape.py`, serta 6 unit test *mock* di `tests/test_scraping.py`.
-- File: `src/config.py`, `src/scraping/api_retry.py`, `src/scraping/video_discovery.py`, `src/scraping/youtube_client.py`, `src/scraping/collector.py`, `scripts/01_scrape.py`, `tests/test_scraping.py`, `README.md`, `docs/DECISIONS.md`, `docs/PROGRESS.md`
+- File: `src/config.py`, `src/scraping/api_retry.py`, `src/scraping/video_discovery.py`, `src/scraping/youtube_client.py`, `src/scraping/collector.py`, `scripts/01_scrape.py`, `tests/test_scraping.py`, `README.md`, `contexts/04_keputusan.md`, `contexts/05_log_sesi.md`
 - Status verifikasi: lolos uji *mock* dan statis (`pytest -v` 12/12 passed; `ruff check .` passed; `ruff format --check .` 25 files formatted; `scripts/01_scrape.py --help` & `run_all.py --stage scrape --dry-run` ok); scraping live ke YouTube Data API belum dijalankan.
 - Berikutnya: Jalankan scraping awal ke YouTube Data API v3 (perhatikan kuota `search.list` = 100 unit/call) lalu lanjut ke S3 (`notebooks/01_data_understanding.ipynb` & modul EDA).
 
 ### 2026-11-26 | S1: Setup repositori, environment, dan konfigurasi awal
-- Selesai: Inisialisasi Git, pembuatan `.venv` (Python 3.14.3), instalasi & pinning 14 pustaka inti + `ruff`/`pytest`, scaffolding direktori sesuai `AGENTS.md`, pembuatan `src/config.py`, `src/utils/`, `scripts/run_all.py`, `Makefile`, `pyproject.toml`, `README.md`, `docs/DECISIONS.md`, dan `tests/test_config.py`.
-- File: `.gitignore`, `.env.example`, `requirements.txt`, `requirements-dev.txt`, `pyproject.toml`, `Makefile`, `README.md`, `src/config.py`, `src/utils/logging.py`, `src/utils/io.py`, `scripts/run_all.py`, `tests/test_config.py`, `docs/DECISIONS.md`, `docs/PROGRESS.md`
+- Selesai: Inisialisasi Git, pembuatan `.venv` (Python 3.14.3), instalasi & pinning 14 pustaka inti + `ruff`/`pytest`, scaffolding direktori sesuai `AGENTS.md`, pembuatan `src/config.py`, `src/utils/`, `scripts/run_all.py`, `Makefile`, `pyproject.toml`, `README.md`, `contexts/04_keputusan.md`, dan `tests/test_config.py`.
+- File: `.gitignore`, `.env.example`, `requirements.txt`, `requirements-dev.txt`, `pyproject.toml`, `Makefile`, `README.md`, `src/config.py`, `src/utils/logging.py`, `src/utils/io.py`, `scripts/run_all.py`, `tests/test_config.py`, `contexts/04_keputusan.md`, `contexts/05_log_sesi.md`
 - Status verifikasi: lolos (`pytest -v` 6/6 passed; `ruff check .` passed; `ruff format --check .` 18 files formatted; `scripts/run_all.py --stage all --dry-run` ok; 14 library import ok)
 - Berikutnya: Lanjut ke S2 (implementasi scraper YouTube Data API v3 di `src/scraping/` dan `scripts/01_scrape.py`) setelah `.env` diisi API key & salt.

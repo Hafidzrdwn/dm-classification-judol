@@ -73,7 +73,7 @@ Untuk data komentar media sosial berbahasa Indonesia dengan rasio judol ±`<rasi
 ### B.3 Temuan tambahan
 - **Per platform** (sumber: `metrik_per_platform.csv`): perbedaan F1 judol YouTube vs TikTok, dengan catatan artefak cara sampling.
 - **Kebocoran templat** (sumber: `kebocoran_templat.csv`): porsi judol test yang templatnya ada di train, dan F1 judol pada subset templat baru.
-- **Validitas label** (sumber: `kappa.csv`): nilai kappa dan tafsirnya. Jika ada, presisi/recall indikator kata kunci terhadap label manual.
+- **Validitas label** (sumber: `kappa.csv`): nilai kappa dan tafsirnya. Jika ada, presisi/recall indikator kata kunci terhadap label tim.
 
 ### B.4 Keterbatasan
 Rujuk spesifikasi §7. Tambahkan keterbatasan yang muncul selama eksperimen, misalnya pelabelan terpotong cutoff atau kappa pada sampel overlap yang diperkaya.

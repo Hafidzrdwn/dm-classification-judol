@@ -3,9 +3,9 @@
 Cara pakai:
 1. Di awal setiap sesi, tempel **P0**, lalu prompt tahap yang sedang dikerjakan.
 2. Satu prompt menghasilkan satu bagian notebook.
-3. Pemilik notebook (lihat `PANDUAN_TIM.md`) menjalankan prompt dan memeriksa **Kriteria selesai** sebelum menandai tahap itu selesai di `PROGRESS.md`.
+3. Pemilik notebook (lihat `07_panduan_tim.md`) menjalankan prompt dan memeriksa **Kriteria selesai** sebelum menandai tahap itu selesai di `05_log_sesi.md`.
 
-Prasyarat sebelum P2/P3: struktur folder target sudah dibuat dengan `prompt/prompt_refactor_arsitektur_sederhana.md`, dan lingkungan sudah siap (`TODO_NOTEBOOK.md` bagian 3).
+Prasyarat sebelum P2/P3: struktur folder target sudah dibuat dengan `contexts/prompts/prompt_refactor_arsitektur.md`, dan lingkungan sudah siap (`08_todo.md` bagian 3).
 
 ## Urutan eksekusi
 
@@ -27,8 +27,8 @@ Urutan bab mengikuti CRISP-DM. Urutan kerja menyesuaikan kebutuhan pelabelan:
 ```
 Kamu AI programmer untuk FP Data Mining: klasifikasi biner komentar judol vs umum,
 YouTube + TikTok digabung, ketidakseimbangan kelas sebagai objek penelitian.
-Sebelum menulis kode, baca AGENTS.md, docs/Blueprint_Proyek.md, docs/PROGRESS.md,
-dan docs/DECISIONS.md. Patuhi Aturan Emas (AGENTS.md §2), aturan teknis (§3),
+Sebelum menulis kode, baca AGENTS.md, contexts/02_spesifikasi.md, contexts/05_log_sesi.md,
+dan contexts/04_keputusan.md. Patuhi Aturan Emas (AGENTS.md §2), aturan teknis (§3),
 dan larangan metodologis (§3.1).
 Kerjakan HANYA tahap yang kuminta di bawah. Notebook harus lolos Restart & Run All.
 Angka di markdown harus berasal dari output sel.
@@ -100,7 +100,7 @@ Tampilkan:
 (3) panjang teks, porsi teks tersamar, dan porsi mention per kelompok;
 (4) konsentrasi judol per video;
 (5) porsi buang/ragu per platform, dari log_cleaning.csv;
-(6) opsional: presisi/recall indikator detect_signals terhadap label manual per platform
+(6) opsional: presisi/recall indikator detect_signals terhadap label tim per platform
     ("indikator, bukan label").
 Angka yang dipakai untuk gerbang S5 (porsi judol tersamar) dihitung dari train.csv saja.
 Simpan 01_distribusi_2x2.png dan results/tables/eda_2x2.csv.
@@ -198,7 +198,7 @@ Kriteria selesai:
 - [ ] Tidak ada `comment_id` yang ada di train dan test sekaligus.
 - [ ] Proporsi judol per platform di train dan test sama (selisih < 1 poin persen).
 - [ ] `log_cleaning.csv` lengkap dari mentah sampai split.
-- [ ] Status cutoff dan perlakuan overlap tertulis di markdown dan `PROGRESS.md`.
+- [ ] Status cutoff dan perlakuan overlap tertulis di markdown dan `05_log_sesi.md`.
 
 ---
 
@@ -318,7 +318,7 @@ karena threshold dipilih dari prediksi yang sama, sehingga angka jujurnya adalah
 ```
 
 Kriteria selesai:
-- [ ] Keputusan dicatat sebagai entri baru di `DECISIONS.md` dengan alasan (c).
+- [ ] Keputusan dicatat sebagai entri baru di `04_keputusan.md` dengan alasan (c).
 - [ ] Tidak ada angka test yang dipakai.
 
 ### P13: S4, LinearSVC + penanganan terbaik *(Hafidz, jika waktu cukup)*
@@ -360,7 +360,7 @@ Kriteria selesai:
 
 ```
 Di akhir 03_modeling.ipynb, bagian "Evaluasi akhir pada test".
-Daftar skenario final (dari DECISIONS.md) ditulis sebagai variabel di sel awal bagian ini.
+Daftar skenario final (dari 04_keputusan.md) ditulis sebagai variabel di sel awal bagian ini.
 Untuk setiap skenario + dummy:
 - fit pipeline di seluruh train, lalu prediksi test;
 - hitung metrik yang sama;
@@ -371,8 +371,8 @@ Tidak ada perubahan pipeline, threshold, atau daftar skenario setelah sel ini di
 ```
 
 Kriteria selesai:
-- [ ] Daftar skenario dikunci di `DECISIONS.md` sebelum dijalankan.
-- [ ] Tanggal/jam pembukaan test dicatat di `PROGRESS.md`.
+- [ ] Daftar skenario dikunci di `04_keputusan.md` sebelum dijalankan.
+- [ ] Tanggal/jam pembukaan test dicatat di `05_log_sesi.md`.
 - [ ] Restart & Run All berikutnya memberi angka identik (deterministik).
 
 ### P16: Notebook evaluasi dan temuan *(Fawwaz)*
@@ -387,7 +387,7 @@ Lengkapi notebooks/04_evaluation.ipynb bagian B dengan:
 (6) kebocoran templat (spesifikasi §4 aturan 10): porsi judol test yang templatnya
     ada di train, dan F1 judol pada subset templat baru → results/tables/kebocoran_templat.csv.
 Simpan grafik ke results/figures/04_*.png.
-Isi docs/TEMPLATE_TEMUAN.md bagian A dan B dengan angka dari results/.
+Isi contexts/09_template_temuan.md bagian A dan B dengan angka dari results/.
 ```
 
 Kriteria selesai:
@@ -411,7 +411,7 @@ Halaman:
 (3) Hasil skenario: tabel hasil_skenario.csv (CV mean ± std dan test), grafik F1 judol
     dengan error bar, pasangan recall/precision judol, dan confusion matrix dari cm_<id>.csv.
 (4) Temuan: metrik_per_platform.csv, kebocoran_templat.csv, ringkasan error_analysis_<id>.csv,
-    dan jawaban per RQ (teks dari TEMPLATE_TEMUAN.md yang sudah terisi).
+    dan jawaban per RQ (teks dari 09_template_temuan.md yang sudah terisi).
 Aturan:
 - Semua angka dibaca dari results/. Tidak ada angka hardcode.
 - Tidak membaca data/ (tidak di-commit dan berisi teks pengguna).
@@ -435,7 +435,7 @@ Kriteria selesai:
 
 ```
 Bantu merapikan BAB I–V sesuai spesifikasi §9.
-BAB IV menafsirkan makna dari TEMPLATE_TEMUAN.md, bukan mengulang BAB III.
+BAB IV menafsirkan makna dari 09_template_temuan.md, bukan mengulang BAB III.
 Lakukan audit:
 (1) setiap angka di laporan cocok dengan file results/ (sebutkan file-nya);
     jika tidak ada, tulis TIDAK DITEMUKAN;

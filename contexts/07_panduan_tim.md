@@ -1,6 +1,6 @@
 # Panduan Tim: Pembagian Tugas, Jadwal 11–17 Desember, dan Pelabelan
 
-Acuan teknis: `docs/Blueprint_Proyek.md`. Tenggat: **Kamis, 17 Desember 2026**. Pembagian peran mengikuti kesepakatan tim sebelumnya: Hafidz lead teknis, Fajar data dan anotasi, Fawwaz evaluasi dan perakitan laporan.
+Acuan teknis: `contexts/02_spesifikasi.md`. Tenggat: **Kamis, 17 Desember 2026**. Pembagian peran mengikuti kesepakatan tim sebelumnya: Hafidz lead teknis, Fajar data dan anotasi, Fawwaz evaluasi dan perakitan laporan.
 
 ---
 
@@ -24,19 +24,24 @@ Streamlit dipegang Fajar karena tabel EDA yang ditampilkannya berasal dari noteb
 
 | Hari | Hafidz | Fajar | Fawwaz | Target akhir hari |
 |---|---|---|---|---|
-| **Jum 11 Des (malam)** | Siapkan git dan repo GitHub (dibutuhkan untuk deploy Streamlit); pasang `jupyter`, `ipykernel`, `imbalanced-learn` | Baca §3, siapkan Google Sheets pelabelan | Baca §3 dan `TEMPLATE_TEMUAN.md` | Dokumen disetujui; lingkungan siap |
+| **Jum 11 Des (malam)** | Siapkan git dan repo GitHub (dibutuhkan untuk deploy Streamlit); pasang `jupyter`, `ipykernel`, `imbalanced-learn` | Baca §3, siapkan Google Sheets pelabelan | Baca §3 dan `09_template_temuan.md` | Dokumen disetujui; lingkungan siap |
 | **Sab 12 Des** | Pagi: 02 bagian A → `dataset_bersih.csv`, antrean, log cleaning (struktur notebook dan lingkungan sudah siap sejak 11 Des, D-022). Siang: kappa (02 bagian B awal) | Siang: label 150 overlap (terpisah). Sore: 01 bagian A (EDA tanpa label). Malam: label antrean | Siang: label 150 overlap (terpisah). Malam: label antrean | Antrean siap ±12:00; kappa dihitung; pelabelan berjalan |
 | **Min 13 Des** | Label antrean; kerangka 03 (P7: fungsi evaluasi bersama + Dummy). Kode boleh diuji pada label yang sudah masuk hanya untuk memastikan berjalan; **angkanya tidak dilaporkan dan tidak dipakai untuk keputusan** | Label antrean | Label antrean; kerangka 04 (membaca `hasil_skenario.csv`) | **Cutoff pelabelan 21:00** |
 | **Sen 14 Des** | 02 bagian B/C: gabung label, log cleaning, split → `train.csv`/`test.csv`. Jalankan S1, S2, S3 (CV) | 01 bagian B: EDA berlabel 2×2, duplikat per kelompok. Draf BAB I | Error analysis out-of-fold S1–S3; draf BAB II bagian data | Hasil CV S1–S3 di `hasil_skenario.csv`; keputusan gerbang |
 | **Sel 15 Des** | S4 (+S5 jika syarat terpenuhi, threshold jika perlu). Siang: **buka test sekali** untuk semua skenario final | BAB III bagian data dan EDA; Streamlit halaman Ringkasan + EDA (P17) | 04: confusion matrix, error analysis test, metrik per platform, kebocoran templat | Semua tabel dan grafik final di `results/` |
-| **Rab 16 Des** | BAB III modeling; Restart & Run All semua notebook | Streamlit halaman Hasil + Temuan; **deploy** dan uji link dari browser lain; review 03 | Rakit laporan; isi `TEMPLATE_TEMUAN.md` → BAB IV–V; READ-ME luaran | Draf laporan lengkap; audit konsistensi selesai |
+| **Rab 16 Des** | BAB III modeling; Restart & Run All semua notebook | Streamlit halaman Hasil + Temuan; **deploy** dan uji link dari browser lain; review 03 | Rakit laporan; isi `09_template_temuan.md` → BAB IV–V; READ-ME luaran | Draf laporan lengkap; audit konsistensi selesai |
 | **Kam 17 Des** | QA akhir, penamaan file | Cek ulang link Streamlit; buat `LINKSTREAMLIT.pdf` | Ekspor PDF, kumpulkan semua luaran (spesifikasi §10.1) | **Terkumpul sebelum tenggat** |
 
-Jika pelabelan tertinggal, cutoff Minggu 21:00 tetap berlaku. Yang sudah terlabeli dipakai sebagai sampel acak (`Blueprint_Proyek.md` §3.5), dan jadwal Senin ke depan tidak bergeser.
+Jika pelabelan tertinggal, cutoff Minggu 21:00 tetap berlaku. Yang sudah terlabeli dipakai sebagai sampel acak (`02_spesifikasi.md` §3.5), dan jadwal Senin ke depan tidak bergeser.
 
 ---
 
 ## 3. Panduan pelabelan (biner)
+
+> **Catatan 17 Des 2026.**
+> - Pelabelan sudah selesai. Setiap anotator melabeli manual minimal sekitar 1.500 komentar, lalu melanjutkan sisanya dengan Gemini lewat *few-shot* (file label manual + panduan ini), dan **memeriksa ulang semua label usulan Gemini** (D-023).
+> - Overlap 150 dilabeli manual penuh oleh Fajar (5 menit 12 detik) dan Fawwaz (4 menit 48 detik). Hafidz menjadi penengah netral (D-025).
+> - Panduan di bawah tetap menjadi definisi label dan dikutip di laporan.
 
 ### 3.1 Definisi
 
@@ -93,10 +98,10 @@ Penyamaran (huruf bergaya, angka pengganti huruf, huruf dispasi, huruf Sirilik) 
 
 | Waktu | Peserta | Agenda | Keluaran |
 |---|---|---|---|
-| Jum 11 malam | Semua | Setujui dokumen; pembagian antrean; bentuk file dataset mentah (spesifikasi §10.3) | Keputusan tercatat di `PROGRESS.md` |
+| Jum 11 malam | Semua | Setujui dokumen; pembagian antrean; bentuk file dataset mentah (spesifikasi §10.3) | Keputusan tercatat di `05_log_sesi.md` |
 | Sab 12 siang (setelah overlap) | Semua | Kappa; bahas ketidaksepakatan; revisi panduan §3 bila perlu | `label_overlap_final.csv`; kappa di `results/tables/kappa.csv` |
 | Min 13, 12:00 | Semua | Progres pelabelan per orang; bahas kasus `ragu` | Perkiraan jumlah terlabeli saat cutoff |
-| Sen 14 malam | Semua | **Gerbang setelah S1–S3:** gejala imbalance, penanganan terbaik (F1 judol CV), perlu S4/S5/threshold? | Keputusan di `DECISIONS.md` |
+| Sen 14 malam | Semua | **Gerbang setelah S1–S3:** gejala imbalance, penanganan terbaik (F1 judol CV), perlu S4/S5/threshold? | Keputusan di `04_keputusan.md` |
 | Sel 15 siang | Semua | **Kunci daftar skenario final**, lalu test dibuka sekali | `prediksi_test_*.csv`, `hasil_skenario.csv` final |
 | Rab 16 malam | Semua | Audit konsistensi: angka laporan = angka Streamlit = `results/`; Restart & Run All; link Streamlit terbuka dari browser lain | Daftar perbaikan terakhir |
 

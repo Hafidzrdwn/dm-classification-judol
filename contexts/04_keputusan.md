@@ -1,6 +1,8 @@
 # Keputusan Teknis Proyek
 
-> **Status per 11 Desember 2026 (setelah konsultasi dosen dan refactor).** Keputusan yang berlaku adalah **D-012–D-022**.
+> **Status per 17 Desember 2026.** Keputusan yang berlaku adalah **D-012–D-025**.
+> - **D-015 diubah oleh D-023:** pelabelan akhirnya dilakukan tiga anotator, manual lalu dibantu LLM dengan pemeriksaan ulang, bukan manual penuh. D-025 mencatat alasan overlap hanya dilabeli dua anotator. Antrean acak, overlap, dan kappa tetap berlaku; cutoff tidak terjadi karena antrean selesai.
+> - **D-024** memindahkan dokumen proyek dari `docs/` ke `contexts/`. Path di entri lama sudah diarahkan ke lokasi baru (pemetaannya di `00_INDEX.md`).
 > - **D-001–D-004** (arsitektur paket `src/`, `Makefile`/`run_all.py`, lokasi `reports/`) sudah digantikan struktur notebook (D-017, D-022). Entri lama tetap disimpan sebagai riwayat.
 > - **D-005–D-011** (scraping) menjelaskan cara data dikumpulkan dan menjadi bahan BAB II. Pengumpulan data sudah selesai dan dibekukan (D-016).
 > - **D-008 sebagian tidak berlaku lagi:** data YouTube kini dipakai lagi (D-012).
@@ -8,9 +10,9 @@
 > Label "S1–S10" pada entri lama merujuk prompt versi lama, bukan skenario eksperimen S1–S5.
 
 ### D-001: Struktur subpaket modular mengikuti AGENTS.md
-- Konteks: `docs/Blueprint_Proyek.md` menyebut beberapa nama file datar di `src/` (seperti `src/scrape_youtube.py` dan `src/prepare.py`), sedangkan `AGENTS.md` memecah `src/` ke dalam subpaket berlapis (`utils`, `scraping`, `labeling`, `preprocessing`, `modeling`, `evaluation`) dengan entry point tipis di `scripts/`.
+- Konteks: `contexts/02_spesifikasi.md` menyebut beberapa nama file datar di `src/` (seperti `src/scrape_youtube.py` dan `src/prepare.py`), sedangkan `AGENTS.md` memecah `src/` ke dalam subpaket berlapis (`utils`, `scraping`, `labeling`, `preprocessing`, `modeling`, `evaluation`) dengan entry point tipis di `scripts/`.
 - Opsi yang dipertimbangkan:
-  1. Mengikuti nama file datar pada `Blueprint_Proyek.md`.
+  1. Mengikuti nama file datar pada `02_spesifikasi.md`.
   2. Mengikuti arsitektur subpaket berlapis pada `AGENTS.md` dan mengorkestrasi lewat `scripts/`.
 - Keputusan: Menggunakan arsitektur subpaket modular sesuai `AGENTS.md` (disetujui orchestrator).
 - Alasan: Memisahkan tanggung jawab antar-fase CRISP-DM secara tegas, mencegah import terbalik antar-lapisan, dan menjaga ukuran file tetap ringkas (<300 baris).
@@ -24,7 +26,7 @@
 - Alasan: Menjaga reproduktibilitas versi library inti sekaligus menghindari konflik paket khusus Windows saat deploy ke Streamlit Community Cloud (Linux).
 
 ### D-003: Orkestrasi ganda Makefile dan scripts/run_all.py
-- Konteks: `AGENTS.md` mencantumkan `Makefile`, sedangkan `make` belum terpasang di Windows PowerShell lokal dan `Blueprint_Proyek.md` membolehkan `Makefile` atau `run_all.py`.
+- Konteks: `AGENTS.md` mencantumkan `Makefile`, sedangkan `make` belum terpasang di Windows PowerShell lokal dan `02_spesifikasi.md` membolehkan `Makefile` atau `run_all.py`.
 - Opsi yang dipertimbangkan:
   1. Hanya menyediakan `Makefile`.
   2. Hanya menyediakan `scripts/run_all.py`.
@@ -204,7 +206,7 @@
 
 ### D-017: Struktur target berbasis notebook; `data/labeled/` dipertahankan
 - Konteks:
-  - Prompt refactor (`prompt/prompt_refactor_arsitektur_sederhana.md`) menargetkan notebook 00–04, `results/tables`, `results/figures`, dan `src/utils.py` opsional.
+  - Prompt refactor (`contexts/prompts/prompt_refactor_arsitektur.md`) menargetkan notebook 00–04, `results/tables`, `results/figures`, dan `src/utils.py` opsional.
   - Kode sekarang berupa paket `src/` berlapis untuk scraping; `run_all.py`/`Makefile` merujuk skrip yang tidak ada.
 - Opsi yang dipertimbangkan:
   1. Mempertahankan paket `src/` + `scripts/`.
@@ -225,7 +227,7 @@
   1. Tanpa Streamlit.
   2. Streamlit lengkap dengan demo prediksi live (model tersimpan).
   3. Streamlit minimal: halaman ringkasan, EDA, hasil skenario, dan temuan, yang hanya membaca CSV/grafik di `results/`.
-- Keputusan: Opsi 3. Pemiliknya Fajar (`docs/PANDUAN_TIM.md`), di-deploy ke Streamlit Community Cloud.
+- Keputusan: Opsi 3. Pemiliknya Fajar (`contexts/07_panduan_tim.md`), di-deploy ke Streamlit Community Cloud.
 - Alasan:
   - Opsi 1 melanggar luaran wajib panduan resmi (d) dan kehilangan hingga 15 poin.
   - Opsi 2 melampaui syarat panduan (yang hanya meminta visualisasi EDA dan hasil akhir) serta arahan konsultasi. Opsi ini juga butuh model tersimpan, padahal antar-notebook dilarang memakai pickle.
@@ -322,3 +324,67 @@
   - Arahan dosen (d): notebook lokal per tahap CRISP-DM dan alur yang bisa ditelusuri.
   - Kebutuhan keterlacakan kode pengumpulan data (d, D-021).
   - Logika indikator tidak berubah: hasil `src/utils.detect_signals` identik dengan `judol_probe` lama pada seluruh 14.597 komentar mentah, begitu juga ringkasan probe untuk 122 video. Dengan begitu, angka audit indikator di spesifikasi §3.2 tetap berlaku.
+
+### D-023: Pelabelan oleh tiga anotator, manual lalu dibantu LLM dengan pemeriksaan ulang; semua label dipakai
+*(Diperbarui 2026-12-17 setelah klarifikasi pengguna. Sebelumnya tertulis "manual + LLM" seolah-olah LLM pelabel terpisah dan hasilnya tidak diperiksa.)*
+- Konteks:
+  - Pelabelan selesai 17 Des 2026, di hari tenggat. Sumber: dari pengguna, 2026-12-17.
+  - **Anotatornya tiga orang** (Hafidz, Fajar, Fawwaz). LLM bukan anotator keempat, tetapi alat bantu setiap anotator.
+  - Prosesnya per anotator, pada antreannya sendiri:
+    1. Melabeli manual minimal sekitar 1.500 komentar. Pengerjaannya tidak selalu berurutan: kadang melompat, mulai dari bawah, atau mengisi bagian tengah.
+    2. Membuka web Gemini (model "Neon", effort high), mengunggah CSV yang sudah dilabeli manual dan panduan pelabelan (`07_panduan_tim.md` §3), lalu memberi prompt berisi jumlah baris yang sudah dan belum dilabeli. Gemini diminta mempelajari pola dari label manual dan melabeli baris yang kosong (*few-shot in-context learning*).
+    3. **Memeriksa ulang dan mengoreksi semua label usulan Gemini.**
+  - Tidak ada penanda per baris yang membedakan label langsung dan label yang awalnya diusulkan Gemini.
+  - Overlap 150 dilabeli manual penuh dan terpisah: Fawwaz 4 menit 48 detik, Fajar 5 menit 12 detik.
+  - Hal ini menyimpang dari Aturan Emas 3 versi lama ("label hanya dari manusia, tidak dari LLM") dan dari D-015 (manual penuh).
+- Nama teknik untuk laporan:
+  - *LLM-assisted annotation* dengan verifikasi manusia (*human-in-the-loop*).
+  - LLM memberi label awal (*pre-annotation*) lewat *few-shot prompting*, dengan contoh dari label manual anotator dan pedoman anotasi.
+- Opsi yang dipertimbangkan:
+  1. Hanya memakai baris manual. Tidak bisa dilakukan, karena tidak ada penanda dan urutannya tidak berurutan.
+  2. Memakai semua label, mengubah Aturan Emas 3, dan menulis teknik pelabelan dengan jujur di laporan.
+  3. Memakai semua label, tetapi memvalidasi label LLM terhadap label manusia lebih dulu.
+- Keputusan: Opsi 2 (keputusan orchestrator).
+- Alasan dan konsekuensi:
+  - Tenggat hari ini (d), dan opsi 1 tidak bisa dijalankan (b).
+  - Setiap label akhirnya disetujui anotator manusia, jadi label tetap berasal dari manusia, dengan LLM sebagai alat bantu.
+  - Aturan Emas 3 diubah: agent tetap tidak boleh membuat atau mengubah label. Teknik wajib ditulis jujur, dan tidak boleh ditulis bahwa label dibuat tanpa bantuan LLM.
+  - **Keterbatasan yang wajib disebut di laporan:**
+    - Kappa hanya mengukur kesepakatan dua anotator pada overlap yang dilabeli manual penuh, bukan pada bagian yang dibantu LLM.
+    - Label usulan LLM bisa memengaruhi keputusan pemeriksa (*anchoring/automation bias*).
+    - Tidak ada penanda per baris, sehingga porsi bagian manual vs bantuan LLM tidak bisa dianalisis.
+  - Antrean selesai penuh, sehingga cutoff D-015 tidak terjadi. Sesuai spesifikasi §3.5, 150 baris overlap ikut ke dataset model dengan label final.
+  - Waktu overlap (sekitar 2 detik per komentar) dicatat apa adanya.
+
+### D-024: Dokumen proyek dipindah ke `contexts/` sebagai memori lintas model
+- Konteks: Pengguna ingin bisa berganti model AI atau agent (Claude Code, Antigravity, dan lainnya) tanpa kehilangan pemahaman proyek. Pengguna juga ingin `docs/` hanya berisi panduan FP dan berkas yang dikumpulkan. Contoh polanya ada di `agent_references/` (proyek lain milik pengguna). Sumber: dari pengguna, 2026-12-17.
+- Opsi yang dipertimbangkan (dipilih pengguna lewat wawancara):
+  1. Memindahkan file apa adanya.
+  2. Memindahkan dan merapikan: diberi nomor, ditambah INDEX dan arsitektur, isi tidak hilang.
+  3. Merombak total menjadi beberapa file ringkas.
+- Keputusan: Opsi 2.
+  - `contexts/00_INDEX`, `01_proyek`, `02_spesifikasi` (dulu Blueprint), `03_arsitektur`, `04_keputusan` (dulu DECISIONS), `05_log_sesi` (dulu PROGRESS), `06_catatan_dosen`, `07_panduan_tim`, `08_todo`, `09_template_temuan`, dan `prompts/` (PROMPTS + isi folder `prompt/`).
+  - `docs/` berisi Panduan FP + `luaran/`.
+  - `AGENTS.md` memuat **aturan**, `contexts/` memuat **fakta**. `CLAUDE.md` mengimpor AGENTS.md, dan `GEMINI.md` ditujukan untuk Antigravity.
+  - Format keputusan D-xxx dipertahankan. Log tetap terbaru di atas, ditambah nama model/agent di judul entri.
+  - Memori bawaan tool (auto memory Claude, Knowledge Items) tidak dipakai lagi.
+  - Laporan akhir memakai DOCX → PDF dengan aturan bahasa dan format yang diadaptasi dari referensi (AGENTS.md §14).
+- Alasan:
+  - Permintaan orchestrator (d).
+  - Satu folder memori yang terbaca semua model mencegah konteks hilang saat berganti agent.
+  - Memisahkan aturan dari fakta mencegah duplikasi yang bisa saling bertentangan.
+
+### D-025: Overlap kappa dilabeli dua anotator, anotator ketiga netral
+- Konteks: Pengguna menanyakan kenapa overlap 150 komentar hanya dilabeli Fajar dan Fawwaz, padahal anotatornya tiga. Alasannya belum pernah tercatat sejak D-015. Sumber: dari pengguna, 2026-12-17.
+- Opsi yang dipertimbangkan (alasan):
+  1. Hafidz sebagai pihak netral.
+  2. Beban kerja.
+  3. Keduanya.
+- Keputusan: Opsi 1. Hafidz menyiapkan sampel overlap dan menghitung kappa, sehingga sengaja tidak ikut menilai. Saat perbedaan label dibahas, Hafidz berperan sebagai penengah netral (*adjudicator*).
+- Nama teknik untuk laporan:
+  - *Double annotation* pada subset data untuk mengukur *inter-annotator agreement* (IAA).
+  - Ukurannya Cohen's Kappa, yang memang dirancang untuk tepat dua penilai. Untuk tiga penilai atau lebih biasanya dipakai Fleiss' Kappa.
+  - Ketidaksepakatan diselesaikan lewat *adjudication* oleh anotator ketiga bersama kedua penilai, menghasilkan `label_overlap_final.csv`.
+  - Sampel overlap diperkaya indikator (sekitar 50% berindikator, D-015) supaya kappa tidak didominasi kelas umum. Teknik ini disebut *stratified/enriched sampling* untuk IAA.
+- Alasan: jawaban orchestrator (d). Cohen's Kappa dengan dua penilai adalah praktik standar IAA, dan pemisahan peran penghitung dan penilai menjaga netralitas diskusi.
+

@@ -1,0 +1,7 @@
+langkah,platform,baris_sebelum,baris_sesudah,dibuang
+gabung,youtube,11094,11094,0
+gabung,tiktok,3503,3503,0
+buang_kosong,youtube,11094,11091,3
+buang_kosong,tiktok,3503,3435,68
+buang_duplikat,youtube,11091,10313,778
+buang_duplikat,tiktok,3435,2849,586

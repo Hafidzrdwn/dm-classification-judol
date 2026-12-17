@@ -1,0 +1,26 @@
+metrik,youtube,tiktok
+baris,11094,3503
+video,78,44
+baris_scraper_rekan,0,276
+teks_kosong,3,68
+duplikat_persis,727,515
+duplikat_ternormalisasi,778,542
+porsi_balasan,0.1868,0.0445
+panjang_median,35,26
+panjang_p90,113,83
+teks_1_karakter,171,252
+teks_di_atas_1000_karakter,12,59
+indikator_di_atas_1000_karakter (bukan label),0,35
+porsi_huruf_bergaya,0.0275,0.0364
+porsi_huruf_mirip,0.003,0.0012
+perkiraan_non_indonesia,192,484
+porsi_non_indonesia,0.0173,0.1409
+indikator_judol_mentah (bukan label),750,437
+porsi_indikator_mentah (bukan label),0.0676,0.1272
+indikator_judol_unik (bukan label),505,381
+porsi_indikator_unik (bukan label),0.049,0.1317
+kembaran_berindikator (bukan label),0.4493,0.1785
+kembaran_tanpa_indikator,0.0721,0.2011
+top10_video_semua,0.3971,0.6964
+top10_video_indikator (bukan label),0.7813,0.7391
+teks_lintas_platform,44,44

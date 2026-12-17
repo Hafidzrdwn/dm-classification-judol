@@ -1,14 +1,14 @@
 # Spesifikasi Teknis FP Data Mining: Klasifikasi Komentar Judol YouTube + TikTok
 
-*Studi ketidakseimbangan kelas pada deteksi komentar judi online · CRISP-DM · Jupyter Notebook lokal · Tim: Hafidz, Fajar Ramadhandi Hidayat, M. Fawwaz · Tenggat Kamis, 17 Desember 2026*
+*Studi ketidakseimbangan kelas pada deteksi komentar judi online · CRISP-DM · Jupyter Notebook lokal · Tim: Hafidz Ridwan Cahya, Fajar Ramadhandi Hidayat, Muhammad Fawwaz D H · Tenggat Kamis, 17 Desember 2026*
 
-> **Status dokumen.** Versi 11 Desember 2026, disusun ulang setelah konsultasi dosen tanggal yang sama. Versi ini menggantikan seluruh isi versi 3 Desember (judol TikTok, 3 kelas). Dokumen ini adalah sumber kebenaran untuk studi kasus, aturan teknis, skenario, dan metrik. Keputusan dan alasannya ada di `docs/DECISIONS.md` (D-012–D-022). Syarat luaran dan penilaian mengikuti `docs/Panduan Final Project Data Mining [UPDATED].pdf` (§10). Dokumen pendamping:
-> - `docs/PROMPTS.md`: prompt bertahap.
-> - `docs/PANDUAN_TIM.md`: pembagian tugas, jadwal, dan panduan pelabelan.
-> - `docs/TEMPLATE_TEMUAN.md`: templat penulisan temuan.
-> - `docs/TODO_NOTEBOOK.md`: daftar notebook dan perubahan yang belum dikerjakan.
+> **Status dokumen.** Versi 11 Desember 2026, disusun ulang setelah konsultasi dosen tanggal yang sama. Versi ini menggantikan seluruh isi versi 3 Desember (judol TikTok, 3 kelas). Dokumen ini adalah sumber kebenaran untuk studi kasus, aturan teknis, skenario, dan metrik. Keputusan dan alasannya ada di `contexts/04_keputusan.md` (D-012–D-024). **Pembaruan 17 Des 2026:** pelabelan dilakukan manual + dibantu LLM (D-023, §3.5), dan dokumen ini dipindah dari `docs/` ke `contexts/` (D-024). Syarat luaran dan penilaian mengikuti `docs/Panduan Final Project Data Mining [UPDATED].pdf` (§10). Dokumen pendamping:
+> - `contexts/prompts/prompts_crispdm.md`: prompt bertahap.
+> - `contexts/07_panduan_tim.md`: pembagian tugas, jadwal, dan panduan pelabelan.
+> - `contexts/09_template_temuan.md`: templat penulisan temuan.
+> - `contexts/08_todo.md`: daftar notebook dan perubahan yang belum dikerjakan.
 >
-> **Istilah.** "S1–S5" di dokumen ini adalah **skenario eksperimen**. Label "S1–S10" di entri lama `PROGRESS.md`/`DECISIONS.md` merujuk prompt versi lama.
+> **Istilah.** "S1–S5" di dokumen ini adalah **skenario eksperimen**. Label "S1–S10" di entri lama `05_log_sesi.md`/`04_keputusan.md` merujuk prompt versi lama.
 
 ---
 
@@ -82,7 +82,7 @@ Setiap RQ terjawab dengan bukti pembanding yang adil, **termasuk jawaban "teknik
 
 ### 3.2 Profil awal (angka acuan audit 11 Des, dihitung ulang setelah penggabungan data rekan)
 
-> ⚠️ "Judol (indikator)" adalah hasil heuristik `detect_signals` di `src/utils.py` (kata kunci, pola nama situs, huruf bergaya). **Itu bukan label.** Sampel acak menunjukkan banyak positif palsu di TikTok, misalnya deposito bank, "campaign RTP", dan "jackpot" berbahasa asing. Angka resmi untuk laporan dihitung ulang dari label manual.
+> ⚠️ "Judol (indikator)" adalah hasil heuristik `detect_signals` di `src/utils.py` (kata kunci, pola nama situs, huruf bergaya). **Itu bukan label.** Sampel acak menunjukkan banyak positif palsu di TikTok, misalnya deposito bank, "campaign RTP", dan "jackpot" berbahasa asing. Angka resmi untuk laporan dihitung ulang dari label tim (manual + dibantu LLM, §3.5).
 
 | Langkah | Baris | Judol (indikator) TikTok | Judol (indikator) YouTube |
 |---|---|---|---|
@@ -114,7 +114,7 @@ File: `data/processed/dataset_bersih.csv`, satu baris per komentar unik.
 
 Kolom yang tidak dibawa adalah username/handle, `parent_comment_id`, `channel_id`, `creator_hash`, `author_hash`, judul/deskripsi video, dan URL. Alasannya: kolom-kolom ini bisa menjadi jalan pintas atau menyangkut privasi, dan tidak dibutuhkan untuk menjawab RQ.
 
-Label manual ditambahkan menjadi `data/processed/dataset_berlabel.csv` (kolom `label`: `judol`/`umum`, `pelabel`).
+Label tim ditambahkan menjadi `data/processed/dataset_berlabel.csv` (kolom `label`: `judol`/`umum`, `pelabel`).
 
 ### 3.4 Definisi label (biner)
 
@@ -127,11 +127,18 @@ Status tambahan saat pelabelan (bukan kelas model):
 - `buang`: komentar yang kalimat utamanya bukan bahasa Indonesia, atau tidak bermakna (hanya tanda baca/karakter acak). Dikeluarkan dan dihitung di log cleaning.
 - `ragu`: didiskusikan di titik sinkronisasi. Yang tetap ragu diperlakukan sebagai `buang` dan dicatat.
 
-Panduan lengkap beserta kasus tepi ada di `docs/PANDUAN_TIM.md` §3.
+Panduan lengkap beserta kasus tepi ada di `contexts/07_panduan_tim.md` §3.
 
-### 3.5 Protokol pelabelan (D-015)
+### 3.5 Protokol pelabelan (D-015, diubah D-023)
 
-1. **Manual penuh oleh manusia.** Label tidak boleh berasal dari kata kunci, aturan, model, maupun LLM.
+> **Pelaksanaan aktual (17 Des 2026, D-023, D-025).**
+> - Anotatornya tiga anggota tim. Setiap orang melabeli manual minimal sekitar 1.500 komentar dari antreannya (tidak selalu berurutan).
+> - Sisanya dilanjutkan dengan Gemini lewat *few-shot*, memakai label manual dan panduan pelabelan, lalu **semua label usulan Gemini diperiksa ulang dan dikoreksi** anotator yang sama. Tidak ada penanda per baris.
+> - Overlap 150 dilabeli manual penuh oleh Fajar dan Fawwaz. Hafidz menjadi penengah netral.
+> - Antrean selesai penuh, sehingga cutoff (butir 4) tidak terjadi, dan baris overlap ikut ke dataset model dengan label final.
+> - Butir 1 dan 2 di bawah adalah rancangan awal. Nama teknik untuk laporan ada di D-023 dan D-025.
+
+1. **Rancangan awal: manual penuh oleh manusia.** Label tidak boleh berasal dari kata kunci, aturan, model, maupun LLM. *(Diubah oleh D-023: sebagian label dibantu LLM.)*
 2. **Antrean diacak** (`random_state=42`) dan dibagi tiga secara terstratifikasi per platform. Setiap pelabel mengerjakan antreannya **berurutan tanpa melompat**. Nilai indikator tidak ditampilkan agar pelabel tidak terpengaruh.
 3. **Validasi label:**
    - 150 komentar overlap dilabeli **Fajar dan Fawwaz secara terpisah**, lalu dihitung Cohen's Kappa.
@@ -167,7 +174,7 @@ Panduan lengkap beserta kasus tepi ada di `docs/PANDUAN_TIM.md` §3.
    - Ambil 20–30 FN dan FP (`random_state=42`), kelompokkan polanya, lalu bandingkan porsi pola itu di data yang salah tebak dengan porsinya di seluruh data pembanding.
    - **Antar-skenario:** pakai prediksi out-of-fold di train, yaitu `cross_val_predict` dengan fold yang sama.
    - **Setelah test dibuka:** ulangi pada test untuk laporan.
-8. **Validitas label.** Label manual divalidasi dengan Cohen's Kappa (§3.5). Jika waktu cukup, indikator heuristik dibandingkan dengan label manual sebagai temuan (presisi/recall aturan kata kunci per platform). Perbandingan ini menjelaskan kenapa label tidak dibuat dari kata kunci.
+8. **Validitas label.** Kesepakatan antar-pelabel manusia diukur dengan Cohen's Kappa pada overlap (§3.5). Kappa ini tidak mengukur kualitas label bantuan LLM. Jika waktu cukup, indikator heuristik dibandingkan dengan label manual sebagai temuan (presisi/recall aturan kata kunci per platform). Perbandingan ini menjelaskan kenapa label tidak dibuat dari kata kunci.
 9. **Pencatatan hasil.**
    - Semua skenario dicatat dalam satu tabel `results/tables/hasil_skenario.csv`, berisi rata-rata dan std CV per metrik serta metrik test.
    - Confusion matrix per skenario disimpan di `results/tables/cm_<id>.csv`.
@@ -289,16 +296,16 @@ Model **tidak pernah** dipilih berdasarkan accuracy.
 
 ## 6. Struktur folder dan output
 
-Struktur ini dibuat lewat `prompt/prompt_refactor_arsitektur_sederhana.md` (D-022).
+Struktur ini dibuat lewat `contexts/prompts/prompt_refactor_arsitektur.md` (D-022).
 
 ```
 EAS/
-├── README.md, AGENTS.md, requirements.txt
+├── README.md, AGENTS.md, CLAUDE.md, GEMINI.md, requirements.txt
 ├── streamlit_app.py    # visualisasi EDA + hasil akhir; hanya membaca results/
 ├── data/
 │   ├── raw/            # hasil scraping asli yt_* dan tt_* (tidak pernah diubah)
 │   ├── arsip_scraping/ # state scraping (checkpoint, kandidat video), bukan dataset
-│   ├── labeled/        # antrean pelabelan + file label isian manusia
+│   ├── labeled/        # antrean pelabelan + file label isian tim (manual + dibantu LLM)
 │   └── processed/      # dataset_bersih, dataset_berlabel, train, test
 ├── notebooks/
 │   ├── 00_scraping.ipynb            # arsip proses scraping (tidak dijalankan ulang)
@@ -311,11 +318,14 @@ EAS/
 ├── results/
 │   ├── tables/         # log cleaning, kappa, hasil skenario, CM, prediksi (CSV)
 │   └── figures/        # grafik laporan
-└── docs/
+├── contexts/           # memori proyek lintas model AI: spesifikasi ini, keputusan, log, panduan tim, prompts/
+└── docs/               # Panduan FP resmi + luaran/ (berkas yang dikumpulkan)
 ```
 
+Rincian isi setiap direktori ada di `contexts/03_arsitektur.md`. File aturan agent di root: `AGENTS.md`, `CLAUDE.md`, `GEMINI.md` (D-024).
+
 Ada tiga penyimpangan dari struktur target prompt refactor, masing-masing dengan alasan:
-- `data/labeled/`: file label adalah **isian manusia**, bukan turunan kode, sehingga harus terpisah dari `processed/` yang bisa dibuat ulang (D-017).
+- `data/labeled/`: file label adalah **isian tim** (manual + dibantu LLM, D-023), bukan turunan kode, sehingga harus terpisah dari `processed/` yang bisa dibuat ulang (D-017).
 - `scraping/`: Panduan FP meminta proses pengumpulan data bisa ditelusuri ke kode. Kodenya sekitar 2.800 baris di 20 file dan butuh Playwright/API key, sehingga tidak cocok dimasukkan ke notebook 00 (D-021).
 - `data/arsip_scraping/`: memisahkan file state resume dari dataset, supaya `data/raw/` hanya berisi data (D-022).
 
@@ -324,8 +334,8 @@ Ada tiga penyimpangan dari struktur target prompt refactor, masing-masing dengan
 | Langkah | Membaca | Menulis |
 |---|---|---|
 | 00 | `data/raw/` (hanya baca) | `results/tables/ringkasan_data_mentah.csv`, `asal_data_mentah.csv` |
-| 02 bagian A | `data/raw/` | `data/processed/dataset_bersih.csv`, `data/labeled/antrean_*.csv`, `results/tables/log_cleaning.csv` |
-| Pelabelan manual | `data/labeled/antrean_*.csv` | `data/labeled/label_*.csv` |
+| 02 bagian A | `data/raw/` | `data/processed/dataset_bersih.csv`, `data/labeled/antrean_*.csv`, `results/tables/log_cleaning.csv`, `ringkasan_antrean.csv` |
+| Pelabelan tim (manual + dibantu LLM) | `data/labeled/antrean_*.csv` | `data/labeled/label_*.csv` |
 | 02 bagian B | `dataset_bersih.csv`, `data/labeled/label_*.csv` | `data/processed/dataset_berlabel.csv`, `train.csv`, `test.csv`, `results/tables/kappa.csv` |
 | 01 | `data/raw/`, `data/processed/dataset_berlabel.csv` | `results/figures/01_*.png`, `results/tables/eda_*.csv` |
 | 03 | `data/processed/train.csv`, `test.csv` | `results/tables/hasil_skenario.csv`, `cm_<id>.csv`, `oof_<id>.csv`, `prediksi_test_<id>.csv` |
@@ -385,7 +395,7 @@ Notebook 01 bagian berlabel baru bisa diisi setelah 02 bagian B. Urutan "Restart
 - **BAB I:** latar belakang (§1.1), rumusan masalah (§2.2), tujuan, batasan (§7), alasan task klasifikasi (§1.2).
 - **BAB II:** alur CRISP-DM, sumber dan etika data, protokol pelabelan, aturan teknis (§4), desain eksperimen dan alasan setiap skenario (§5).
 - **BAB III:** hasil per tahap, yaitu profil data dan EDA per platform (2×2), log cleaning, kappa, tabel hasil skenario, confusion matrix, error analysis.
-- **BAB IV:** temuan per skenario dengan `docs/TEMPLATE_TEMUAN.md`. BAB IV menafsirkan makna, bukan mengulang BAB III.
+- **BAB IV:** temuan per skenario dengan `contexts/09_template_temuan.md`. BAB IV menafsirkan makna, bukan mengulang BAB III.
 - **BAB V:** jawaban per RQ, rekomendasi penanganan imbalance, keterbatasan, saran penelitian lanjutan.
 
 ---
@@ -414,7 +424,7 @@ Sumber: `docs/Panduan Final Project Data Mining [UPDATED].pdf`. Format nama: `FP
 | Bukan data dummy/sintetis/sudah diolah | Komentar asli, data mentah tidak diubah. SMOTE hanya perlakuan di dalam Pipeline (S3) dan tidak pernah menghasilkan file dataset |
 | Tanpa kesalahan metodologis seperti leakage | Aturan teknis §4 (dedup → split → fit di Pipeline; test dibuka sekali) |
 | Preprocessing, algoritma, dan metrik disertai alasan | Kartu skenario §5.3, pengaturan bersama §5.2, tabel metrik §5.5 |
-| Nilai tinggi bukan satu-satunya dasar; hasil dikaitkan dengan kasus | Fokus RQ pada dampak imbalance dan trade-off; `TEMPLATE_TEMUAN.md` |
+| Nilai tinggi bukan satu-satunya dasar; hasil dikaitkan dengan kasus | Fokus RQ pada dampak imbalance dan trade-off; `09_template_temuan.md` |
 | BAB IV menjelaskan makna dan implikasi, bukan mengulang BAB III | §9; templat temuan bagian "Tafsir" |
 | Semua proses di laporan bisa ditelusuri ke kode | Satu notebook per tahap CRISP-DM. **Termasuk pengumpulan data:** kode scraping ada di `scraping/` dan diringkas di `00_scraping` (arsip, tidak dijalankan ulang). Kode YouTube direkonstruksi dari log sesi (D-021) |
 | Laporan, dataset, kode, dan visualisasi konsisten | Semua angka dibaca dari `results/` oleh notebook, laporan, dan Streamlit; audit P18 |
@@ -431,7 +441,7 @@ Dikumpulkan **per platform, apa adanya**: salinan byte-identik dari file di `dat
 | `FP-DM-C-01-DATASET-2.csv` | Komentar TikTok mentah (3.503 baris, termasuk data rekan, D-019) | `data/raw/tt_comments_raw.csv` |
 | `FP-DM-C-01-DATASET-3.csv` | Daftar video YouTube (untuk `kueri_sumber`) | `data/raw/yt_videos.csv` |
 | `FP-DM-C-01-DATASET-4.csv` | Daftar video TikTok (untuk `kueri_sumber`) | `data/raw/tt_videos.csv` |
-| `FP-DM-C-01-DATASET-<5…>.csv` | File label manual isian pelabel | `data/labeled/label_*.csv` |
+| `FP-DM-C-01-DATASET-<5…>.csv` | File label isian tim (manual + dibantu LLM) | `data/labeled/label_*.csv` |
 
 - READ-ME memetakan setiap nama luaran ke path yang dimuat kode.
 - Rincian file label ditetapkan saat P18, karena bergantung pada hasil pelabelan.
@@ -445,7 +455,7 @@ Dikumpulkan **per platform, apa adanya**: salinan byte-identik dari file di `dat
 | Data Preparation | 15 | §4 aturan 1–4; notebook 02 |
 | Modeling / Proses Data Mining | 15 | §5; notebook 03 |
 | Evaluation / Validation | 10 | §5.5, §4 aturan 6–10; notebook 04 |
-| Pembahasan dan interpretasi hasil | 10 | BAB IV dari `TEMPLATE_TEMUAN.md` |
+| Pembahasan dan interpretasi hasil | 10 | BAB IV dari `09_template_temuan.md` |
 | Visualisasi EDA dan hasil akhir dengan Streamlit | 10 | `streamlit_app.py` (D-018) |
 | Kesimpulan dan saran | 5 | BAB V |
 | Kualitas laporan | 5 | P18 |

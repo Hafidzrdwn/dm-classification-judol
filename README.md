@@ -1,6 +1,6 @@
 # Klasifikasi Komentar Judi Online (Judol) pada YouTube dan TikTok Berbahasa Indonesia
 
-Final Project Data Mining, kelas C, kelompok 01 (Hafidz, Fajar Ramadhandi Hidayat, M. Fawwaz).
+Final Project Data Mining, kelas C, kelompok 01 (Hafidz Ridwan Cahya, Fajar Ramadhandi Hidayat, Muhammad Fawwaz D H).
 
 Proyek ini mengklasifikasikan komentar YouTube dan TikTok menjadi `judol` atau `umum`. Komentar judol jauh lebih sedikit daripada komentar umum, jadi pertanyaan utamanya adalah soal ketidakseimbangan kelas:
 - seberapa besar pengaruhnya terhadap deteksi judol;
@@ -22,10 +22,12 @@ src/utils.py                   indikator heuristik judol yang dipakai beberapa n
 scraping/                      kode scraping YouTube dan TikTok (arsip)
 data/raw/                      data mentah hasil scraping
 data/arsip_scraping/           file state scraping, bukan dataset
-data/labeled/                  antrean dan hasil pelabelan manual
+data/labeled/                  antrean dan hasil pelabelan
 data/processed/                data bersih, data berlabel, train, test
 results/tables/, figures/      semua tabel dan grafik hasil notebook
 streamlit_app.py               dashboard hasil (menyusul)
+contexts/                      catatan proyek untuk tim dan agent AI
+docs/                          panduan final project dan berkas luaran
 ```
 
 Notebook 00 sudah lengkap. Notebook 01–04 masih berupa kerangka yang diisi bertahap.
@@ -55,7 +57,7 @@ pip install -r requirements.txt
 
 Urutan pengerjaan:
 1. `02_data_preparation` bagian A, untuk membuat dataset bersih dan antrean pelabelan.
-2. Pelabelan manual, hasilnya disimpan di `data/labeled/label_*.csv`.
+2. Pelabelan oleh tim (manual dan dibantu LLM), hasilnya disimpan di `data/labeled/label_*.csv`.
 3. `02_data_preparation` bagian B–C, untuk menghitung kappa dan membuat `train.csv` serta `test.csv`.
 4. `01_data_understanding`.
 5. `03_modeling`.
