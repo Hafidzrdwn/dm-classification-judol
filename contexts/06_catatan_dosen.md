@@ -39,12 +39,11 @@ Sumber: catatan pengguna dari dosen, sekitar dua minggu sebelum 17 Des 2026 (dis
 
 > "STRIMLIT (MINIMAL 2) EDA, DESKRIPSI, CHART² INFORMASI DAPAT EKSPLISIT, HASIL PEMODELAN, itu minimalnya kalo mau kreatif dan jelas namun tidak over ya boleh"
 
-Tafsiran tim:
-- Minimal 2 halaman/bagian: EDA dan hasil pemodelan.
-- Setiap bagian punya deskripsi dan chart yang informasinya eksplisit (label, angka, keterangan langsung di grafik).
+Tafsiran (dikoreksi pengguna 2026-12-17, sebelumnya agent menafsirkan "minimal 2" sebagai 2 halaman):
+- "Minimal 2" = **dua hal**, yaitu EDA dan hasil pemodelan, bukan dua halaman.
+- Chart informasinya eksplisit: angka langsung di grafik.
+- Bentuknya dashboard yang jelas dan langsung, sedikit teks. Penjelasan panjang masuk laporan, bukan Streamlit (pengguna, 2026-12-17).
 - Boleh kreatif asal jelas dan tidak berlebihan.
-
-Aplikasi dibuat 4 halaman: Ringkasan, EDA, Hasil pemodelan, Temuan dan rekomendasi (D-029).
 
 ## Komunikasi dengan dosen
 

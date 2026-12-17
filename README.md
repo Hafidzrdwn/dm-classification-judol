@@ -25,7 +25,7 @@ data/arsip_scraping/           file state scraping, bukan dataset
 data/labeled/                  antrean dan hasil pelabelan
 data/processed/                data bersih, data berlabel, train, test
 results/tables/, figures/      semua tabel dan grafik hasil notebook
-streamlit_app.py               aplikasi Streamlit untuk EDA dan hasil akhir
+streamlit_app.py               dashboard Streamlit untuk EDA dan hasil pemodelan
 contexts/                      catatan kerja, keputusan, dan jadwal tim
 docs/                          panduan final project dan berkas luaran
 ```
@@ -77,7 +77,7 @@ Kode di `scraping/` tidak perlu dijalankan lagi. Kalau scraper dijalankan, file 
 
 ## Aplikasi Streamlit
 
-Aplikasi menampilkan ringkasan penelitian, EDA, hasil pemodelan, serta temuan dan rekomendasi. Semua angka dan grafiknya dibaca dari `results/`, jadi aplikasi tidak butuh folder `data/` dan tidak memuat model.
+Dashboard berisi metrik utama serta dua tab, EDA dan hasil pemodelan. Semua angka dan grafiknya dibangun dari tabel di `results/tables/`, jadi aplikasi tidak butuh folder `data/` dan tidak memuat model.
 
 ```powershell
 streamlit run streamlit_app.py

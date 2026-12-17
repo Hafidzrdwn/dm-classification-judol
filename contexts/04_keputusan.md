@@ -436,7 +436,7 @@
   - (c) S6 akan menjadi skenario yang dipilih setelah melihat hasil, di luar rancangan;
   - urutan rancangan §5.4 dan aturan 6 (error analysis yang menentukan arah tidak memakai test).
 
-### D-029: Bentuk aplikasi Streamlit
+### D-029: Bentuk aplikasi Streamlit (direvisi 2026-12-17, lihat Revisi di akhir)
 - Konteks: catatan dosen "Streamlit minimal 2: EDA, deskripsi, chart dengan informasi eksplisit, hasil pemodelan; kreatif dan jelas tapi tidak berlebihan" (`06_catatan_dosen.md`), Panduan FP B.4, D-018, dan prompt P17.
 - Opsi:
   1. Grafik baru interaktif.
@@ -448,4 +448,11 @@
   - File yang hilang ditampilkan "TIDAK DITEMUKAN".
   - Selectbox memakai nama skenario sebagai opsi (bukan `format_func`) agar bisa diuji `AppTest`.
 - Alasan: arahan dosen (d), konsistensi angka laporan–Streamlit (Aturan Emas 7), dan larangan menampilkan cara kerja berbasis contexts.
+- **Revisi (2026-12-17, koreksi pengguna):** versi 4 halaman dengan banyak teks ditolak pengguna ("terlalu banyak teks, bukan dashboard; penjelasan harusnya di laporan").
+  - Diganti dashboard satu halaman: judul, 5 metrik utama, tab **EDA** dan **Hasil pemodelan**.
+  - Tab EDA: alur data, porsi judol per platform, serta teks tersamar, mention, dan duplikat per kelompok 2×2.
+  - Tab Hasil pemodelan: F1 CV ± std + uji, recall/precision uji, confusion matrix pilih skenario, F1 per platform, dan tabel lengkap di expander.
+  - Chart interaktif Altair (tooltip) dibangun dari CSV `results/tables/`, bukan PNG; label angka langsung di batang dengan format Indonesia; sumbu-x disembunyikan; warna platform tetap.
+  - Setiap chart hanya diberi satu baris keterangan. Jawaban RQ, kebocoran templat, pola kesalahan, rekomendasi, dan keterbatasan dipindah ke laporan.
+  - Sumber: arahan dosen (d) dan preferensi pengguna.
 

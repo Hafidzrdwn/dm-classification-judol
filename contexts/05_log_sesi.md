@@ -12,6 +12,20 @@ Entri terbaru ditaruh di **atas**. Entri lama tidak dihapus. Format:
 
 Entri sebelum 17 Des 2026 belum mencantumkan nama model. Path di entri lama sudah diarahkan ke lokasi baru (D-024).
 
+### 2026-12-17 | P17 revisi Streamlit menjadi dashboard | Claude Opus 5.5 (Claude Code)
+- Selesai:
+  - Koreksi pengguna dicatat: "minimal 2" berarti EDA + hasil pemodelan (bukan 2 halaman), dan Streamlit harus dashboard dengan sedikit teks.
+  - `streamlit_app.py` ditulis ulang (D-029 revisi): satu halaman, 5 metrik, tab EDA (5 chart) dan Hasil pemodelan (4 chart + tabel di expander).
+  - Chart Altair dari CSV, label angka format Indonesia.
+  - Tidak lagi membaca `results/figures/`.
+- File: `streamlit_app.py`, contexts (06, 04, 03, 08).
+- Status verifikasi:
+  - lolos AppTest: 0 exception, 0 warning, 9 chart, semua pilihan skenario;
+  - tanpa `results/` aplikasi menampilkan "TIDAK DITEMUKAN";
+  - screenshot Chromium kedua tab diperiksa visual, lalu diperbaiki: sumbu format Inggris disembunyikan, label terpotong, tinggi chart disamakan;
+  - server dihentikan.
+- Berikutnya: pengguna cek tampilan, push, dan deploy → P18.
+
 ### 2026-12-17 | P17 aplikasi Streamlit | Claude Opus 5.5 (Claude Code)
 - Selesai:
   - Catatan dosen tentang Streamlit dicatat di `06_catatan_dosen.md`.
